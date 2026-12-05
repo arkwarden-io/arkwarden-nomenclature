@@ -1,0 +1,11 @@
+# pnpm 11 settings (pnpm reads these from pnpm-workspace.yaml, not package.json).
+
+# Every entry is a decision to execute third-party code at install time.
+#   lefthook — its postinstall runs `lefthook install` to wire the git hooks in
+#              lefthook.yml. It is a no-op under CI and never fails the install.
+allowBuilds:
+  lefthook: true
+
+# pnpm 11 defaults minimumReleaseAge to 24h: a version must be public for a day
+# before it installs. Add an exact-version exemption only for a version landed
+# inside that window, and delete it in the next change to this file.

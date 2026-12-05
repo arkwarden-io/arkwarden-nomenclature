@@ -1,0 +1,7 @@
+# Git hooks, installed by lefthook's postinstall (`pnpm exec lefthook install` by hand).
+#
+# Biome checks only the STAGED files, which is fast; CI runs `biome ci` over the whole tree.
+pre-commit:
+  commands:
+    biome:
+      run: pnpm exec biome check --staged --no-errors-on-unmatched --files-ignore-unknown=true

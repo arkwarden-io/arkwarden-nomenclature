@@ -1,0 +1,86 @@
+name: upstream
+
+# Two checks on the generated data, neither of which the ordinary CI can make
+# offline:
+#
+# - On a pull request that touches the data or the generator, regenerate from
+#   the pinned inputs and fail if the committed rules.json or REPORT.md differ.
+#   That is what proves the committed data is the generator's output and not a
+#   hand edit.
+# - Every Monday, look for newer versions of the pinned inputs (Microsoft's
+#   pages, the AVM data, aztft, the provider) and fail with the list, so the
+#   failing run is the reminder to bump sources.json.
+
+on:
+  pull_request:
+    paths:
+      - "data/**"
+      - "scripts/**"
+      - "src/types.ts"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/upstream.yml"
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: upstream-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regenerate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      # The generator reads `terraform providers schema -json` from stdout; the
+      # wrapper would add its own output around it.
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_wrapper: false
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm generate:azure
+
+      - name: The committed data is the generator's output
+        run: |
+          if ! git diff --exit-code -- data/; then
+            echo "::error::data/ differs from the generator's output. Run pnpm generate:azure and commit the result."
+            exit 1
+          fi
+
+  drift:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      # The script has no dependencies, so nothing is installed.
+      - run: node scripts/upstream-drift.ts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

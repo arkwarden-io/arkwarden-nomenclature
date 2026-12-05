@@ -1,0 +1,63 @@
+ArkWarden Nomenclature
+Copyright 2026 Gabriel Ignat
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+The generated rule sets in data/ contain material from the third parties below.
+
+--------------------------------------------------------------------------------
+Microsoft Learn (CC BY 4.0)
+--------------------------------------------------------------------------------
+
+The abbreviations, name lengths, character rules and uniqueness scopes in
+data/azure/rules.json are taken from these Microsoft Learn pages, © Microsoft
+Corporation, licensed under the Creative Commons Attribution 4.0 International
+licence (https://creativecommons.org/licenses/by/4.0/):
+
+  - Abbreviation recommendations for Azure resources
+    https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations
+  - Naming rules and restrictions for Azure resources
+    https://learn.microsoft.com/azure/azure-resource-manager/management/resource-name-rules
+
+Changes: the tables were parsed from their Markdown source at the commits named
+in data/azure/sources.json, keyed by Terraform resource type, reduced to plain
+text, and, where data/azure/curation.json says so, narrowed to one of the
+values the page states.
+
+--------------------------------------------------------------------------------
+Azure Verified Modules naming utility (MIT)
+--------------------------------------------------------------------------------
+
+The character patterns in data/azure/rules.json are taken from
+https://github.com/Azure/terraform-azure-avm-utl-naming
+
+    MIT License
+
+    Copyright (c) Microsoft Corporation.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
+
+--------------------------------------------------------------------------------
+aztft (MPL-2.0)
+--------------------------------------------------------------------------------
+
+The Terraform resource type to Azure resource type mapping behind the
+vendor_type fields of data/azure/rules.json is read from
+https://github.com/magodo/aztft (internal/resmap/map.json), licensed under the
+Mozilla Public License 2.0. No aztft source file is included in this product;
+its source is available at that address.
