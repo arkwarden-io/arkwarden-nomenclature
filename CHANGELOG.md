@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.1](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/nomenclature-v0.1.0...nomenclature-v0.1.1) (2026-12-05)
+
+
+### Features
+
+* **google:** add Google's naming rules and blueprint abbreviations for every google resource type ([#8](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/8)) ([a26fd0b](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/a26fd0b60b51583dda3fb15eb61ec7d4050555db331ae4e75381676dcc7742ea))
+
+
+### Build & Dependencies
+
+* **deps:** bump Biome to 2.6.9 and refresh the pinned actions ([#5](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/5)) ([6f0b9ff](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/6f0b9fffc5b94db1b4dfe942979240b3c104eeaacead335f95fc4b7f403ce081))
+
 ## 0.1.0 (2026-12-05)
 
 
