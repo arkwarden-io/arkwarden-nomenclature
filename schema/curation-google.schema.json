@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/arkwarden-io/arkwarden-nomenclature/schema/curation-google.schema.json",
+  "title": "Hand curation of the Google Cloud naming rule set",
+  "description": "Choices a person made where Google's API reference does not decide on its own. Every rule quotes Google's words, and every choice gives its reason.",
+  "type": "object",
+  "required": ["resources"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "resources": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*_[a-z0-9_]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["reason"],
+        "additionalProperties": false,
+        "minProperties": 2,
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 10
+          },
+          "name_attribute": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]*$"
+          },
+          "discovery_schema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "abbreviation_row": {
+            "type": ["string", "null"],
+            "minLength": 1
+          },
+          "rules": {
+            "type": "object",
+            "required": ["quote"],
+            "additionalProperties": false,
+            "properties": {
+              "quote": {
+                "type": "string",
+                "minLength": 10
+              },
+              "page": {
+                "type": "string",
+                "minLength": 1
+              },
+              "min_length": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "max_length": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "pattern": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope": {
+                "enum": ["global", "project", "region", "parent", "other"]
+              }
+            }
+          },
+          "exclude_rules": {
+            "const": true
+          },
+          "own_resource": {
+            "const": true
+          }
+        }
+      }
+    }
+  }
+}

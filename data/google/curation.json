@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schema/curation-google.schema.json",
+  "resources": {
+    "google_folder": {
+      "reason": "A folder's own name is a number Google assigns; the name people choose is display_name. Google's regular expression for it uses Unicode classes (\\p{L}), which the checker does not run, so only its length and words are kept.",
+      "name_attribute": "display_name",
+      "rules": {
+        "quote": "The display name must start and end with a letter or digit, may contain letters, digits, spaces, hyphens and underscores and can be no longer than 30 characters.",
+        "max_length": 30,
+        "scope": "parent"
+      }
+    },
+    "google_project": {
+      "reason": "name is the project's display name; the project ID, which the blueprint convention and Google's rules are about, is project_id. Google states the rule in words; the pattern encodes exactly those words.",
+      "name_attribute": "project_id",
+      "rules": {
+        "quote": "It must be 6 to 30 lowercase letters, digits, or hyphens. It must start with a letter. Trailing hyphens are prohibited.",
+        "min_length": 6,
+        "max_length": 30,
+        "pattern": "^[a-z][-a-z0-9]{4,28}[a-z0-9]$",
+        "scope": "global"
+      }
+    },
+    "google_project_iam_custom_role": {
+      "reason": "Google states the characters in words; the pattern encodes exactly those words. A hyphen is not among them, so the blueprint's example rl-customcomputeadmin is not a valid role ID: use rl_ or rl. as the separator.",
+      "rules": {
+        "quote": "A role ID may contain alphanumeric characters, underscores (`_`), and periods (`.`). It must contain a minimum of 3 characters and a maximum of 64 characters.",
+        "min_length": 3,
+        "max_length": 64,
+        "pattern": "^[a-zA-Z0-9_.]+$"
+      }
+    },
+    "google_organization_iam_custom_role": {
+      "reason": "Google states the characters in words; the pattern encodes exactly those words. A hyphen is not among them, so the blueprint's example rl-customcomputeadmin is not a valid role ID: use rl_ or rl. as the separator.",
+      "rules": {
+        "quote": "A role ID may contain alphanumeric characters, underscores (`_`), and periods (`.`). It must contain a minimum of 3 characters and a maximum of 64 characters.",
+        "min_length": 3,
+        "max_length": 64,
+        "pattern": "^[a-zA-Z0-9_.]+$"
+      }
+    },
+    "google_compute_firewall_policy": {
+      "reason": "For a hierarchical firewall policy, name is a numeric ID Google assigns; the name people choose is short_name.",
+      "name_attribute": "short_name"
+    },
+    "google_storage_bucket": {
+      "reason": "The Cloud Storage JSON API reference states no bucket name rules; the Cloud Storage documentation does. The pattern encodes its character, start, end and per-component rules without lookarounds, so RE2 (Go) runs it too; the \"goog\" prefix, \"google\" and IP-address rules are not encoded.",
+      "rules": {
+        "page": "bucket-names",
+        "quote": "Bucket names can only contain lowercase letters, numeric characters, dashes (-), underscores (_), and dots (.). Bucket names must start and end with a number or letter. Bucket names must contain 3-63 characters. Names containing dots can contain up to 222 characters, but each dot-separated component can be no longer than 63 characters. Every bucket name must be globally unique.",
+        "min_length": 3,
+        "max_length": 222,
+        "pattern": "^(?:[a-z0-9][a-z0-9_-]{1,61}[a-z0-9]|[a-z0-9][a-z0-9_-]{0,62}(?:\\.[a-z0-9_-]{1,63})*\\.[a-z0-9_-]{0,62}[a-z0-9])$",
+        "scope": "global"
+      }
+    },
+    "google_compute_instance_from_template": {
+      "reason": "Creates a Compute Engine instance from a template; its name is the instance's name.",
+      "own_resource": true
+    },
+    "google_compute_network_firewall_policy_with_rules": {
+      "reason": "Creates a network firewall policy together with its rules; its name is the policy's name.",
+      "own_resource": true
+    },
+    "google_compute_region_network_firewall_policy_with_rules": {
+      "reason": "Creates a regional network firewall policy together with its rules; its name is the policy's name.",
+      "own_resource": true
+    },
+    "google_compute_per_instance_config": {
+      "reason": "name is the name of a managed instance inside the group, not of the instance group manager the provider records as its API resource.",
+      "exclude_rules": true
+    },
+    "google_compute_region_per_instance_config": {
+      "reason": "name is the name of a managed instance inside the group, not of the instance group manager the provider records as its API resource.",
+      "exclude_rules": true
+    },
+    "google_compute_resource_policy_attachment": {
+      "reason": "name is the resource policy being attached, not the instance the provider records as its API resource.",
+      "exclude_rules": true
+    },
+    "google_compute_organization_security_policy_association": {
+      "reason": "name is the association's name, not the security policy the provider records as its API resource.",
+      "exclude_rules": true
+    }
+  }
+}

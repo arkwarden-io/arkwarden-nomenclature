@@ -8,8 +8,9 @@ name: upstream
 #   That is what proves the committed data is the generator's output and not a
 #   hand edit.
 # - Every Monday, look for newer versions of the pinned inputs (Microsoft's
-#   pages, the AVM data, aztft, the provider) and fail with the list, so the
-#   failing run is the reminder to bump sources.json.
+#   pages, the AVM data, aztft, Google's discovery documents, the providers),
+#   and check that the Google docs pages still say what the data quotes; fail
+#   with the list, so the failing run is the reminder to bump sources.json.
 
 on:
   pull_request:
@@ -57,18 +58,19 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm generate:azure
+      - run: pnpm generate:google
 
       - name: The committed data is the generator's output
         run: |
           if ! git diff --exit-code -- data/; then
-            echo "::error::data/ differs from the generator's output. Run pnpm generate:azure and commit the result."
+            echo "::error::data/ differs from the generator's output. Run pnpm generate:azure and pnpm generate:google and commit the result."
             exit 1
           fi
 
   drift:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: read
     steps:

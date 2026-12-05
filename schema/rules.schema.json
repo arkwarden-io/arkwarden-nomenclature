@@ -105,6 +105,7 @@
             "global",
             "tenant",
             "subscription",
+            "project",
             "resource_group",
             "region",
             "parent",

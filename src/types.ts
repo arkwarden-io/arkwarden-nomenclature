@@ -4,7 +4,7 @@
  * Where a name must be unique.
  *
  * - `global`: across the whole cloud (it usually becomes part of a DNS name).
- * - `tenant`, `subscription`, `resource_group`, `region`: within that container.
+ * - `tenant`, `subscription`, `project`, `resource_group`, `region`: within that container.
  * - `parent`: within the parent resource named in `scope_text`.
  * - `other`: the vendor's wording does not reduce to one of the above; read `scope_text`.
  */
@@ -12,6 +12,7 @@ export type Scope =
   | "global"
   | "tenant"
   | "subscription"
+  | "project"
   | "resource_group"
   | "region"
   | "parent"

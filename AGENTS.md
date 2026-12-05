@@ -22,6 +22,11 @@ instead:
   abbreviation or length it sets must name a row or a number on Microsoft's page. The generator
   fails otherwise. Keep it that way: a value nobody can trace to the vendor is not a vendor rule.
 
+`data/google/` works the same way with `pnpm generate:google` (needs git and terraform). Its
+inputs are `sources.json`, `abbreviations.json` (Google's blueprint table, transcribed) and
+`curation.json`, whose rules must quote Google's words: the generator checks a quote against the API
+description, and the weekly drift run checks quotes from docs pages against the live page.
+
 The `upstream` workflow regenerates on every pull request that touches the data or the generator
 and fails when the committed files differ.
 
@@ -31,6 +36,11 @@ and fails when the committed files differ.
   and scope. aztft only maps types; the AVM utility only supplies compiled patterns, used when all
   its entries for a type agree. Do not add a source that invents slugs (azurecaf was rejected for
   that: its lengths disagree with Microsoft's, for example 1-63 for container registries against 5-50).
+- **Google's API reference is the authority for Google Cloud.** A pattern comes only from a regular
+  expression Google gives, from "RFC 1035" as Google defines it, or from a sentence form the parser
+  recognises in full. Anything else stays in words with `pattern: null`, because `name-invalid` in
+  Refactor is a verified finding: a pattern stricter than Google rejects names Google accepts.
+- **Patterns must run in RE2** (Go reads the same JSON): no lookarounds, back-references or `\p{…}`.
 - **Unknown is not valid.** `rules: null` and `checkName` returning `null` mean "cannot check".
   Never default a missing rule to a permissive one.
 - **Parsers fail loudly.** A table row they do not understand throws. Do not change that to a skip:
