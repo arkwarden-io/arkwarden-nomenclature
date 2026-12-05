@@ -3,7 +3,8 @@
   "pull-request-header": "Automated release PR: merging this tags the release and publishes @arkwarden/nomenclature to npm.",
   "packages": {
     ".": {
-      "package-name": "@arkwarden/nomenclature"
+      "package-name": "@arkwarden/nomenclature",
+      "initial-version": "0.1.0"
     }
   },
   "release-type": "node",
