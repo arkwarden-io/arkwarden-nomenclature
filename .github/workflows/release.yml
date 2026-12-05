@@ -8,6 +8,10 @@ name: release
 on:
   push:
     branches: [main]
+  # Publishes the version on main when npm does not have it yet (a failed publish,
+  # or a tagged version never published). Versions npm already has are skipped.
+  # Does not run release-please.
+  workflow_dispatch:
 
 permissions: {}
 
@@ -27,7 +31,10 @@ jobs:
     steps:
       # A pull request opened with GITHUB_TOKEN starts no workflow, so without the
       # PAT the release PR would carry no checks. Say so in the run.
+      # Step-level guards, not a job-level one: a skipped job leaves the `needs`
+      # context of the jobs below unreliable.
       - name: Warn when the release PR will have no checks
+        if: github.event_name == 'push'
         env:
           RELEASE_PLEASE_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
         run: |
@@ -37,6 +44,7 @@ jobs:
 
       - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         id: release
+        if: github.event_name == 'push'
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
           config-file: release-please-config.json
@@ -45,7 +53,7 @@ jobs:
   # The tests, on the commit about to be published: a published version cannot be withdrawn.
   verify:
     needs: release-please
-    if: needs.release-please.outputs.release_created == 'true'
+    if: needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -70,7 +78,7 @@ jobs:
   # Install scripts are off and no cache is restored.
   build:
     needs: [release-please, verify]
-    if: github.ref == 'refs/heads/main' && needs.release-please.outputs.release_created == 'true'
+    if: github.ref == 'refs/heads/main' && (needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -107,7 +115,7 @@ jobs:
   # dependencies: it checks the tarball `build` made and uploads it.
   publish:
     needs: [release-please, verify, build]
-    if: github.ref == 'refs/heads/main' && needs.release-please.outputs.release_created == 'true'
+    if: github.ref == 'refs/heads/main' && (needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch')
     # Protected environment: main only. NPM_TOKEN (first publish only) lives here,
     # and the npm trusted publisher requires this environment.
     environment: npm
@@ -169,4 +177,4 @@ jobs:
             echo "already published: ${name}@${ver}"
             exit 0
           fi
-          npm publish pack/*.tgz --provenance --access public --ignore-scripts
+          npm publish ./pack/*.tgz --provenance --access public --ignore-scripts
