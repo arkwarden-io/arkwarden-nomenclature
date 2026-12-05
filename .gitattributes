@@ -1,0 +1,4 @@
+* text=auto eol=lf
+pnpm-lock.yaml -diff linguist-generated=true
+data/*/rules.json linguist-generated=true
+data/*/REPORT.md linguist-generated=true

@@ -1,0 +1,79 @@
+{
+  "name": "@arkwarden/nomenclature",
+  "version": "0.0.0",
+  "description": "Cloud resource naming rules and abbreviations per Terraform resource type, taken from each vendor's own pages, with a checker.",
+  "license": "Apache-2.0",
+  "author": "Gabriel Ignat",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arkwarden-io/arkwarden-nomenclature.git"
+  },
+  "keywords": [
+    "terraform",
+    "naming-convention",
+    "azure",
+    "cloud-adoption-framework",
+    "abbreviations"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public",
+    "provenance": true
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./azure": {
+      "types": "./dist/src/azure.d.ts",
+      "import": "./dist/src/azure.js",
+      "default": "./dist/src/azure.js"
+    },
+    "./check": {
+      "types": "./dist/src/check.d.ts",
+      "import": "./dist/src/check.js",
+      "default": "./dist/src/check.js"
+    },
+    "./types": {
+      "types": "./dist/src/types.d.ts",
+      "import": "./dist/src/types.js",
+      "default": "./dist/src/types.js"
+    },
+    "./data/azure/rules.json": "./dist/data/azure/rules.json",
+    "./schema/rules.schema.json": "./schema/rules.schema.json"
+  },
+  "files": [
+    "dist/",
+    "schema/",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check:package": "publint --strict && attw --pack --profile esm-only",
+    "format": "biome format --write .",
+    "generate:azure": "node scripts/generate-azure.ts",
+    "lint": "biome check .",
+    "lint:ci": "biome ci .",
+    "lint:fix": "biome check --write .",
+    "test": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:run": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@biomejs/biome": "2.6.8",
+    "@types/node": "^24.0.0",
+    "@vitest/coverage-v8": "^5.1.1",
+    "ajv": "^8.20.0",
+    "lefthook": "^2.2.2",
+    "publint": "^0.3.25",
+    "typescript": "7.0.2",
+    "vitest": "^5.1.1"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.22.0"
+}

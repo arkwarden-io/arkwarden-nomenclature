@@ -1,0 +1,314 @@
+{
+  "$schema": "../../schema/curation.schema.json",
+  "resources": {
+    "azurerm_resource_group": {
+      "reason": "aztft writes the type with its subscription scope (Microsoft.Resources/subscriptions/resourceGroups); Microsoft's pages list it as Microsoft.Resources/resourceGroups.",
+      "vendor_type": "Microsoft.Resources/resourceGroups"
+    },
+    "azurerm_ai_foundry": {
+      "reason": "A Foundry hub is a Machine Learning workspace of kind Hub; this Terraform type always creates that kind.",
+      "abbreviation_row": "Foundry hub"
+    },
+    "azurerm_ai_foundry_project": {
+      "reason": "A Foundry hub project is a Machine Learning workspace of kind Project; this Terraform type always creates that kind.",
+      "abbreviation_row": "Foundry hub project"
+    },
+    "azurerm_app_service_environment_v3": {
+      "reason": "The v3 resource is an App Service environment; \"Hosting environment\" is the older name of the same Azure type.",
+      "abbreviation_row": "App Service environment"
+    },
+    "azurerm_bot_service_azure_bot": {
+      "reason": "Creates a bot service of kind azurebot, the only kind Microsoft gives an abbreviation.",
+      "abbreviation_row": "Bot service"
+    },
+    "azurerm_bot_channels_registration": {
+      "reason": "Microsoft's abbreviation covers only the azurebot kind; a channels registration is a different kind.",
+      "abbreviation_row": null
+    },
+    "azurerm_bot_web_app": {
+      "reason": "Microsoft's abbreviation covers only the azurebot kind; this Terraform type creates the sdk kind.",
+      "abbreviation_row": null
+    },
+    "azurerm_cdn_profile": {
+      "reason": "A classic CDN profile; Front Door Standard/Premium profiles have their own Terraform type.",
+      "abbreviation_row": "CDN profile"
+    },
+    "azurerm_cdn_frontdoor_profile": {
+      "reason": "This Terraform type creates Front Door Standard/Premium profiles only.",
+      "abbreviation_row": "Front Door (Standard/Premium) profile"
+    },
+    "azurerm_cosmosdb_account": {
+      "reason": "The API decides the abbreviation: kind MongoDB, or the EnableCassandra, EnableGremlin or EnableTable capability; anything else is the NoSQL API.",
+      "abbreviation_row": "Azure Cosmos DB for NoSQL account",
+      "abbreviation_variants": [
+        {
+          "when": { "path": "kind", "equals": "MongoDB" },
+          "abbreviation_row": "Azure Cosmos DB for MongoDB account"
+        },
+        {
+          "when": { "path": "capabilities.name", "equals": "EnableCassandra" },
+          "abbreviation_row": "Azure Cosmos DB for Apache Cassandra account"
+        },
+        {
+          "when": { "path": "capabilities.name", "equals": "EnableGremlin" },
+          "abbreviation_row": "Azure Cosmos DB for Apache Gremlin account"
+        },
+        {
+          "when": { "path": "capabilities.name", "equals": "EnableTable" },
+          "abbreviation_row": "Azure Cosmos DB for Table account"
+        }
+      ]
+    },
+    "azurerm_firewall_policy": {
+      "reason": "An Azure Firewall policy; the WAF policy Microsoft lists under the same Azure type is azurerm_web_application_firewall_policy in Terraform.",
+      "abbreviation_row": "Firewall policy"
+    },
+    "azurerm_web_application_firewall_policy": {
+      "reason": "Microsoft lists the WAF policy abbreviation under Microsoft.Network/firewallPolicies, but the Application Gateway WAF policy this Terraform type creates is Microsoft.Network/applicationGatewayWebApplicationFirewallPolicies.",
+      "abbreviation_row": "Web Application Firewall (WAF) policy"
+    },
+    "azurerm_linux_function_app": {
+      "reason": "A function app is a Microsoft.Web/sites resource of a function kind.",
+      "abbreviation_row": "Function app"
+    },
+    "azurerm_windows_function_app": {
+      "reason": "A function app is a Microsoft.Web/sites resource of a function kind.",
+      "abbreviation_row": "Function app"
+    },
+    "azurerm_function_app_flex_consumption": {
+      "reason": "A function app is a Microsoft.Web/sites resource of a function kind.",
+      "abbreviation_row": "Function app"
+    },
+    "azurerm_linux_web_app": {
+      "reason": "A web app is a Microsoft.Web/sites resource of an app kind.",
+      "abbreviation_row": "Web app"
+    },
+    "azurerm_windows_web_app": {
+      "reason": "A web app is a Microsoft.Web/sites resource of an app kind.",
+      "abbreviation_row": "Web app"
+    },
+    "azurerm_logic_app_standard": {
+      "reason": "A Standard logic app is a Microsoft.Web/sites resource of kind workflowapp; Microsoft gives that kind no abbreviation (its \"Logic app\" row is the Consumption Microsoft.Logic/workflows type).",
+      "abbreviation_row": null
+    },
+    "azurerm_hdinsight_hadoop_cluster": {
+      "reason": "The cluster type is fixed by the Terraform type.",
+      "abbreviation_row": "HDInsight - Hadoop cluster"
+    },
+    "azurerm_hdinsight_hbase_cluster": {
+      "reason": "The cluster type is fixed by the Terraform type.",
+      "abbreviation_row": "HDInsight - HBase cluster"
+    },
+    "azurerm_hdinsight_kafka_cluster": {
+      "reason": "The cluster type is fixed by the Terraform type.",
+      "abbreviation_row": "HDInsight - Kafka cluster"
+    },
+    "azurerm_hdinsight_spark_cluster": {
+      "reason": "The cluster type is fixed by the Terraform type.",
+      "abbreviation_row": "HDInsight - Spark cluster"
+    },
+    "azurerm_hdinsight_interactive_query_cluster": {
+      "reason": "Microsoft gives Interactive Query clusters no abbreviation.",
+      "abbreviation_row": null
+    },
+    "azurerm_kubernetes_cluster_node_pool": {
+      "reason": "The mode decides the abbreviation, and an omitted mode is User.",
+      "abbreviation_row": "AKS user node pool",
+      "abbreviation_variants": [
+        {
+          "when": { "path": "mode", "equals": "System" },
+          "abbreviation_row": "AKS system node pool"
+        }
+      ]
+    },
+    "azurerm_lb": {
+      "reason": "A load balancer is internal when a frontend IP configuration sits in a subnet, and external otherwise.",
+      "abbreviation_row": "Load balancer (external)",
+      "abbreviation_variants": [
+        {
+          "when": { "path": "frontend_ip_configuration.subnet_id", "present": true },
+          "abbreviation_row": "Load balancer (internal)"
+        }
+      ]
+    },
+    "azurerm_managed_disk": {
+      "reason": "A disk that declares an operating system type is an OS disk; any other is a data disk.",
+      "abbreviation_row": "Managed disk (data)",
+      "abbreviation_variants": [
+        { "when": { "path": "os_type", "present": true }, "abbreviation_row": "Managed disk (OS)" }
+      ]
+    },
+    "azurerm_route_server": {
+      "reason": "Route Server is a Microsoft.Network/virtualHubs resource; this Terraform type creates only that.",
+      "abbreviation_row": "Route server"
+    },
+    "azurerm_virtual_hub": {
+      "reason": "This Terraform type creates Virtual WAN hubs; Route Server has its own Terraform type.",
+      "abbreviation_row": "Virtual WAN Hub"
+    },
+    "azurerm_storage_account": {
+      "reason": "\"VM storage account\" is a role (boot diagnostics), not something the resource's arguments show.",
+      "abbreviation_row": "Storage account"
+    },
+    "azurerm_virtual_network_gateway": {
+      "reason": "The gateway type decides the abbreviation.",
+      "abbreviation_row": "Virtual network gateway",
+      "abbreviation_variants": [
+        {
+          "when": { "path": "type", "equals": "ExpressRoute" },
+          "abbreviation_row": "ExpressRoute gateway"
+        }
+      ]
+    },
+    "azurerm_linux_virtual_machine": {
+      "reason": "Microsoft's 1-15 (Windows) and 1-64 (Linux) limits are for the host name; its note says the resource name can have up to 64 characters.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_windows_virtual_machine": {
+      "reason": "Microsoft's 1-15 (Windows) and 1-64 (Linux) limits are for the host name; its note says the resource name can have up to 64 characters.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_virtual_machine": {
+      "reason": "Microsoft's 1-15 (Windows) and 1-64 (Linux) limits are for the host name; its note says the resource name can have up to 64 characters.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_linux_virtual_machine_scale_set": {
+      "reason": "Microsoft's 1-15 (Windows) and 1-64 (Linux) limits are for the host name; its note says the resource name can have up to 64 characters.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_windows_virtual_machine_scale_set": {
+      "reason": "Microsoft's 1-15 (Windows) and 1-64 (Linux) limits are for the host name; its note says the resource name can have up to 64 characters.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_orchestrated_virtual_machine_scale_set": {
+      "reason": "Microsoft's 1-15 (Windows) and 1-64 (Linux) limits are for the host name; its note says the resource name can have up to 64 characters.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_virtual_machine_scale_set": {
+      "reason": "Microsoft's 1-15 (Windows) and 1-64 (Linux) limits are for the host name; its note says the resource name can have up to 64 characters.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_dev_test_linux_virtual_machine": {
+      "reason": "The Linux limit of the two Microsoft states.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_dev_test_windows_virtual_machine": {
+      "reason": "The Windows limit of the two Microsoft states.",
+      "min_length": 1,
+      "max_length": 15
+    },
+    "azurerm_machine_learning_compute_instance": {
+      "reason": "Microsoft's limit for a compute instance.",
+      "min_length": 3,
+      "max_length": 24
+    },
+    "azurerm_machine_learning_compute_cluster": {
+      "reason": "Microsoft's limit for AML compute, which a compute cluster is.",
+      "min_length": 3,
+      "max_length": 32
+    },
+    "azurerm_machine_learning_inference_cluster": {
+      "reason": "Microsoft's limit for other compute types.",
+      "min_length": 2,
+      "max_length": 16
+    },
+    "azurerm_machine_learning_synapse_spark": {
+      "reason": "Microsoft's limit for other compute types.",
+      "min_length": 2,
+      "max_length": 16
+    },
+    "azurerm_machine_learning_datastore_blobstorage": {
+      "reason": "Microsoft states only a maximum.",
+      "max_length": 255
+    },
+    "azurerm_machine_learning_datastore_datalake_gen2": {
+      "reason": "Microsoft states only a maximum.",
+      "max_length": 255
+    },
+    "azurerm_machine_learning_datastore_fileshare": {
+      "reason": "Microsoft states only a maximum.",
+      "max_length": 255
+    },
+    "azurerm_policy_definition": {
+      "reason": "The resource name limit; the display name is a separate argument.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_policy_set_definition": {
+      "reason": "The resource name limit; the display name is a separate argument.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_management_group_policy_set_definition": {
+      "reason": "The resource name limit; the display name is a separate argument.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_management_group_policy_assignment": {
+      "reason": "The resource name limit at management group scope; the display name is a separate argument.",
+      "min_length": 1,
+      "max_length": 24
+    },
+    "azurerm_subscription_policy_assignment": {
+      "reason": "The resource name limit; the display name is a separate argument.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_resource_group_policy_assignment": {
+      "reason": "The resource name limit; the display name is a separate argument.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_resource_policy_assignment": {
+      "reason": "The resource name limit; the display name is a separate argument.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_management_group_policy_exemption": {
+      "reason": "The resource name limit; the display name is a separate argument.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_subscription_policy_exemption": {
+      "reason": "The resource name limit; the display name is a separate argument.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_resource_group_policy_exemption": {
+      "reason": "The resource name limit; the display name is a separate argument.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_resource_policy_exemption": {
+      "reason": "The resource name limit; the display name is a separate argument.",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "azurerm_role_assignment": {
+      "reason": "The name is a GUID of exactly 36 characters.",
+      "min_length": 36,
+      "max_length": 36
+    },
+    "azurerm_role_definition": {
+      "reason": "The Terraform name is the role's display name; the Azure resource name Microsoft's rule covers is the GUID in role_definition_id.",
+      "exclude_rules": true
+    },
+    "azurerm_marketplace_role_assignment": {
+      "reason": "The name is a GUID of exactly 36 characters.",
+      "min_length": 36,
+      "max_length": 36
+    },
+    "azurerm_blueprint_assignment": {
+      "reason": "Microsoft states only a maximum.",
+      "max_length": 90
+    }
+  }
+}

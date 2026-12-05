@@ -1,0 +1,15 @@
+# Owners are requested for review on any PR touching matching paths.
+*                                @IgnatG
+
+# The data and what decides it.
+/data/                           @IgnatG
+/scripts/                        @IgnatG
+
+# The publish path and what decides which dependencies install.
+/.github/workflows/              @IgnatG
+/.github/zizmor.yml              @IgnatG
+/.github/CODEOWNERS              @IgnatG
+/pnpm-workspace.yaml             @IgnatG
+/pnpm-lock.yaml                  @IgnatG
+/release-please-config.json      @IgnatG
+/.release-please-manifest.json   @IgnatG

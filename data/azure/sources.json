@@ -1,0 +1,37 @@
+{
+  "provider": { "source": "hashicorp/azurerm", "version": "5.16.0" },
+  "inputs": {
+    "abbreviations": {
+      "name": "Microsoft Cloud Adoption Framework: abbreviation recommendations for Azure resources",
+      "repository": "MicrosoftDocs/cloud-adoption-framework",
+      "commit": "398a15e184b3d731ee146a967a385cf831f074a3",
+      "path": "docs/ready/azure-best-practices/resource-abbreviations.md",
+      "page": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations",
+      "licence": "CC-BY-4.0"
+    },
+    "nameRules": {
+      "name": "Microsoft Learn: naming rules and restrictions for Azure resources",
+      "repository": "MicrosoftDocs/azure-docs",
+      "commit": "ffc3ba27ddb255a4b2c829bf3ab0790bf168dfa7",
+      "path": "articles/azure-resource-manager/management/resource-name-rules.md",
+      "page": "https://learn.microsoft.com/azure/azure-resource-manager/management/resource-name-rules",
+      "licence": "CC-BY-4.0"
+    },
+    "avm": {
+      "name": "Azure Verified Modules naming utility: compiled character patterns",
+      "repository": "Azure/terraform-azure-avm-utl-naming",
+      "commit": "ea92c1f00a1954350c867da74ede442ff5797769",
+      "path": "data/resource-name-rules.json",
+      "page": "https://github.com/Azure/terraform-azure-avm-utl-naming",
+      "licence": "MIT"
+    },
+    "aztft": {
+      "name": "aztft: Terraform resource type to Azure resource type map",
+      "repository": "magodo/aztft",
+      "commit": "9e74bf39c1b2f7d9e0bd3cd469fff87b933526ee",
+      "path": "internal/resmap/map.json",
+      "page": "https://github.com/magodo/aztft",
+      "licence": "MPL-2.0"
+    }
+  }
+}

@@ -1,0 +1,130 @@
+// SPDX-License-Identifier: Apache-2.0
+import { describe, expect, it } from "vitest";
+import {
+  cells,
+  lengthNumbers,
+  normaliseScope,
+  parseAbbreviations,
+  parseLength,
+  parseNameRules,
+  plainText,
+} from "../scripts/azure/parse.ts";
+
+describe("cells", () => {
+  it("keeps escaped pipes and pipes in code spans inside the cell", () => {
+    expect(cells("> | vm | resource group | 1-64 | no `\\ | ;` or \\| here |")).toEqual([
+      "vm",
+      "resource group",
+      "1-64",
+      "no `\\ | ;` or | here",
+    ]);
+  });
+
+  it("returns nothing for a line that is not a table row", () => {
+    expect(cells("Some prose.")).toEqual([]);
+  });
+});
+
+describe("parseAbbreviations", () => {
+  const md = [
+    "| Resource | Resource provider namespace | Abbreviation |",
+    "|--|--|--|",
+    "| Storage account | `Microsoft.Storage/storageAccounts` | `st` |",
+    "| Azure OpenAI Service | `Microsoft.CognitiveServices/accounts` (kind: `OpenAI`) | `oai` |",
+    "| Load balancer (internal) | `Microsoft.Network/loadBalancers` | `lbi`|",
+    "| Azure Policy definition | `Microsoft.Authorization/policyDefinitions` | <*descriptive*> |",
+    "| DNS zone | `Microsoft.Network/dnsZones` | \\<*DNS domain name*> |",
+  ].join("\n");
+
+  it("reads plain and qualified rows and skips rows without an abbreviation", () => {
+    expect(parseAbbreviations(md)).toEqual([
+      {
+        label: "Storage account",
+        armType: "Microsoft.Storage/storageAccounts",
+        qualifier: null,
+        abbreviation: "st",
+      },
+      {
+        label: "Azure OpenAI Service",
+        armType: "Microsoft.CognitiveServices/accounts",
+        qualifier: { attribute: "kind", value: "OpenAI" },
+        abbreviation: "oai",
+      },
+      {
+        label: "Load balancer (internal)",
+        armType: "Microsoft.Network/loadBalancers",
+        qualifier: null,
+        abbreviation: "lbi",
+      },
+    ]);
+  });
+
+  it("refuses a row it does not understand rather than dropping it", () => {
+    expect(() => parseAbbreviations("| X | Microsoft.X/y | `x` |")).toThrow(/unrecognised/);
+  });
+
+  it("refuses a page with no rows", () => {
+    expect(() => parseAbbreviations("# Nothing here")).toThrow(/no abbreviation rows/);
+  });
+});
+
+describe("parseNameRules", () => {
+  const md = [
+    "## Microsoft.Storage",
+    "",
+    "> | Entity | Scope | Length | Valid Characters |",
+    "> | --- | --- | --- | --- |",
+    "> | storageAccounts | global | 3-24 | Lowercase letters and numbers. |",
+    "> | storageAccounts / blobServices / containers | storage account | 3-63 | Lowercase letters, numbers, and hyphens. |",
+    "",
+    "## Next steps",
+  ].join("\n");
+
+  it("prefixes each entity with its namespace", () => {
+    expect(parseNameRules(md).map((r) => r.armType)).toEqual([
+      "Microsoft.Storage/storageAccounts",
+      "Microsoft.Storage/storageAccounts/blobServices/containers",
+    ]);
+  });
+
+  it("refuses a row that does not split into four cells", () => {
+    expect(() => parseNameRules("## Microsoft.X\n> | a | b | c |")).toThrow(/four cells/);
+  });
+
+  it("refuses a row before any namespace", () => {
+    expect(() => parseNameRules("> | a | b | c | d |")).toThrow(/before any namespace/);
+  });
+});
+
+describe("text helpers", () => {
+  it("flattens inline Markdown", () => {
+    expect(
+      plainText("Alphanumerics<br><br>Start with **a letter**. See `x` [docs](https://x)"),
+    ).toBe("Alphanumerics Start with a letter. See x docs");
+  });
+
+  it("reads only plain ranges as lengths", () => {
+    expect(parseLength("3-24")).toEqual({ min: 3, max: 24 });
+    expect(parseLength("1-15 (Windows)<br>1-64 (Linux)")).toBeNull();
+    expect(parseLength("36")).toBeNull();
+    expect(parseLength("9-3")).toBeNull();
+  });
+
+  it("lists every number a length cell states", () => {
+    expect(lengthNumbers("1-15 (Windows)<br>1-64 (Linux)")).toEqual([1, 15, 1, 64]);
+  });
+
+  it.each([
+    ["global", "global"],
+    ["Tenant", "tenant"],
+    ["subscription", "subscription"],
+    ["resource group", "resource_group"],
+    ["Azure region", "region"],
+    ["storage account", "parent"],
+    ["Global or per domain; see note below.", "other"],
+    ["Management groups, Subscriptions, Resource groups", "other"],
+    ["resource group & region (See note below)", "other"],
+  ])("normalises the scope %j", (text, scope) => {
+    expect(normaliseScope(text)).toBe(scope);
+  });
+});
