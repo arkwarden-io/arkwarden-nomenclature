@@ -1,0 +1,231 @@
+// SPDX-License-Identifier: Apache-2.0
+import { describe, expect, it } from "vitest";
+import { build, type Inputs } from "../scripts/azure/build.ts";
+import type { AbbreviationRow, NameRuleRow } from "../scripts/azure/parse.ts";
+
+const row = (
+  label: string,
+  armType: string,
+  abbreviation: string,
+  qualifier?: [string, string],
+): AbbreviationRow => ({
+  label,
+  armType,
+  abbreviation,
+  qualifier: qualifier ? { attribute: qualifier[0], value: qualifier[1] } : null,
+});
+
+const rule = (armType: string, lengthText: string, scopeText = "resource group"): NameRuleRow => ({
+  armType,
+  scopeText,
+  lengthText,
+  charactersText: "Alphanumerics",
+});
+
+const plane = (provider: string, ...types: string[]) => ({ management_plane: { provider, types } });
+
+function inputs(overrides: Partial<Inputs> = {}): Inputs {
+  return {
+    schema: {
+      azurerm_storage_account: { attributes: ["name"] },
+      azurerm_cognitive_account: { attributes: ["kind", "name"] },
+      azurerm_lb: { attributes: ["name"] },
+      azurerm_linux_virtual_machine: { attributes: ["name"] },
+      azurerm_thing: { attributes: ["name"] },
+    },
+    aztft: {
+      azurerm_storage_account: plane("Microsoft.Storage", "storageAccounts"),
+      azurerm_cognitive_account: plane("Microsoft.CognitiveServices", "accounts"),
+      azurerm_lb: plane("Microsoft.Network", "loadBalancers"),
+      azurerm_linux_virtual_machine: plane("Microsoft.Compute", "virtualMachines"),
+    },
+    avm: {
+      storage_account: {
+        resource_type: "Microsoft.Storage/storageAccounts",
+        validation_complete: true,
+        regex: "^[a-z0-9]+$",
+        min_length: 3,
+        max_length: 24,
+      },
+    },
+    abbreviations: [
+      row("Storage account", "Microsoft.Storage/storageAccounts", "st"),
+      row("Azure OpenAI", "Microsoft.CognitiveServices/accounts", "oai", ["kind", "OpenAI"]),
+      row("Load balancer (internal)", "Microsoft.Network/loadBalancers", "lbi"),
+      row("Load balancer (external)", "Microsoft.Network/loadBalancers", "lbe"),
+      row("Virtual machine", "Microsoft.Compute/virtualMachines", "vm"),
+    ],
+    nameRules: [
+      rule("Microsoft.Storage/storageAccounts", "3-24", "global"),
+      rule("Microsoft.Compute/virtualMachines", "1-15 (Windows)<br>1-64 (Linux)"),
+    ],
+    curation: {},
+    ...overrides,
+  };
+}
+
+describe("build", () => {
+  it("joins a type to Microsoft's abbreviation and rules, with the AVM pattern", () => {
+    const { resources } = build(inputs());
+    expect(resources.azurerm_storage_account).toEqual({
+      vendor_type: "Microsoft.Storage/storageAccounts",
+      name_attribute: "name",
+      abbreviation: "st",
+      rules: {
+        min_length: 3,
+        max_length: 24,
+        length_text: "3-24",
+        pattern: "^[a-z0-9]+$",
+        allowed_characters: "Alphanumerics",
+        scope: "global",
+        scope_text: "global",
+      },
+    });
+  });
+
+  it("turns a qualified row into a variant when the type has that argument", () => {
+    const { resources } = build(inputs());
+    expect(resources.azurerm_cognitive_account?.abbreviation).toBeNull();
+    expect(resources.azurerm_cognitive_account?.abbreviation_variants).toEqual([
+      { when: { path: "kind", equals: "OpenAI" }, abbreviation: "oai" },
+    ]);
+  });
+
+  it("reports several plain rows instead of guessing", () => {
+    const { resources, report } = build(inputs());
+    expect(resources.azurerm_lb?.abbreviation).toBeNull();
+    expect(report.ambiguousAbbreviation).toEqual([
+      'azurerm_lb (Microsoft.Network/loadBalancers): lbi "Load balancer (internal)", lbe "Load balancer (external)"',
+    ]);
+  });
+
+  it("applies curation anchored to Microsoft's rows and numbers", () => {
+    const { resources, report } = build(
+      inputs({
+        curation: {
+          azurerm_lb: {
+            reason: "internal when in a subnet",
+            abbreviation_row: "Load balancer (external)",
+            abbreviation_variants: [
+              {
+                when: { path: "frontend_ip_configuration.subnet_id", present: true },
+                abbreviation_row: "Load balancer (internal)",
+              },
+            ],
+          },
+          azurerm_linux_virtual_machine: {
+            reason: "the resource name limit",
+            min_length: 1,
+            max_length: 64,
+          },
+        },
+      }),
+    );
+    expect(resources.azurerm_lb).toMatchObject({
+      abbreviation: "lbe",
+      abbreviation_variants: [{ abbreviation: "lbi" }],
+      curation: "internal when in a subnet",
+    });
+    expect(resources.azurerm_linux_virtual_machine?.rules).toMatchObject({
+      min_length: 1,
+      max_length: 64,
+    });
+    expect(report.ambiguousAbbreviation).toEqual([]);
+    expect(report.unparsedLength).toEqual([]);
+  });
+
+  it("keeps a worded length as text and reports it", () => {
+    const { resources, report } = build(inputs());
+    expect(resources.azurerm_linux_virtual_machine?.rules).toMatchObject({
+      min_length: null,
+      max_length: null,
+      length_text: "1-15 (Windows) 1-64 (Linux)",
+    });
+    expect(report.unparsedLength).toHaveLength(1);
+  });
+
+  it("leaves an unmapped type without rules and reports it", () => {
+    const { resources, report } = build(inputs());
+    expect(resources.azurerm_thing).toEqual({
+      vendor_type: null,
+      name_attribute: "name",
+      abbreviation: null,
+      rules: null,
+    });
+    expect(report.noVendorType).toEqual(["azurerm_thing"]);
+  });
+
+  it("drops the rules when curation says the Terraform name is not the Azure name", () => {
+    const { resources } = build(
+      inputs({
+        curation: {
+          azurerm_storage_account: { reason: "not the Azure name", exclude_rules: true },
+        },
+      }),
+    );
+    expect(resources.azurerm_storage_account?.rules).toBeNull();
+  });
+
+  it.each([
+    [
+      { azurerm_nope: { reason: "stale entry", abbreviation_row: "Storage account" } },
+      /no such resource/,
+    ],
+    [
+      { azurerm_lb: { reason: "a missing row", abbreviation_row: "Load balancer" } },
+      /does not have/,
+    ],
+    [
+      { azurerm_linux_virtual_machine: { reason: "made-up length", max_length: 80 } },
+      /not a number Microsoft states/,
+    ],
+    [{ azurerm_thing: { reason: "no rules row", max_length: 10 } }, /no rules row/],
+    [
+      {
+        azurerm_storage_account: {
+          reason: "contradiction",
+          exclude_rules: true as const,
+          max_length: 24,
+        },
+      },
+      /both excludes/,
+    ],
+  ])("refuses curation that is not anchored to the inputs (%#)", (curation, message) => {
+    expect(() => build(inputs({ curation }))).toThrow(message);
+  });
+
+  it("reports an AVM length that disagrees with Microsoft and keeps Microsoft's", () => {
+    const { resources, report } = build(
+      inputs({
+        avm: {
+          storage_account: {
+            resource_type: "Microsoft.Storage/storageAccounts",
+            validation_complete: true,
+            regex: "^[a-z0-9]+$",
+            min_length: 3,
+            max_length: 63,
+          },
+        },
+      }),
+    );
+    expect(resources.azurerm_storage_account?.rules?.max_length).toBe(24);
+    expect(report.avmLengthDisagreement).toHaveLength(1);
+  });
+
+  it("uses no pattern when AVM variants disagree or the pattern does not compile", () => {
+    const avm = (regex: string) => ({
+      resource_type: "Microsoft.Storage/storageAccounts",
+      validation_complete: true,
+      regex,
+      min_length: 3,
+      max_length: 24,
+    });
+    const conflict = build(inputs({ avm: { a: avm("^a$"), b: avm("^b$") } }));
+    expect(conflict.resources.azurerm_storage_account?.rules?.pattern).toBeNull();
+    expect(conflict.report.avmPatternConflict).toHaveLength(1);
+
+    const broken = build(inputs({ avm: { a: avm("^[a-z") } }));
+    expect(broken.resources.azurerm_storage_account?.rules?.pattern).toBeNull();
+    expect(broken.report.avmPatternConflict).toHaveLength(1);
+  });
+});

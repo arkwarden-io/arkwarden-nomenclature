@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/arkwarden-io/arkwarden-nomenclature/schema/curation.schema.json",
+  "title": "Hand curation of a cloud's naming rule set",
+  "description": "Choices a person made where the vendor's pages do not decide on their own. Every choice names the vendor row or number it rests on, and gives its reason.",
+  "type": "object",
+  "required": ["resources"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "resources": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9]*_[a-z0-9_]+$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["reason"],
+        "additionalProperties": false,
+        "minProperties": 2,
+        "properties": {
+          "reason": { "type": "string", "minLength": 10 },
+          "vendor_type": { "type": "string", "minLength": 1 },
+          "abbreviation_row": { "type": ["string", "null"], "minLength": 1 },
+          "abbreviation_variants": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["when", "abbreviation_row"],
+              "additionalProperties": false,
+              "properties": {
+                "when": { "$ref": "rules.schema.json#/$defs/condition" },
+                "abbreviation_row": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "min_length": { "type": "integer", "minimum": 1 },
+          "max_length": { "type": "integer", "minimum": 1 },
+          "exclude_rules": { "const": true }
+        }
+      }
+    }
+  }
+}

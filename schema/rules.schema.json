@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/arkwarden-io/arkwarden-nomenclature/schema/rules.schema.json",
+  "title": "Cloud resource naming rule set",
+  "description": "The vendor's naming rules and recommended abbreviation for each Terraform resource type of one cloud provider.",
+  "type": "object",
+  "required": ["cloud", "provider", "sources", "resources"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "cloud": { "enum": ["azure", "aws", "google"] },
+    "provider": {
+      "type": "object",
+      "required": ["source", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "url", "licence"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "format": "uri" },
+          "licence": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9]*_[a-z0-9_]+$" },
+      "additionalProperties": { "$ref": "#/$defs/resource" }
+    }
+  },
+  "$defs": {
+    "abbreviation": { "type": "string", "pattern": "^[a-z][a-z0-9]*$" },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["path", "equals"],
+          "additionalProperties": false,
+          "properties": { "path": { "$ref": "#/$defs/path" }, "equals": { "type": "string" } }
+        },
+        {
+          "type": "object",
+          "required": ["path", "present"],
+          "additionalProperties": false,
+          "properties": { "path": { "$ref": "#/$defs/path" }, "present": { "const": true } }
+        }
+      ]
+    },
+    "path": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*(\\.[a-z_][a-z0-9_]*)*$" },
+    "resource": {
+      "type": "object",
+      "required": ["vendor_type", "name_attribute", "abbreviation", "rules"],
+      "additionalProperties": false,
+      "properties": {
+        "vendor_type": { "type": ["string", "null"], "minLength": 1 },
+        "name_attribute": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" },
+        "abbreviation": { "oneOf": [{ "$ref": "#/$defs/abbreviation" }, { "type": "null" }] },
+        "abbreviation_variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["when", "abbreviation"],
+            "additionalProperties": false,
+            "properties": {
+              "when": { "$ref": "#/$defs/condition" },
+              "abbreviation": { "$ref": "#/$defs/abbreviation" }
+            }
+          }
+        },
+        "rules": { "oneOf": [{ "$ref": "#/$defs/rules" }, { "type": "null" }] },
+        "curation": { "type": "string", "minLength": 1 }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "required": [
+        "min_length",
+        "max_length",
+        "length_text",
+        "pattern",
+        "allowed_characters",
+        "scope",
+        "scope_text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "min_length": { "type": ["integer", "null"], "minimum": 1 },
+        "max_length": { "type": ["integer", "null"], "minimum": 1 },
+        "length_text": { "type": "string" },
+        "pattern": { "type": ["string", "null"], "minLength": 1 },
+        "allowed_characters": { "type": "string" },
+        "scope": {
+          "enum": [
+            "global",
+            "tenant",
+            "subscription",
+            "resource_group",
+            "region",
+            "parent",
+            "other"
+          ]
+        },
+        "scope_text": { "type": "string" }
+      }
+    }
+  }
+}

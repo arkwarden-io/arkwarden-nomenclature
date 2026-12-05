@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: Apache-2.0
+
+/**
+ * Where a name must be unique.
+ *
+ * - `global`: across the whole cloud (it usually becomes part of a DNS name).
+ * - `tenant`, `subscription`, `resource_group`, `region`: within that container.
+ * - `parent`: within the parent resource named in `scope_text`.
+ * - `other`: the vendor's wording does not reduce to one of the above; read `scope_text`.
+ */
+export type Scope =
+  | "global"
+  | "tenant"
+  | "subscription"
+  | "resource_group"
+  | "region"
+  | "parent"
+  | "other";
+
+/**
+ * A condition on a resource's Terraform arguments. `path` is dotted through nested
+ * blocks (`capabilities.name`); it holds when ANY value it reaches matches.
+ */
+export type Condition = { path: string; equals: string } | { path: string; present: true };
+
+export interface AbbreviationVariant {
+  when: Condition;
+  abbreviation: string;
+}
+
+/** The vendor's validity rules for a resource's name. */
+export interface NameRules {
+  min_length: number | null;
+  max_length: number | null;
+  /** The length as the vendor states it, for the cases a min and max cannot express. */
+  length_text: string;
+  /** A regular expression for the allowed characters, or null when none is published. */
+  pattern: string | null;
+  /** The vendor's own description of the allowed characters. */
+  allowed_characters: string;
+  scope: Scope;
+  /** The vendor's own wording of the scope, e.g. "storage account". */
+  scope_text: string;
+}
+
+export interface ResourceEntry {
+  /** The vendor's resource type, e.g. `Microsoft.Storage/storageAccounts`; null when unknown. */
+  vendor_type: string | null;
+  /** The Terraform argument that holds the cloud name. */
+  name_attribute: string;
+  /** The vendor's recommended abbreviation, or null when it publishes none for this type. */
+  abbreviation: string | null;
+  /** Abbreviations that depend on the resource's arguments, checked in order before `abbreviation`. */
+  abbreviation_variants?: AbbreviationVariant[];
+  /** Null when the vendor publishes no naming rules for this type. */
+  rules: NameRules | null;
+  /** Why this entry was curated by hand, when it was. */
+  curation?: string;
+}
+
+export interface Source {
+  name: string;
+  url: string;
+  licence: string;
+}
+
+export interface RuleSet {
+  cloud: "azure" | "aws" | "google";
+  provider: { source: string; version: string };
+  sources: Source[];
+  resources: Record<string, ResourceEntry>;
+}
