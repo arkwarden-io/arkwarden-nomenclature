@@ -1,0 +1,89 @@
+{
+  "page": "blueprint",
+  "rows": [
+    {
+      "label": "Folder",
+      "convention": "fldr-environment",
+      "abbreviation": "fldr",
+      "vendor_types": ["cloudresourcemanager.googleapis.com/Folder"],
+      "reason": "A folder in the resource hierarchy."
+    },
+    {
+      "label": "Project ID",
+      "convention": "prj-environmentcode-description-randomid",
+      "abbreviation": "prj",
+      "vendor_types": ["cloudresourcemanager.googleapis.com/Project"],
+      "reason": "The row names the project ID, which google_project sets in project_id."
+    },
+    {
+      "label": "VPC network",
+      "convention": "vpc-environmentcode-vpctype",
+      "abbreviation": "vpc",
+      "vendor_types": ["compute.googleapis.com/Network"],
+      "reason": "A VPC network is the Compute Engine Network resource."
+    },
+    {
+      "label": "Subnet",
+      "convention": "sn-environmentcode-vpctype-region{-description}",
+      "abbreviation": "sn",
+      "vendor_types": ["compute.googleapis.com/Subnetwork"],
+      "reason": "A subnet is the Compute Engine Subnetwork resource."
+    },
+    {
+      "label": "Firewall policies",
+      "convention": "fw-firewalltype-scope-environmentcode{-description}",
+      "abbreviation": "fw",
+      "vendor_types": ["compute.googleapis.com/FirewallPolicy"],
+      "reason": "The row covers hierarchical and network firewall policies (firewalltype is hierarchical or network); both are the Compute Engine FirewallPolicy resource. VPC firewall rules (Firewall) are not in the table."
+    },
+    {
+      "label": "Cloud Router",
+      "convention": "cr-environmentcode-vpctype-region{-description}",
+      "abbreviation": "cr",
+      "vendor_types": ["compute.googleapis.com/Router"],
+      "reason": "Cloud Router is the Compute Engine Router resource."
+    },
+    {
+      "label": "Cloud Interconnect connection",
+      "convention": "ic-dc-colo",
+      "abbreviation": "ic",
+      "vendor_types": ["compute.googleapis.com/Interconnect"],
+      "reason": "A Cloud Interconnect connection is the Compute Engine Interconnect resource."
+    },
+    {
+      "label": "Cloud Interconnect VLAN attachment",
+      "convention": "vl-dc-colo-environmentcode-vpctype-region{-description}",
+      "abbreviation": "vl",
+      "vendor_types": ["compute.googleapis.com/InterconnectAttachment"],
+      "reason": "A VLAN attachment is the Compute Engine InterconnectAttachment resource."
+    },
+    {
+      "label": "Group",
+      "convention": "grp-gcp-description@example.com",
+      "abbreviation": "grp",
+      "vendor_types": [],
+      "reason": "A group's name is its email address, which Terraform sets in the nested group_key block, not a top-level argument, so no type carries this row."
+    },
+    {
+      "label": "Custom role",
+      "convention": "rl-description",
+      "abbreviation": "rl",
+      "vendor_types": ["iam.googleapis.com/Role"],
+      "reason": "A custom role is the IAM Role resource, at project or organization level."
+    },
+    {
+      "label": "Service account",
+      "convention": "sa-description@projectid.iam.gserviceaccount.com",
+      "abbreviation": "sa",
+      "vendor_types": ["iam.googleapis.com/ServiceAccount"],
+      "reason": "The part before @ is the account ID, which google_service_account sets in account_id."
+    },
+    {
+      "label": "Storage bucket",
+      "convention": "bkt-projectid-description",
+      "abbreviation": "bkt",
+      "vendor_types": ["storage.googleapis.com/Bucket"],
+      "reason": "A Cloud Storage bucket."
+    }
+  ]
+}

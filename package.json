@@ -13,7 +13,9 @@
     "naming-convention",
     "azure",
     "cloud-adoption-framework",
-    "abbreviations"
+    "abbreviations",
+    "google-cloud",
+    "gcp"
   ],
   "type": "module",
   "publishConfig": {
@@ -28,6 +30,11 @@
       "import": "./dist/src/azure.js",
       "default": "./dist/src/azure.js"
     },
+    "./google": {
+      "types": "./dist/src/google.d.ts",
+      "import": "./dist/src/google.js",
+      "default": "./dist/src/google.js"
+    },
     "./check": {
       "types": "./dist/src/check.d.ts",
       "import": "./dist/src/check.js",
@@ -39,6 +46,7 @@
       "default": "./dist/src/types.js"
     },
     "./data/azure/rules.json": "./dist/data/azure/rules.json",
+    "./data/google/rules.json": "./dist/data/google/rules.json",
     "./schema/rules.schema.json": "./schema/rules.schema.json"
   },
   "files": [
@@ -53,6 +61,7 @@
     "check:package": "publint --strict && attw --pack --profile esm-only",
     "format": "biome format --write .",
     "generate:azure": "node scripts/generate-azure.ts",
+    "generate:google": "node scripts/generate-google.ts",
     "lint": "biome check .",
     "lint:ci": "biome ci .",
     "lint:fix": "biome check --write .",

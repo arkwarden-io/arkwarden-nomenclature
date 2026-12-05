@@ -7,7 +7,7 @@ export default defineConfig({
     exclude: ["**/node_modules/**", "**/dist/**"],
     coverage: {
       provider: "v8",
-      include: ["src/**/*.ts", "scripts/azure/**/*.ts"],
+      include: ["src/**/*.ts", "scripts/azure/**/*.ts", "scripts/google/**/*.ts"],
       exclude: ["**/*.test.ts", "src/types.ts"],
       // A ratchet, not a target: raise it as coverage rises, never lower it to pass.
       thresholds: { statements: 98, branches: 95, functions: 100, lines: 99 },

@@ -9,8 +9,9 @@ For each resource type, it tells you:
 
 - the vendor's recommended **abbreviation** (`azurerm_storage_account` → `st`);
 - the **length** limits and allowed **characters** of the name, with a regular expression where one exists;
-- where the name must be **unique** (globally, per subscription, per resource group, per parent resource);
-- the vendor's resource type behind the Terraform type (`Microsoft.Storage/storageAccounts`).
+- where the name must be **unique** (globally, per subscription or project, per resource group, per parent resource);
+- the vendor's resource type behind the Terraform type (`Microsoft.Storage/storageAccounts`, `compute.googleapis.com/Network`);
+- the Terraform argument that holds the name (`name`, or `project_id` for `google_project`).
 
 The data is plain JSON with a JSON Schema, so any language can read it. A small TypeScript package
 checks names against it.
@@ -21,7 +22,7 @@ published separately so that anyone can use or correct it.
 | Cloud | Provider | Status |
 | --- | --- | --- |
 | Azure | `hashicorp/azurerm` 5.16.0 | Available: 917 resource types, 352 with Microsoft's naming rules, 187 with an abbreviation ([report](data/azure/REPORT.md)) |
-| Google Cloud | `hashicorp/google` | Planned |
+| Google Cloud | `hashicorp/google` 8.12.0 | Available: 694 resource types, 313 with Google's naming rules, 16 with an abbreviation ([report](data/google/REPORT.md)) |
 | AWS | `hashicorp/aws` | Planned |
 
 ## Where the data comes from
@@ -46,6 +47,34 @@ the page.
 
 Everything the generator could not settle is listed in [`data/azure/REPORT.md`](data/azure/REPORT.md).
 An entry with no rules has `"rules": null`: unknown is never presented as valid.
+
+### Google Cloud
+
+Google publishes no naming table like Microsoft's. Its rules are in the API reference, field by
+field, so the generator reads them from there:
+
+- **Rules** come from the descriptions in Google's [API discovery documents](https://developers.google.com/discovery),
+  the text the API reference pages are built from, read from [google-api-go-client](https://github.com/googleapis/google-api-go-client)
+  at a pinned commit. For each resource the generator reads the create call's ID parameter (`serviceId`)
+  and the resource's own field. A length is taken from Google's numbers; a pattern only from a regular
+  expression Google gives, from "RFC 1035" (which Google's Compute Engine reference defines as
+  `[a-z]([-a-z0-9]*[a-z0-9])?`, 1-63 characters), or from a handful of sentence forms Google repeats
+  ("must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens").
+  Any other sentence stays in words, with no pattern: a guessed pattern could reject a name Google accepts.
+- **Abbreviations** come from the naming table of Google's [enterprise foundations blueprint](https://docs.cloud.google.com/architecture/blueprints/security-foundations/summary#naming-conventions)
+  (`vpc`, `sn`, `fw`, `cr`, `prj`, `sa`, `bkt`, …), transcribed in [`data/google/abbreviations.json`](data/google/abbreviations.json).
+  It covers the foundation resources only, so most Google types have no abbreviation.
+- The provider's own `*_meta.yaml` files map each Terraform type to the API resource it creates.
+  A type that edits part of another type's resource (`google_compute_router_nat`) gets neither
+  that resource's rules nor its abbreviation.
+
+Where the API reference is silent, [`data/google/curation.json`](data/google/curation.json) may add a
+rule from a Google docs page (Cloud Storage bucket names). Every curated rule quotes Google's words,
+and the generator refuses a quote that is not in the API description; quotes from docs pages are
+checked against the live page every week. Open items are in [`data/google/REPORT.md`](data/google/REPORT.md).
+
+Every pattern in the data runs in JavaScript without flags and in Go's RE2: no lookarounds,
+back-references or Unicode classes.
 
 ## The data
 
@@ -103,26 +132,39 @@ abbreviationFor(azureResource("azurerm_cognitive_account")!, { kind: "OpenAI" })
 `checkName` returns `null` when there are no rules to check against, and an empty array when every
 published rule holds.
 
-From another language, read `data/azure/rules.json` from a tagged release.
+Google Cloud works the same way, with `googleResource` from `@arkwarden/nomenclature/google`.
+The name is in the argument `name_attribute` names:
+
+```ts
+import { googleResource } from "@arkwarden/nomenclature/google";
+
+const project = googleResource("google_project")!; // name_attribute: "project_id", abbreviation: "prj"
+checkName(project, "prj-c-logging-a1b2"); // []
+```
+
+From another language, read `data/<cloud>/rules.json` from a tagged release.
 
 ## Regenerating the data
 
 ```bash
 pnpm install
-pnpm generate:azure   # needs terraform on PATH, for the provider schema
+pnpm generate:azure    # needs terraform on PATH, for the provider schema
+pnpm generate:google   # also needs git, for the provider's metadata files
 ```
 
 The generator fetches its inputs at the pinned commits (cached in `.cache/`), joins them, and
-rewrites `rules.json` and `REPORT.md`. To take a newer Microsoft page or provider version, change
+rewrites `rules.json` and `REPORT.md`. To take a newer vendor page or provider version, change
 `sources.json`, regenerate, and review the diff.
 
 ## Contributing
 
-Corrections are welcome, especially where Microsoft's page and the data disagree. Open an issue
+Corrections are welcome, especially where the vendor's page and the data disagree. Open an issue
 with a link to the vendor's page, or a pull request that changes `curation.json` or `sources.json`
 and the regenerated files. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
 Apache-2.0, see [LICENSE](LICENSE). The data contains material from Microsoft Learn (CC BY 4.0),
-the Azure Verified Modules naming utility (MIT) and aztft (MPL-2.0), attributed in [NOTICE](NOTICE).
+the Azure Verified Modules naming utility (MIT), aztft (MPL-2.0), the Google Cloud documentation
+(CC BY 4.0), Google's API discovery documents as published in google-api-go-client (BSD-3-Clause)
+and terraform-provider-google (MPL-2.0), attributed in [NOTICE](NOTICE).
