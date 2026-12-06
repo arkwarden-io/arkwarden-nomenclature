@@ -3,9 +3,11 @@ import { describe, expect, it } from "vitest";
 import {
   build,
   type CurationEntry,
+  type CurationRules,
   type Inputs,
   NAME_TAG,
   ownNameAttribute,
+  uncitedModels,
 } from "../scripts/aws/build.ts";
 import type { Model } from "../scripts/aws/parse.ts";
 import { renderReport } from "../scripts/aws/report.ts";
@@ -33,6 +35,52 @@ const models: Record<string, Model> = {
       "com.amazonaws.x#Wide": { type: "string", traits: { "smithy.api#pattern": "^(?s).+$" } },
       "com.amazonaws.x#Bounded": { type: "string", traits: { "smithy.api#length": { max: 64 } } },
       "com.amazonaws.x#String": { type: "string" },
+      "com.amazonaws.x#ProjectName": {
+        type: "string",
+        traits: {
+          "smithy.api#length": { min: 2, max: 150 },
+          "smithy.api#pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{1,149}$",
+        },
+      },
+      "com.amazonaws.x#SlowName": {
+        type: "string",
+        traits: {
+          "smithy.api#length": { max: 30 },
+          "smithy.api#pattern": "^[a-z](-?[a-z0-9]+)*$",
+        },
+      },
+      "com.amazonaws.x#ArnLike": {
+        type: "string",
+        traits: { "smithy.api#length": { max: 100 }, "smithy.api#pattern": "^arn:.+$" },
+      },
+      "com.amazonaws.x#AnyText": { type: "string", traits: { "smithy.api#pattern": "\\S" } },
+      "com.amazonaws.x#Count": { type: "integer" },
+      "com.amazonaws.x#CreateProjectInput": {
+        type: "structure",
+        members: {
+          name: {
+            target: "com.amazonaws.x#ProjectName",
+            traits: { "smithy.api#documentation": "<p>Up to 150 characters.</p>" },
+          },
+          queue: {
+            target: "com.amazonaws.x#QueueName",
+            traits: { "smithy.api#documentation": "<p>Up to 80 characters.</p>" },
+          },
+          slow: { target: "com.amazonaws.x#SlowName" },
+          arn: { target: "com.amazonaws.x#ArnLike" },
+          anything: { target: "com.amazonaws.x#AnyText" },
+          bare: { target: "com.amazonaws.x#String" },
+          count: { target: "com.amazonaws.x#Count" },
+          sized: {
+            target: "com.amazonaws.x#String",
+            traits: { "smithy.api#length": { min: 1, max: 20 } },
+          },
+          shortened: {
+            target: "com.amazonaws.x#ProjectName",
+            traits: { "smithy.api#length": { min: 3, max: 40 } },
+          },
+        },
+      } as Model["shapes"][string],
       "com.amazonaws.x#CreateQueueRequest": {
         type: "structure",
         members: { QueueName: { traits: { "smithy.api#documentation": SQS_DOC } } },
@@ -280,6 +328,162 @@ describe("build", () => {
     expect(run({ affixes_case_insensitive: true })).toContain(
       "does not say names are case-insensitive",
     );
+  });
+
+  describe("a curated member whose own shape states the rule", () => {
+    const withTypes = (curation: Record<string, CurationEntry>): Inputs => {
+      const base = inputs(curation);
+      return {
+        ...base,
+        schema: {
+          ...base.schema,
+          aws_project: schema(["name"]),
+          aws_slow: schema(["name"]),
+          aws_arn: schema(["name"]),
+        },
+      };
+    };
+    const member = (name: string): string => `com.amazonaws.x#CreateProjectInput$${name}`;
+
+    it("takes the length and pattern from the member's target shape when it has no quote", () => {
+      const { resources } = build(
+        withTypes({
+          aws_project: {
+            reason: "The target shape states the rule.",
+            rules: { member: member("name") },
+          },
+        }),
+      );
+      expect(resources.aws_project).toEqual({
+        vendor_type: "X:CreateProjectInput.name",
+        name_attribute: "name",
+        abbreviation: null,
+        curation: "The target shape states the rule.",
+        rules: {
+          min_length: 2,
+          max_length: 150,
+          length_text: "2-150",
+          pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{1,149}$",
+          allowed_characters:
+            "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9_-]{1,149}$` (AWS API model shape `com.amazonaws.x#ProjectName`).",
+          scope: "other",
+          scope_text: "",
+        },
+      });
+    });
+
+    it("lets the member's own length override its target's, and names the shape for a length alone", () => {
+      const { resources } = build(
+        withTypes({
+          aws_project: { reason: "The member sizes it.", rules: { member: member("shortened") } },
+          aws_slow: {
+            reason: "The member sizes a plain string.",
+            rules: { member: member("sized") },
+          },
+        }),
+      );
+      expect(resources.aws_project?.rules).toMatchObject({ min_length: 3, max_length: 40 });
+      expect(resources.aws_slow?.rules).toMatchObject({
+        min_length: 1,
+        max_length: 20,
+        pattern: null,
+        allowed_characters: "Read from the AWS API model shape `com.amazonaws.x#String`.",
+      });
+    });
+
+    it("keeps only the length when the pattern cannot be run safely, and reports it", () => {
+      const { resources, report } = build(
+        withTypes({
+          aws_slow: { reason: "The pattern can backtrack.", rules: { member: member("slow") } },
+          aws_arn: { reason: "The pattern describes an ARN.", rules: { member: member("arn") } },
+        }),
+      );
+      expect(resources.aws_slow?.rules).toMatchObject({ max_length: 30, pattern: null });
+      expect(resources.aws_slow?.rules?.allowed_characters).toContain("so it is not checked");
+      expect(resources.aws_arn?.rules).toMatchObject({ max_length: 100, pattern: null });
+      expect(report.unportable).toContain(
+        "aws_slow: `^[a-z](-?[a-z0-9]+)*$` (a repetition inside a repetition, which can backtrack without limit)",
+      );
+      expect(report.rejectsOrdinary).toContain("aws_arn: `^arn:.+$`");
+    });
+
+    it("fills in what a quote leaves out, and says where a length came from", () => {
+      const { resources } = build(
+        withTypes({
+          aws_project: {
+            reason: "The member quotes the length; its shape adds the characters.",
+            rules: { quote: "Up to 150 characters.", member: member("name"), max_length: 150 },
+          },
+          aws_queue: {
+            reason: "The member's shape is the one tflint-ruleset-aws maps.",
+            rules: { quote: "Up to 80 characters.", member: member("queue") },
+          },
+          aws_slow: {
+            reason: "A curated pattern leaves the length to the shape.",
+            rules: {
+              quote: "Up to 150 characters.",
+              member: member("name"),
+              pattern: "^[a-z]+$",
+            },
+          },
+        }),
+      );
+      expect(resources.aws_project?.rules).toMatchObject({
+        min_length: null,
+        max_length: 150,
+        pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{1,149}$",
+      });
+      expect(resources.aws_queue?.rules?.allowed_characters).toBe(
+        "Up to 80 characters. Must match the regular expression `^[a-z-]+$` (AWS API model).",
+      );
+      expect(resources.aws_slow?.rules).toMatchObject({
+        min_length: 2,
+        max_length: 150,
+        pattern: "^[a-z]+$",
+        allowed_characters:
+          "Up to 150 characters. Length read from the AWS API model shape `com.amazonaws.x#ProjectName`.",
+      });
+    });
+
+    it("does not build when there is no rule to cite", () => {
+      const bad = (rules: CurationRules): string => {
+        try {
+          build(withTypes({ aws_project: { reason: "A rule without a source.", rules } }));
+        } catch (e) {
+          return (e as Error).message;
+        }
+        return "built";
+      };
+      for (const name of ["bare", "count", "anything"])
+        expect(bad({ member: member(name) }), name).toContain("has no length or pattern");
+      expect(bad({ member: "com.amazonaws.x#CreateProjectInput$nope" })).toContain(
+        "is not in the models read",
+      );
+      expect(bad({ member: member("name"), max_length: 150 })).toContain(
+        "without a quote can only be what the member's shape states",
+      );
+      expect(bad({ member: member("name"), forbidden_prefixes: ["sg-"] })).toContain(
+        "without a quote",
+      );
+      expect(bad({ page: "bucket-names" })).toContain("citing a page must quote it");
+    });
+  });
+
+  it("lists the pinned models no curated member cites", () => {
+    const curation: Record<string, CurationEntry> = {
+      aws_a: {
+        reason: "Cites the nameless model.",
+        rules: { member: "com.amazonaws.n#CreateThing$Name", quote: "Up to 9 letters." },
+      },
+      aws_b: {
+        reason: "Cites a page.",
+        rules: { page: "bucket-names", quote: "Up to 9 letters." },
+      },
+    };
+    expect(uncitedModels(["models/nameless.json", "models/x.json"], models, curation)).toEqual([
+      "models/x.json",
+    ]);
+    expect(uncitedModels([], models, curation)).toEqual([]);
   });
 
   it("does not build when curation is wrong", () => {

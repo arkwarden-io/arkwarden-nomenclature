@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   docText,
   findMember,
+  findMemberShape,
   findShape,
   type Model,
   nestedRepetition,
@@ -82,6 +83,43 @@ describe("model lookups", () => {
     });
     expect(findMember({ b: model }, "com.amazonaws.lambda#CreateFunctionRequest$Nope")).toBeNull();
     expect(findMember({ b: model }, "no-member")).toBeNull();
+  });
+
+  it("finds the string shape a member is sent as, with the member's own length and pattern laid over it", () => {
+    const shapes = {
+      "com.amazonaws.p#Name": {
+        type: "string",
+        traits: { "smithy.api#length": { min: 2, max: 50 }, "smithy.api#pattern": "^[a-z]+$" },
+      },
+      "com.amazonaws.p#Count": { type: "integer" },
+      "com.amazonaws.p#CreateInput": {
+        type: "structure",
+        members: {
+          plain: { target: "com.amazonaws.p#Name" },
+          sized: {
+            target: "com.amazonaws.p#Name",
+            traits: { "smithy.api#length": { max: 10 }, "smithy.api#pattern": "^[a-z0-9]+$" },
+          },
+          count: { target: "com.amazonaws.p#Count" },
+          lost: { target: "com.amazonaws.p#Gone" },
+          untargeted: {},
+        },
+      },
+    } as Model["shapes"];
+    const models = { a: { shapes: {} }, b: { shapes } };
+    const id = "com.amazonaws.p#CreateInput";
+    expect(findMemberShape(models, `${id}$plain`)).toEqual({
+      id: "com.amazonaws.p#Name",
+      shape: { type: "string", traits: shapes["com.amazonaws.p#Name"]!.traits },
+    });
+    expect(findMemberShape(models, `${id}$sized`)?.shape.traits).toEqual({
+      "smithy.api#length": { max: 10 },
+      "smithy.api#pattern": "^[a-z0-9]+$",
+    });
+    // The target is not a string, is not in the model, or the member names none.
+    for (const member of ["count", "lost", "untargeted", "nope"])
+      expect(findMemberShape(models, `${id}$${member}`)).toBeNull();
+    expect(findMemberShape(models, "no-member")).toBeNull();
   });
 
   it("turns documentation into plain words, inline tags joined", () => {

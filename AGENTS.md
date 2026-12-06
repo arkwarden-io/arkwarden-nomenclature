@@ -31,6 +31,10 @@ description, and the weekly drift run checks quotes from docs pages against the 
 `sources.json` and `curation.json`, whose rules quote either a member of a pinned AWS model
 (`com.amazonaws.sqs#CreateQueueRequest$QueueName`, checked by the generator) or an AWS docs page
 (checked weekly by the drift run).
+A `member` citation may leave the quote out: the rule is then the `length` and `pattern` traits of the
+member's target shape (or of the member itself), checked as any model pattern is, and nothing else
+can be curated on that entry. `sources.json` `models.paths` lists every model a mapping imports and
+every model a curated member cites; the generator fails on a path nothing reads.
 
 The `upstream` workflow regenerates on every pull request that touches the data or the generator
 and fails when the committed files differ.

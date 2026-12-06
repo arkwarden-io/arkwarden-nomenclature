@@ -37,7 +37,7 @@ export function renderReport(ruleSet: RuleSet, report: Report): string {
     "",
     section(
       "Name argument not mapped to an API model field",
-      "tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not read. `curation.json` can add them, quoting the create call's documentation.",
+      "tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not read. `curation.json` can add them, quoting the create call's documentation or citing the create call's member whose target shape states the length and pattern.",
       report.noMapping,
     ),
     section(
