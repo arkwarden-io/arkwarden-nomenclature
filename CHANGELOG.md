@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.5](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/nomenclature-v0.1.4...nomenclature-v0.1.5) (2026-12-06)
+
+
+### Bug Fixes
+
+* keep patterns from backtracking, answer unknown for empty rules and name AWS types by their own argument ([#17](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/17)) ([dfc8269](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/dfc8269dcfee43b66a691c910e0be639bec4db05f95d509d87e6e5c757451d98))
+
 ## [0.1.4](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/nomenclature-v0.1.3...nomenclature-v0.1.4) (2026-12-06)
 
 
