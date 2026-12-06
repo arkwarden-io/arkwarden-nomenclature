@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.3](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/nomenclature-v0.1.2...nomenclature-v0.1.3) (2026-12-06)
+
+
+### Features
+
+* **aws:** add naming rules for 31 more types from AWS API model documentation ([#12](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/12)) ([98511ff](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/98511fff0cba16150db8403d89c962223bcd763470113eef6048bb6fe7b6c8db))
+* **check:** reject names that start or end with a reserved prefix or suffix ([#11](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/11)) ([c1334cb](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/c1334cb0a0c8378ecac38c7bd6ebf2451abc1f5c4ded5933862010dce722859e))
+
 ## [0.1.2](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/nomenclature-v0.1.1...nomenclature-v0.1.2) (2026-12-06)
 
 
