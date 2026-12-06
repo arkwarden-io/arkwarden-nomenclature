@@ -42,6 +42,18 @@ export interface NameRules {
   scope: Scope;
   /** The vendor's own wording of the scope, e.g. "storage account". */
   scope_text: string;
+  /**
+   * Prefixes the vendor reserves: a name that starts with one is rejected on apply.
+   * Kept apart from `pattern` because the data's patterns stay portable (no lookahead).
+   */
+  forbidden_prefixes?: string[];
+  /** Suffixes the vendor reserves: a name that ends with one is rejected on apply. */
+  forbidden_suffixes?: string[];
+  /**
+   * True when the vendor says names are case-insensitive: the affixes above are then
+   * compared ignoring case. Absent, they are compared exactly.
+   */
+  affixes_case_insensitive?: true;
 }
 
 export interface ResourceEntry {

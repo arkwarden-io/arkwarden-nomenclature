@@ -229,6 +229,59 @@ describe("build", () => {
     expect(resources.aws_route).toMatchObject({ name_attribute: "route_table_id", rules: null });
   });
 
+  it("carries the affixes a curated quote states", () => {
+    const { resources } = build(
+      inputs({
+        aws_unmapped_thing: {
+          reason: "The page states the rule, with reserved affixes.",
+          rules: {
+            quote:
+              "Names must not start with the prefix xn--. Names must not end with the suffix .mrap. Names are case-insensitive.",
+            page: "bucket-names",
+            forbidden_prefixes: ["xn--"],
+            forbidden_suffixes: [".mrap"],
+            affixes_case_insensitive: true,
+          },
+        },
+      }),
+    );
+    expect(resources.aws_unmapped_thing?.rules).toMatchObject({
+      forbidden_prefixes: ["xn--"],
+      forbidden_suffixes: [".mrap"],
+      affixes_case_insensitive: true,
+    });
+    expect(resources.aws_queue?.rules).not.toHaveProperty("forbidden_prefixes");
+  });
+
+  it("does not build when an affix is not in the quote", () => {
+    const run = (rules: Record<string, unknown>): string => {
+      try {
+        build(
+          inputs({
+            aws_unmapped_thing: {
+              reason: "Affixes the quote does not state.",
+              rules: {
+                quote: "Names must not start with the prefix xn--.",
+                page: "bucket-names",
+                ...rules,
+              },
+            },
+          }),
+        );
+      } catch (e) {
+        return (e as Error).message;
+      }
+      return "built";
+    };
+    expect(run({ forbidden_prefixes: ["sthree-"] })).toContain(
+      'the quote does not state the reserved affix "sthree-"',
+    );
+    expect(run({ forbidden_suffixes: [".mrap"] })).toContain('affix ".mrap"');
+    expect(run({ affixes_case_insensitive: true })).toContain(
+      "does not say names are case-insensitive",
+    );
+  });
+
   it("does not build when curation is wrong", () => {
     const bad = (curation: Record<string, CurationEntry>, extra: Partial<Inputs> = {}): string => {
       try {

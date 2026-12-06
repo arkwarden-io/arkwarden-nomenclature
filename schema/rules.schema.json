@@ -56,6 +56,13 @@
         }
       ]
     },
+    "affixes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Name prefixes or suffixes the vendor reserves, stated in words because the patterns stay portable (no lookahead)."
+    },
     "path": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*(\\.[a-z_][a-z0-9_]*)*$" },
     "resource": {
       "type": "object",
@@ -116,7 +123,13 @@
             "other"
           ]
         },
-        "scope_text": { "type": "string" }
+        "scope_text": { "type": "string" },
+        "forbidden_prefixes": { "$ref": "#/$defs/affixes" },
+        "forbidden_suffixes": { "$ref": "#/$defs/affixes" },
+        "affixes_case_insensitive": {
+          "const": true,
+          "description": "Present when the vendor says names are case-insensitive; the affixes are then compared ignoring case."
+        }
       }
     }
   }

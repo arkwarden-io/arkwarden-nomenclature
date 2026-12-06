@@ -5,7 +5,7 @@
 
 import type { Condition, ResourceEntry } from "./types.ts";
 
-export type ViolationCode = "too_short" | "too_long" | "characters";
+export type ViolationCode = "too_short" | "too_long" | "characters" | "reserved";
 
 export interface Violation {
   code: ViolationCode;
@@ -41,6 +41,26 @@ export function checkName(entry: ResourceEntry, name: string): Violation[] | nul
       code: "characters",
       message: `"${name}" breaks the character rule: ${rules.allowed_characters}`,
     });
+  }
+  const fold = rules.affixes_case_insensitive
+    ? (s: string): string => s.toLowerCase()
+    : (s: string): string => s;
+  const folded = fold(name);
+  for (const prefix of rules.forbidden_prefixes ?? []) {
+    if (folded.startsWith(fold(prefix))) {
+      out.push({
+        code: "reserved",
+        message: `"${name}" starts with "${prefix}", a prefix the vendor reserves.`,
+      });
+    }
+  }
+  for (const suffix of rules.forbidden_suffixes ?? []) {
+    if (folded.endsWith(fold(suffix))) {
+      out.push({
+        code: "reserved",
+        message: `"${name}" ends with "${suffix}", a suffix the vendor reserves.`,
+      });
+    }
   }
   return out;
 }

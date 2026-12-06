@@ -39,6 +39,12 @@ export interface CurationRules {
   max_length?: number;
   pattern?: string;
   scope?: Scope;
+  /** Prefixes the quote says a name must not start with; each must appear in the quote. */
+  forbidden_prefixes?: string[];
+  /** Suffixes the quote says a name must not end with; each must appear in the quote. */
+  forbidden_suffixes?: string[];
+  /** The quote says names are case-insensitive, so the affixes are compared ignoring case. */
+  affixes_case_insensitive?: true;
 }
 
 export interface CurationEntry {
@@ -255,6 +261,12 @@ export function build(inputs: Inputs): BuildResult {
       }
       if (c.pattern !== undefined && unportableOrBroken(c.pattern))
         errors.push(`${tf}: the curated pattern does not compile or is not portable`);
+      for (const affix of [...(c.forbidden_prefixes ?? []), ...(c.forbidden_suffixes ?? [])]) {
+        if (!c.quote.includes(affix))
+          errors.push(`${tf}: the quote does not state the reserved affix "${affix}"`);
+      }
+      if (c.affixes_case_insensitive && !/case[- ]insensitive/i.test(c.quote))
+        errors.push(`${tf}: the quote does not say names are case-insensitive`);
       // What the curation does not state, the model still does.
       const lengthCurated = c.min_length !== undefined || c.max_length !== undefined;
       const quote = docText(c.quote);
@@ -270,6 +282,9 @@ export function build(inputs: Inputs): BuildResult {
         scope: c.scope ?? "other",
         scope_text: c.scope ? quote : "",
       };
+      if (c.forbidden_prefixes) rules.forbidden_prefixes = c.forbidden_prefixes;
+      if (c.forbidden_suffixes) rules.forbidden_suffixes = c.forbidden_suffixes;
+      if (c.affixes_case_insensitive) rules.affixes_case_insensitive = true;
     } else if (!shapeName) {
       report.noMapping.push(`${tf}.${nameAttribute}`);
     } else if (found) {
