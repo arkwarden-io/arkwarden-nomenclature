@@ -3,7 +3,7 @@
 // Evaluates a name against a rule set entry. No I/O and no dependencies, so the
 // same functions run in the Action, the Cloud and a browser.
 
-import type { Condition, ResourceEntry } from "./types.ts";
+import type { Condition, NameRules, ResourceEntry } from "./types.ts";
 
 export type ViolationCode = "too_short" | "too_long" | "characters" | "reserved";
 
@@ -20,11 +20,31 @@ export interface Violation {
 export const MAX_PATTERN_INPUT = 4096;
 
 /**
+ * A maximum length at or above this (a signed 32-bit integer's limit) is the API's type
+ * bound, not a rule about names: it is read as no maximum.
+ */
+export const UNBOUNDED_LENGTH = 2 ** 31 - 1;
+
+/** The largest length that is a rule, or null when the rules set none. */
+const maxLength = (rules: NameRules): number | null =>
+  rules.max_length !== null && rules.max_length < UNBOUNDED_LENGTH ? rules.max_length : null;
+
+/** Whether the rules state anything a name can be checked against. */
+const hasRule = (rules: NameRules): boolean =>
+  rules.min_length !== null ||
+  maxLength(rules) !== null ||
+  rules.pattern !== null ||
+  (rules.forbidden_prefixes?.length ?? 0) > 0 ||
+  (rules.forbidden_suffixes?.length ?? 0) > 0;
+
+/**
  * Checks a literal name against the vendor's validity rules.
  *
- * Returns null when the entry has no rules to check against (the vendor publishes
- * none, or the Terraform name is not the vendor's resource name): "unknown" must
- * not read as "valid". An empty array means every published rule holds.
+ * Returns null when the entry has no rules to check against: the vendor publishes
+ * none, the Terraform name is not the vendor's resource name, or the rules only
+ * describe the name in words (every machine-readable field null, as for most Azure
+ * and Google entries that carry a scope or a description alone). "Unknown" must not
+ * read as "valid". An empty array means every published rule holds.
  *
  * The length is checked first. A name over the maximum is rejected without running the
  * pattern, and a name over {@link MAX_PATTERN_INPUT} is never run through it: with no
@@ -32,7 +52,8 @@ export const MAX_PATTERN_INPUT = 4096;
  */
 export function checkName(entry: ResourceEntry, name: string): Violation[] | null {
   const rules = entry.rules;
-  if (!rules) return null;
+  if (!rules || !hasRule(rules)) return null;
+  const max = maxLength(rules);
   const out: Violation[] = [];
   const length = [...name].length;
   if (rules.min_length !== null && length < rules.min_length) {
@@ -41,10 +62,10 @@ export function checkName(entry: ResourceEntry, name: string): Violation[] | nul
       message: `"${name}" has ${length} characters; the minimum is ${rules.min_length}.`,
     });
   }
-  if (rules.max_length !== null && length > rules.max_length) {
+  if (max !== null && length > max) {
     out.push({
       code: "too_long",
-      message: `"${name}" has ${length} characters; the maximum is ${rules.max_length}.`,
+      message: `"${name}" has ${length} characters; the maximum is ${max}.`,
     });
   }
   // A name over the maximum is rejected already; the pattern is not run on it.

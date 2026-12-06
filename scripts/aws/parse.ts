@@ -4,6 +4,8 @@
 // AWS API model shape each Terraform argument is, and the AWS API models
 // themselves (Smithy JSON), whose `length` and `pattern` traits are AWS's rules.
 
+import { UNBOUNDED_LENGTH } from "../../src/check.ts";
+
 /** One `mapping "aws_x" { … }` block: argument → shape name in the imported model. */
 export interface Mapping {
   /** The model file, relative to the api-models-aws repository root. */
@@ -419,7 +421,8 @@ export function shapeRules(shape: Shape): ShapeRules | null {
   return {
     // A minimum of 0 states no minimum a name can break.
     min: length?.min ? length.min : null,
-    max: length?.max ?? null,
+    // A bound of the API's integer type (Redshift's 2147483647) is no rule about names.
+    max: length?.max !== undefined && length.max < UNBOUNDED_LENGTH ? length.max : null,
     pattern: written !== undefined && why === null ? written : null,
     dropped: why,
     rewritten: written !== undefined && why === null && written !== raw,

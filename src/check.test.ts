@@ -1,6 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 import { describe, expect, it } from "vitest";
-import { abbreviationFor, checkName, conditionHolds, MAX_PATTERN_INPUT } from "./check.ts";
+import {
+  abbreviationFor,
+  checkName,
+  conditionHolds,
+  MAX_PATTERN_INPUT,
+  UNBOUNDED_LENGTH,
+} from "./check.ts";
 import type { ResourceEntry } from "./types.ts";
 
 const storage: ResourceEntry = {
@@ -47,9 +53,69 @@ describe("checkName", () => {
   it("checks only the parts of the rules that are known", () => {
     const entry: ResourceEntry = {
       ...storage,
-      rules: { ...storage.rules!, min_length: null, max_length: null, pattern: null },
+      rules: { ...storage.rules!, min_length: 1, max_length: null, pattern: null },
     };
     expect(checkName(entry, "ANY thing")).toEqual([]);
+    expect(checkName(entry, "")!.map((v) => v.code)).toEqual(["too_short"]);
+  });
+
+  it("returns null when the rules state nothing a name can be checked against", () => {
+    // Words only: the entry carries a scope or a description, no length, pattern or affix.
+    const words: ResourceEntry = {
+      ...storage,
+      rules: {
+        ...storage.rules!,
+        min_length: null,
+        max_length: null,
+        pattern: null,
+        allowed_characters: "Letters, then anything.",
+      },
+    };
+    expect(checkName(words, "ANY thing")).toBeNull();
+    expect(
+      checkName({ ...words, rules: { ...words.rules!, forbidden_prefixes: [] } }, "x"),
+    ).toBeNull();
+  });
+
+  it("reads a maximum at the 32-bit limit as no maximum", () => {
+    const only: ResourceEntry = {
+      ...storage,
+      rules: {
+        ...storage.rules!,
+        min_length: null,
+        max_length: UNBOUNDED_LENGTH,
+        pattern: null,
+      },
+    };
+    expect(checkName(only, "anything")).toBeNull();
+    expect(
+      checkName({ ...only, rules: { ...only.rules!, max_length: UNBOUNDED_LENGTH + 1 } }, "x"),
+    ).toBeNull();
+    // Beside a rule that does count, it adds nothing and takes nothing away.
+    const withPattern: ResourceEntry = { ...only, rules: { ...only.rules!, pattern: "^[a-z]+$" } };
+    expect(checkName(withPattern, "abc")).toEqual([]);
+    expect(checkName(withPattern, "ABC")!.map((v) => v.code)).toEqual(["characters"]);
+    // One below it is a rule.
+    const below: ResourceEntry = {
+      ...only,
+      rules: { ...only.rules!, max_length: UNBOUNDED_LENGTH - 1 },
+    };
+    expect(checkName(below, "anything")).toEqual([]);
+  });
+
+  it("counts a reserved affix alone as a rule", () => {
+    const entry: ResourceEntry = {
+      ...storage,
+      rules: {
+        ...storage.rules!,
+        min_length: null,
+        max_length: null,
+        pattern: null,
+        forbidden_suffixes: ["-x"],
+      },
+    };
+    expect(checkName(entry, "a-x")!.map((v) => v.code)).toEqual(["reserved"]);
+    expect(checkName(entry, "a")).toEqual([]);
   });
 });
 

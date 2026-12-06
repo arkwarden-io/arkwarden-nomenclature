@@ -311,6 +311,15 @@ describe("shapeRules", () => {
     });
   });
 
+  it("reads a maximum of the API's integer type as no maximum", () => {
+    expect(
+      shapeRules({ traits: { "smithy.api#length": { min: 1, max: 2147483647 } } }),
+    ).toMatchObject({ min: 1, max: null });
+    expect(shapeRules({ traits: { "smithy.api#length": { max: 2147483646 } } })).toMatchObject({
+      max: 2147483646,
+    });
+  });
+
   it("has nothing for a shape without length or pattern", () => {
     expect(shapeRules({ type: "string" })).toBeNull();
   });

@@ -176,8 +176,9 @@ checkName(storage, "st-app-prod");
 abbreviationFor(azureResource("azurerm_cognitive_account")!, { kind: "OpenAI" }); // "oai"
 ```
 
-`checkName` returns `null` when there are no rules to check against, and an empty array when every
-published rule holds. A violation's `code` is `too_short`, `too_long`, `characters` or `reserved` (the name
+`checkName` returns `null` when there are no rules to check against (no rules at all, or rules that
+only describe the name in words: no length, pattern or reserved affix), and an empty array when every
+published rule holds. A maximum at the 32-bit limit (2147483647) is read as no maximum. A violation's `code` is `too_short`, `too_long`, `characters` or `reserved` (the name
 starts or ends with a prefix or suffix the vendor reserves; the message names it).
 
 Google Cloud and AWS work the same way, with `googleResource` from `@arkwarden/nomenclature/google`

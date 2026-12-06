@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import { adjacentRepetition, nestedRepetition } from "../scripts/aws/parse.ts";
 import { aws } from "../src/aws.ts";
 import { azure } from "../src/azure.ts";
+import { checkName, UNBOUNDED_LENGTH } from "../src/check.ts";
 import { google } from "../src/google.ts";
 import type { RuleSet } from "../src/types.ts";
 
@@ -32,6 +33,29 @@ const hostile = (n: number): string[] =>
   ["a", "a-", "a.", "a_", "A1", "a ", "a/", "-", "ab", "0"].flatMap((unit) =>
     SUFFIXES.map((suffix) => `a${unit.repeat(n / unit.length)}${suffix}`),
   );
+
+describe("every rule set's rules", () => {
+  it.each(ruleSets)("state a maximum below the 32-bit limit or none (%s)", (_, ruleSet) => {
+    for (const [type, entry] of Object.entries(ruleSet.resources)) {
+      const max = entry.rules?.max_length;
+      if (max !== null && max !== undefined) expect(max, type).toBeLessThan(UNBOUNDED_LENGTH);
+    }
+  });
+
+  it.each(ruleSets)("answer unknown, not valid, when nothing can be checked (%s)", (_, ruleSet) => {
+    for (const [type, entry] of Object.entries(ruleSet.resources)) {
+      const r = entry.rules;
+      if (!r) continue;
+      const checkable =
+        r.min_length !== null ||
+        r.max_length !== null ||
+        r.pattern !== null ||
+        (r.forbidden_prefixes?.length ?? 0) > 0 ||
+        (r.forbidden_suffixes?.length ?? 0) > 0;
+      if (!checkable) expect(checkName(entry, "any-name-1"), type).toBeNull();
+    }
+  });
+});
 
 describe("every rule set's patterns", () => {
   it.each(ruleSets)("compile, run in RE2 and order their lengths (%s)", (_, ruleSet) => {

@@ -7264,15 +7264,7 @@
       "vendor_type": null,
       "name_attribute": "cluster_identifier",
       "abbreviation": null,
-      "rules": {
-        "min_length": null,
-        "max_length": 2147483647,
-        "length_text": "up to 2147483647",
-        "pattern": null,
-        "allowed_characters": "",
-        "scope": "other",
-        "scope_text": ""
-      }
+      "rules": null
     },
     "aws_redshift_cluster_snapshot": {
       "vendor_type": null,
@@ -7284,15 +7276,7 @@
       "vendor_type": null,
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": {
-        "min_length": null,
-        "max_length": 2147483647,
-        "length_text": "up to 2147483647",
-        "pattern": null,
-        "allowed_characters": "",
-        "scope": "other",
-        "scope_text": ""
-      }
+      "rules": null
     },
     "aws_redshift_hsm_client_certificate": {
       "vendor_type": null,
@@ -7340,15 +7324,7 @@
       "vendor_type": null,
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": {
-        "min_length": null,
-        "max_length": 2147483647,
-        "length_text": "up to 2147483647",
-        "pattern": null,
-        "allowed_characters": "",
-        "scope": "other",
-        "scope_text": ""
-      }
+      "rules": null
     },
     "aws_redshift_partner": {
       "vendor_type": null,
@@ -7366,43 +7342,19 @@
       "vendor_type": null,
       "name_attribute": "snapshot_copy_grant_name",
       "abbreviation": null,
-      "rules": {
-        "min_length": null,
-        "max_length": 2147483647,
-        "length_text": "up to 2147483647",
-        "pattern": null,
-        "allowed_characters": "",
-        "scope": "other",
-        "scope_text": ""
-      }
+      "rules": null
     },
     "aws_redshift_snapshot_schedule": {
       "vendor_type": null,
       "name_attribute": "identifier",
       "abbreviation": null,
-      "rules": {
-        "min_length": null,
-        "max_length": 2147483647,
-        "length_text": "up to 2147483647",
-        "pattern": null,
-        "allowed_characters": "",
-        "scope": "other",
-        "scope_text": ""
-      }
+      "rules": null
     },
     "aws_redshift_subnet_group": {
       "vendor_type": null,
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": {
-        "min_length": null,
-        "max_length": 2147483647,
-        "length_text": "up to 2147483647",
-        "pattern": null,
-        "allowed_characters": "",
-        "scope": "other",
-        "scope_text": ""
-      }
+      "rules": null
     },
     "aws_redshift_usage_limit": {
       "vendor_type": null,

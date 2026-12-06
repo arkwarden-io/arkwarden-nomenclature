@@ -9,8 +9,8 @@ AWS publishes no abbreviations, so no entry has one.
 | Resource types with a name | 1119 |
 | … named by an argument | 835 |
 | … named only by the `Name` tag | 284 |
-| … with AWS naming rules | 422 |
-| … with a maximum length | 387 |
+| … with AWS naming rules | 416 |
+| … with a maximum length | 381 |
 | … with a character pattern | 217 |
 | … curated by hand | 182 |
 
@@ -383,7 +383,7 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_workspacesweb_identity_provider.identity_provider_name
 - aws_xray_indexing_rule.name
 
-## Model field with no rule (49)
+## Model field with no rule (55)
 
 The model shape states no length or pattern (often a plain `String`). The create call's documentation may state the rule in words; `curation.json` can quote it.
 
@@ -426,6 +426,12 @@ The model shape states no length or pattern (often a plain `String`). The create
 - aws_ram_resource_share.name (com.amazonaws.ram#String)
 - aws_rds_cluster_endpoint.cluster_endpoint_identifier (com.amazonaws.rds#String)
 - aws_rds_cluster_parameter_group.name (com.amazonaws.rds#String)
+- aws_redshift_cluster.cluster_identifier (com.amazonaws.redshift#String)
+- aws_redshift_event_subscription.name (com.amazonaws.redshift#String)
+- aws_redshift_parameter_group.name (com.amazonaws.redshift#String)
+- aws_redshift_snapshot_copy_grant.snapshot_copy_grant_name (com.amazonaws.redshift#String)
+- aws_redshift_snapshot_schedule.identifier (com.amazonaws.redshift#String)
+- aws_redshift_subnet_group.name (com.amazonaws.redshift#String)
 - aws_s3_bucket_inventory.name (com.amazonaws.s3#InventoryId)
 - aws_s3_bucket_metric.name (com.amazonaws.s3#MetricsId)
 - aws_ses_active_receipt_rule_set.rule_set_name (com.amazonaws.ses#ReceiptRuleSetName)
