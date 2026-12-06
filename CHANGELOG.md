@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/nomenclature-v0.1.1...nomenclature-v0.1.2) (2026-12-06)
+
+
+### Features
+
+* **aws:** add AWS's naming rules from its API models for every aws resource type ([#9](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/9)) ([65418ef](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/65418ef1b1fabc14b68e354fce4c841e4b8a6b50d8c523da9604643611f9bfb1))
+
 ## [0.1.1](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/nomenclature-v0.1.0...nomenclature-v0.1.1) (2026-12-05)
 
 
