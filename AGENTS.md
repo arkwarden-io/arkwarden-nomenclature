@@ -1,6 +1,6 @@
 # arkwarden-nomenclature
 
-Node **24**, pnpm **11**, TypeScript **7.0.2**, Biome, Vitest. One package, `@arkwarden/nomenclature`,
+Node **24** for development (the built package runs on Node 20 and later; Vitest needs 22.12), pnpm **11**, TypeScript **7.0.2**, Biome, Vitest. One package, `@arkwarden/nomenclature`,
 Apache-2.0, published to npm. The product is the data in `data/<cloud>/rules.json`; the TypeScript
 in `src/` only loads and checks it.
 
