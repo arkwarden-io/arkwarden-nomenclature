@@ -5,7 +5,6 @@
 import { readFileSync } from "node:fs";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
-import { azure } from "../src/azure.ts";
 import { checkName } from "../src/check.ts";
 import { google, googleResource } from "../src/google.ts";
 
@@ -119,27 +118,5 @@ describe("data/google", () => {
       "CC-BY-4.0",
       "MPL-2.0",
     ]);
-  });
-});
-
-describe("every rule set's patterns", () => {
-  // Import reads the same JSON from Go, whose regexp package is RE2.
-  const portable = (pattern: string): boolean => !/\(\?[=!<]|\\[1-9]|\\p\{|\[:/.test(pattern);
-
-  it.each([
-    ["azure", azure],
-    ["google", google],
-  ])("compile, run in RE2 and order their lengths (%s)", (_, ruleSet) => {
-    for (const [type, entry] of Object.entries(ruleSet.resources)) {
-      const rules = entry.rules;
-      if (!rules) continue;
-      if (rules.pattern) {
-        expect(() => new RegExp(rules.pattern!), type).not.toThrow();
-        expect(portable(rules.pattern), `${type}: ${rules.pattern}`).toBe(true);
-      }
-      if (rules.min_length !== null && rules.max_length !== null) {
-        expect(rules.min_length, type).toBeLessThanOrEqual(rules.max_length);
-      }
-    }
   });
 });

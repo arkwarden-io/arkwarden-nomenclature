@@ -47,7 +47,10 @@ export interface NameRules {
 export interface ResourceEntry {
   /** The vendor's resource type, e.g. `Microsoft.Storage/storageAccounts`; null when unknown. */
   vendor_type: string | null;
-  /** The Terraform argument that holds the cloud name. */
+  /**
+   * The Terraform argument that holds the cloud name, or a key of a map argument:
+   * `tags.Name` for an AWS resource whose name is its `Name` tag.
+   */
   name_attribute: string;
   /** The vendor's recommended abbreviation, or null when it publishes none for this type. */
   abbreviation: string | null;

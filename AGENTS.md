@@ -27,6 +27,11 @@ inputs are `sources.json`, `abbreviations.json` (Google's blueprint table, trans
 `curation.json`, whose rules must quote Google's words: the generator checks a quote against the API
 description, and the weekly drift run checks quotes from docs pages against the live page.
 
+`data/aws/` works the same way with `pnpm generate:aws` (needs git and terraform). Its inputs are
+`sources.json` and `curation.json`, whose rules quote either a member of a pinned AWS model
+(`com.amazonaws.sqs#CreateQueueRequest$QueueName`, checked by the generator) or an AWS docs page
+(checked weekly by the drift run).
+
 The `upstream` workflow regenerates on every pull request that touches the data or the generator
 and fails when the committed files differ.
 
@@ -40,12 +45,19 @@ and fails when the committed files differ.
   expression Google gives, from "RFC 1035" as Google defines it, or from a sentence form the parser
   recognises in full. Anything else stays in words with `pattern: null`, because `name-invalid` in
   Refactor is a verified finding: a pattern stricter than Google rejects names Google accepts.
+- **AWS's API models are the authority for AWS.** tflint-ruleset-aws only maps arguments to model
+  shapes. AWS publishes no abbreviations: never add one. A resource with no name argument is named
+  by `tags.Name`, with no rules. An argument such as `function_name` is the type's own name only when
+  the type's name ends with its stem; on `aws_lambda_permission` it names the function.
+- **Patterns must not backtrack without limit.** Refactor runs them on pull-request text. The AWS
+  generator refuses unanchored patterns and nested repetition; `test/patterns.test.ts` times every
+  pattern of every cloud against hostile names.
 - **Patterns must run in RE2** (Go reads the same JSON): no lookarounds, back-references or `\p{…}`.
 - **Unknown is not valid.** `rules: null` and `checkName` returning `null` mean "cannot check".
   Never default a missing rule to a permissive one.
 - **Parsers fail loudly.** A table row they do not understand throws. Do not change that to a skip:
   a silently dropped row is a rule that disappears.
-- Licences: the data carries CC BY 4.0, MIT and MPL-2.0 material; `NOTICE` attributes it. A new
+- Licences: the data carries CC BY 4.0, CC BY-SA 4.0 (quoted S3 sentences), MIT, MPL-2.0 and Apache-2.0 material; `NOTICE` attributes it. A new
   source needs its licence in `sources.json`, `NOTICE` and the README.
 
 ## Releases
