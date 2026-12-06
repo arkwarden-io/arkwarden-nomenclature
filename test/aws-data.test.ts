@@ -58,6 +58,38 @@ describe("data/aws", () => {
     expect(entry.rules).toMatchObject({ min_length: min, max_length: max });
   });
 
+  it.each([
+    ["aws_ecs_service", "name", null, 255],
+    ["aws_ecs_task_definition", "family", null, 255],
+    ["aws_db_subnet_group", "name", null, 255],
+    ["aws_elasticache_replication_group", "replication_group_id", 1, 40],
+    ["aws_cloudformation_stack", "name", null, 128],
+    ["aws_key_pair", "key_name", null, 255],
+  ])("has AWS's stated rules for %s", (type, attribute, min, max) => {
+    const entry = awsResource(type)!;
+    expect(entry.name_attribute).toBe(attribute);
+    expect(entry.rules).toMatchObject({ min_length: min, max_length: max });
+  });
+
+  it.each([
+    ["aws_ecs_service", "web-api_2", true],
+    ["aws_ecs_service", "web api", false],
+    ["aws_autoscaling_group", "web-asg-1", true],
+    ["aws_autoscaling_group", "web:asg", false],
+    ["aws_db_subnet_group", "main_subnets.1", true],
+    ["aws_db_subnet_group", "1main", false],
+    ["aws_db_parameter_group", "pg-postgres15", true],
+    ["aws_db_parameter_group", "pg--15", false],
+    ["aws_elasticache_replication_group", "cache-prod", true],
+    ["aws_elasticache_replication_group", "cache_prod", false],
+    ["aws_cloudformation_stack", "network-stack", true],
+    ["aws_cloudformation_stack", "1-network", false],
+    ["aws_elb", "classic-lb", true],
+    ["aws_elb", "classic-lb-", false],
+  ])("%s %j valid: %s", (type, name, valid) => {
+    expect(checkName(awsResource(type)!, name)?.length === 0).toBe(valid);
+  });
+
   it("names EC2 and VPC resources by their Name tag", () => {
     for (const type of ["aws_instance", "aws_vpc", "aws_subnet"]) {
       expect(awsResource(type), type).toMatchObject({ name_attribute: NAME_TAG, rules: null });

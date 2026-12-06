@@ -775,10 +775,19 @@
       "rules": null
     },
     "aws_autoscaling_group": {
-      "vendor_type": null,
+      "vendor_type": "Auto Scaling:CreateAutoScalingGroupType.AutoScalingGroupName",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": null,
+        "max_length": null,
+        "length_text": "This name must be unique per Region per account. The name can contain any ASCII character 33 to 126 including most punctuation characters, digits, and upper and lowercased letters. You cannot use a colon (:) in the name.",
+        "pattern": "^[!-9;-~]+$",
+        "allowed_characters": "This name must be unique per Region per account. The name can contain any ASCII character 33 to 126 including most punctuation characters, digits, and upper and lowercased letters. You cannot use a colon (:) in the name.",
+        "scope": "region",
+        "scope_text": "This name must be unique per Region per account. The name can contain any ASCII character 33 to 126 including most punctuation characters, digits, and upper and lowercased letters. You cannot use a colon (:) in the name."
+      },
+      "curation": "CreateAutoScalingGroup states the rule in words: ASCII 33 to 126 (! to ~) except the colon, which the pattern encodes. The model's 1-255 length trait is on the shape, not in this member's documentation, so no length is set."
     },
     "aws_autoscaling_lifecycle_hook": {
       "vendor_type": null,
@@ -875,10 +884,19 @@
       "rules": null
     },
     "aws_batch_job_queue": {
-      "vendor_type": null,
+      "vendor_type": "Batch:CreateJobQueueRequest.jobQueueName",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": null,
+        "max_length": 128,
+        "length_text": "It can be up to 128 letters long. It can contain uppercase and lowercase letters, numbers, hyphens (-), and underscores (_).",
+        "pattern": "^[a-zA-Z0-9_-]+$",
+        "allowed_characters": "It can be up to 128 letters long. It can contain uppercase and lowercase letters, numbers, hyphens (-), and underscores (_).",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's jobQueueName is a plain String; CreateJobQueue states the rule in words, which the pattern encodes."
     },
     "aws_batch_scheduling_policy": {
       "vendor_type": null,
@@ -1219,16 +1237,34 @@
       }
     },
     "aws_cloudformation_stack": {
-      "vendor_type": null,
+      "vendor_type": "CloudFormation:CreateStackInput.StackName",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": null,
+        "max_length": 128,
+        "length_text": "The name must be unique in the Region in which you are creating the stack. A stack name can contain only alphanumeric characters (case sensitive) and hyphens. It must start with an alphabetical character and can't be longer than 128 characters.",
+        "pattern": "^[a-zA-Z][a-zA-Z0-9-]*$",
+        "allowed_characters": "The name must be unique in the Region in which you are creating the stack. A stack name can contain only alphanumeric characters (case sensitive) and hyphens. It must start with an alphabetical character and can't be longer than 128 characters.",
+        "scope": "region",
+        "scope_text": "The name must be unique in the Region in which you are creating the stack. A stack name can contain only alphanumeric characters (case sensitive) and hyphens. It must start with an alphabetical character and can't be longer than 128 characters."
+      },
+      "curation": "CreateStack states the rule in words, which the pattern encodes."
     },
     "aws_cloudformation_stack_set": {
-      "vendor_type": null,
+      "vendor_type": "CloudFormation:CreateStackSetInput.StackSetName",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": null,
+        "max_length": 128,
+        "length_text": "The name must be unique in the Region where you create your StackSet. A stack name can contain only alphanumeric characters (case-sensitive) and hyphens. It must start with an alphabetic character and can't be longer than 128 characters.",
+        "pattern": "^[a-zA-Z][a-zA-Z0-9-]*$",
+        "allowed_characters": "The name must be unique in the Region where you create your StackSet. A stack name can contain only alphanumeric characters (case-sensitive) and hyphens. It must start with an alphabetic character and can't be longer than 128 characters.",
+        "scope": "region",
+        "scope_text": "The name must be unique in the Region where you create your StackSet. A stack name can contain only alphanumeric characters (case-sensitive) and hyphens. It must start with an alphabetic character and can't be longer than 128 characters."
+      },
+      "curation": "CreateStackSet states the rule in words, which the pattern encodes."
     },
     "aws_cloudformation_type": {
       "vendor_type": null,
@@ -1401,10 +1437,19 @@
       "rules": null
     },
     "aws_cloudwatch_dashboard": {
-      "vendor_type": null,
+      "vendor_type": "CloudWatch:PutDashboardInput.DashboardName",
       "name_attribute": "dashboard_name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": null,
+        "max_length": 255,
+        "length_text": "The maximum length is 255, and valid characters are A-Z, a-z, 0-9, \"-\", and \"_\".",
+        "pattern": "^[a-zA-Z0-9_-]+$",
+        "allowed_characters": "The maximum length is 255, and valid characters are A-Z, a-z, 0-9, \"-\", and \"_\".",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's DashboardName is a plain String; PutDashboard states the rule in words, which the pattern encodes."
     },
     "aws_cloudwatch_event_api_destination": {
       "vendor_type": "CloudWatch Events:ApiDestinationName",
@@ -1591,10 +1636,19 @@
       }
     },
     "aws_cloudwatch_metric_stream": {
-      "vendor_type": null,
+      "vendor_type": "CloudWatch:PutMetricStreamInput.Name",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": null,
+        "max_length": null,
+        "length_text": "Valid characters are A-Z, a-z, 0-9, \"-\" and \"_\".",
+        "pattern": "^[a-zA-Z0-9_-]+$",
+        "allowed_characters": "Valid characters are A-Z, a-z, 0-9, \"-\" and \"_\".",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "PutMetricStream states the valid characters in words, which the pattern encodes. The model's 1-255 length trait is on the shape, not in this member's documentation, so no length is set."
     },
     "aws_cloudwatch_query_definition": {
       "vendor_type": null,
@@ -2407,10 +2461,19 @@
       "rules": null
     },
     "aws_dax_cluster": {
-      "vendor_type": null,
+      "vendor_type": "DAX:CreateClusterRequest.ClusterName",
       "name_attribute": "cluster_name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": 1,
+        "max_length": 20,
+        "length_text": "A name must contain from 1 to 20 alphanumeric characters or hyphens. The first character must be a letter. A name cannot end with a hyphen or contain two consecutive hyphens.",
+        "pattern": "^[a-zA-Z]([a-zA-Z0-9]|-[a-zA-Z0-9])*$",
+        "allowed_characters": "A name must contain from 1 to 20 alphanumeric characters or hyphens. The first character must be a letter. A name cannot end with a hyphen or contain two consecutive hyphens.",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's ClusterName is a plain String; DAX's CreateCluster states the rule in words, which the pattern encodes."
     },
     "aws_dax_parameter_group": {
       "vendor_type": null,
@@ -2425,10 +2488,19 @@
       "rules": null
     },
     "aws_db_cluster_snapshot": {
-      "vendor_type": null,
+      "vendor_type": "RDS:CreateDBClusterSnapshotMessage.DBClusterSnapshotIdentifier",
       "name_attribute": "db_cluster_snapshot_identifier",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": 1,
+        "max_length": 63,
+        "length_text": "Must contain from 1 to 63 letters, numbers, or hyphens. First character must be a letter. Can't end with a hyphen or contain two consecutive hyphens.",
+        "pattern": "^[a-zA-Z]([a-zA-Z0-9]|-[a-zA-Z0-9])*$",
+        "allowed_characters": "Must contain from 1 to 63 letters, numbers, or hyphens. First character must be a letter. Can't end with a hyphen or contain two consecutive hyphens.",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's DBClusterSnapshotIdentifier is a plain String; CreateDBClusterSnapshot states the rule in words, which the pattern encodes."
     },
     "aws_db_event_subscription": {
       "vendor_type": null,
@@ -2452,22 +2524,49 @@
       "curation": "The model's DBInstanceIdentifier is a plain String; CreateDBInstance states the rule in words. The pattern encodes them: a letter first, then letters, numbers or single hyphens, never a hyphen last."
     },
     "aws_db_option_group": {
-      "vendor_type": null,
+      "vendor_type": "RDS:CreateOptionGroupMessage.OptionGroupName",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": 1,
+        "max_length": 255,
+        "length_text": "Must be 1 to 255 letters, numbers, or hyphens First character must be a letter Can't end with a hyphen or contain two consecutive hyphens",
+        "pattern": "^[a-zA-Z]([a-zA-Z0-9]|-[a-zA-Z0-9])*$",
+        "allowed_characters": "Must be 1 to 255 letters, numbers, or hyphens First character must be a letter Can't end with a hyphen or contain two consecutive hyphens",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's OptionGroupName is a plain String; CreateOptionGroup states the rule in words, which the pattern encodes: a letter first, then letters, numbers or single hyphens, never a hyphen last."
     },
     "aws_db_parameter_group": {
-      "vendor_type": null,
+      "vendor_type": "RDS:CreateDBParameterGroupMessage.DBParameterGroupName",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": 1,
+        "max_length": 255,
+        "length_text": "Must be 1 to 255 letters, numbers, or hyphens. First character must be a letter Can't end with a hyphen or contain two consecutive hyphens",
+        "pattern": "^[a-zA-Z]([a-zA-Z0-9]|-[a-zA-Z0-9])*$",
+        "allowed_characters": "Must be 1 to 255 letters, numbers, or hyphens. First character must be a letter Can't end with a hyphen or contain two consecutive hyphens",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's DBParameterGroupName is a plain String; CreateDBParameterGroup states the rule in words, which the pattern encodes: a letter first, then letters, numbers or single hyphens, never a hyphen last."
     },
     "aws_db_proxy": {
-      "vendor_type": null,
+      "vendor_type": "RDS:CreateDBProxyRequest.DBProxyName",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": null,
+        "max_length": null,
+        "length_text": "This name must be unique for all proxies owned by your Amazon Web Services account in the specified Amazon Web Services Region. An identifier must begin with a letter and must contain only ASCII letters, digits, and hyphens; it can't end with a hyphen or contain two consecutive hyphens.",
+        "pattern": "^[a-zA-Z]([a-zA-Z0-9]|-[a-zA-Z0-9])*$",
+        "allowed_characters": "This name must be unique for all proxies owned by your Amazon Web Services account in the specified Amazon Web Services Region. An identifier must begin with a letter and must contain only ASCII letters, digits, and hyphens; it can't end with a hyphen or contain two consecutive hyphens.",
+        "scope": "region",
+        "scope_text": "This name must be unique for all proxies owned by your Amazon Web Services account in the specified Amazon Web Services Region. An identifier must begin with a letter and must contain only ASCII letters, digits, and hyphens; it can't end with a hyphen or contain two consecutive hyphens."
+      },
+      "curation": "CreateDBProxy states the rule in words, which the pattern encodes. The model's 1-63 length trait is on the shape, not in this member's documentation, so no length is set."
     },
     "aws_db_proxy_endpoint": {
       "vendor_type": "RDS:DBProxyEndpointName",
@@ -2484,10 +2583,19 @@
       }
     },
     "aws_db_snapshot": {
-      "vendor_type": null,
+      "vendor_type": "RDS:CreateDBSnapshotMessage.DBSnapshotIdentifier",
       "name_attribute": "db_snapshot_identifier",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": 1,
+        "max_length": 255,
+        "length_text": "Must contain from 1 to 255 letters, numbers, or hyphens First character must be a letter Can't end with a hyphen or contain two consecutive hyphens",
+        "pattern": "^[a-zA-Z]([a-zA-Z0-9]|-[a-zA-Z0-9])*$",
+        "allowed_characters": "Must contain from 1 to 255 letters, numbers, or hyphens First character must be a letter Can't end with a hyphen or contain two consecutive hyphens",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's DBSnapshotIdentifier is a plain String; CreateDBSnapshot states the rule in words, which the pattern encodes."
     },
     "aws_db_snapshot_copy": {
       "vendor_type": null,
@@ -2496,10 +2604,19 @@
       "rules": null
     },
     "aws_db_subnet_group": {
-      "vendor_type": null,
+      "vendor_type": "RDS:CreateDBSubnetGroupMessage.DBSubnetGroupName",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": null,
+        "max_length": 255,
+        "length_text": "Must contain no more than 255 letters, numbers, periods, underscores, spaces, or hyphens. Must not be default. First character must be a letter.",
+        "pattern": "^[a-zA-Z][a-zA-Z0-9._ -]*$",
+        "allowed_characters": "Must contain no more than 255 letters, numbers, periods, underscores, spaces, or hyphens. Must not be default. First character must be a letter.",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's DBSubnetGroupName is a plain String; CreateDBSubnetGroup states the rule in words, which the pattern encodes. The reserved name default is not checked."
     },
     "aws_default_network_acl": {
       "vendor_type": null,
@@ -2716,16 +2833,34 @@
       "rules": null
     },
     "aws_docdb_cluster": {
-      "vendor_type": null,
+      "vendor_type": "DocDB:CreateDBClusterMessage.DBClusterIdentifier",
       "name_attribute": "cluster_identifier",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": 1,
+        "max_length": 63,
+        "length_text": "Must contain from 1 to 63 letters, numbers, or hyphens. The first character must be a letter. Cannot end with a hyphen or contain two consecutive hyphens.",
+        "pattern": "^[a-zA-Z]([a-zA-Z0-9]|-[a-zA-Z0-9])*$",
+        "allowed_characters": "Must contain from 1 to 63 letters, numbers, or hyphens. The first character must be a letter. Cannot end with a hyphen or contain two consecutive hyphens.",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's DBClusterIdentifier is a plain String; Amazon DocumentDB's CreateDBCluster states the rule in words, which the pattern encodes."
     },
     "aws_docdb_cluster_instance": {
-      "vendor_type": null,
+      "vendor_type": "DocDB:CreateDBInstanceMessage.DBInstanceIdentifier",
       "name_attribute": "identifier",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": 1,
+        "max_length": 63,
+        "length_text": "Must contain from 1 to 63 letters, numbers, or hyphens. The first character must be a letter. Cannot end with a hyphen or contain two consecutive hyphens.",
+        "pattern": "^[a-zA-Z]([a-zA-Z0-9]|-[a-zA-Z0-9])*$",
+        "allowed_characters": "Must contain from 1 to 63 letters, numbers, or hyphens. The first character must be a letter. Cannot end with a hyphen or contain two consecutive hyphens.",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's DBInstanceIdentifier is a plain String; Amazon DocumentDB's CreateDBInstance states the rule in words, which the pattern encodes."
     },
     "aws_docdb_cluster_parameter_group": {
       "vendor_type": null,
@@ -2754,10 +2889,19 @@
       }
     },
     "aws_docdb_subnet_group": {
-      "vendor_type": null,
+      "vendor_type": "DocDB:CreateDBSubnetGroupMessage.DBSubnetGroupName",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": null,
+        "max_length": 255,
+        "length_text": "Must contain no more than 255 letters, numbers, periods, underscores, spaces, or hyphens. Must not be default.",
+        "pattern": "^[a-zA-Z0-9._ -]+$",
+        "allowed_characters": "Must contain no more than 255 letters, numbers, periods, underscores, spaces, or hyphens. Must not be default.",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's DBSubnetGroupName is a plain String; Amazon DocumentDB's CreateDBSubnetGroup states the rule in words, which the pattern encodes. The reserved name default is not checked."
     },
     "aws_docdbelastic_cluster": {
       "vendor_type": null,
@@ -2998,10 +3142,19 @@
       "rules": null
     },
     "aws_ec2_managed_prefix_list": {
-      "vendor_type": null,
+      "vendor_type": "EC2:CreateManagedPrefixListRequest.PrefixListName",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": null,
+        "max_length": 255,
+        "length_text": "Up to 255 characters in length.",
+        "pattern": null,
+        "allowed_characters": "Up to 255 characters in length.",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's PrefixListName is a plain String; CreateManagedPrefixList states a length only. The reserved com.amazonaws prefix is not checked."
     },
     "aws_ec2_network_insights_access_scope": {
       "vendor_type": null,
@@ -3197,16 +3350,34 @@
       "rules": null
     },
     "aws_ecs_service": {
-      "vendor_type": null,
+      "vendor_type": "ECS:CreateServiceRequest.serviceName",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": null,
+        "max_length": 255,
+        "length_text": "Up to 255 letters (uppercase and lowercase), numbers, underscores, and hyphens are allowed. Service names must be unique within a cluster, but you can have similarly named services in multiple clusters within a Region or across multiple Regions.",
+        "pattern": "^[a-zA-Z0-9_-]+$",
+        "allowed_characters": "Up to 255 letters (uppercase and lowercase), numbers, underscores, and hyphens are allowed. Service names must be unique within a cluster, but you can have similarly named services in multiple clusters within a Region or across multiple Regions.",
+        "scope": "parent",
+        "scope_text": "Up to 255 letters (uppercase and lowercase), numbers, underscores, and hyphens are allowed. Service names must be unique within a cluster, but you can have similarly named services in multiple clusters within a Region or across multiple Regions."
+      },
+      "curation": "The model's serviceName is a plain String; CreateService states the rule in words, which the pattern encodes. The name is unique within a cluster, so the scope is the parent."
     },
     "aws_ecs_task_definition": {
-      "vendor_type": null,
-      "name_attribute": "tags.Name",
+      "vendor_type": "ECS:RegisterTaskDefinitionRequest.family",
+      "name_attribute": "family",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": null,
+        "max_length": 255,
+        "length_text": "Up to 255 letters (uppercase and lowercase), numbers, underscores, and hyphens are allowed.",
+        "pattern": "^[a-zA-Z0-9_-]+$",
+        "allowed_characters": "Up to 255 letters (uppercase and lowercase), numbers, underscores, and hyphens are allowed.",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "A task definition is named by its family. The model's family is a plain String; RegisterTaskDefinition states the rule in words, which the pattern encodes."
     },
     "aws_ecs_task_set": {
       "vendor_type": null,
@@ -3378,10 +3549,19 @@
       "rules": null
     },
     "aws_elasticache_replication_group": {
-      "vendor_type": null,
-      "name_attribute": "tags.Name",
+      "vendor_type": "ElastiCache:CreateReplicationGroupMessage.ReplicationGroupId",
+      "name_attribute": "replication_group_id",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": 1,
+        "max_length": 40,
+        "length_text": "A name must contain from 1 to 40 alphanumeric characters or hyphens. The first character must be a letter. A name cannot end with a hyphen or contain two consecutive hyphens.",
+        "pattern": "^[a-zA-Z]([a-zA-Z0-9]|-[a-zA-Z0-9])*$",
+        "allowed_characters": "A name must contain from 1 to 40 alphanumeric characters or hyphens. The first character must be a letter. A name cannot end with a hyphen or contain two consecutive hyphens.",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The replication group's own identifier is replication_group_id. The model's ReplicationGroupId is a plain String; CreateReplicationGroup states the rule in words, which the pattern encodes."
     },
     "aws_elasticache_reserved_cache_node": {
       "vendor_type": null,
@@ -3396,10 +3576,19 @@
       "rules": null
     },
     "aws_elasticache_subnet_group": {
-      "vendor_type": null,
+      "vendor_type": "ElastiCache:CreateCacheSubnetGroupMessage.CacheSubnetGroupName",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": null,
+        "max_length": 255,
+        "length_text": "Must contain no more than 255 alphanumeric characters or hyphens.",
+        "pattern": "^[a-zA-Z0-9-]+$",
+        "allowed_characters": "Must contain no more than 255 alphanumeric characters or hyphens.",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's CacheSubnetGroupName is a plain String; CreateCacheSubnetGroup states the rule in words, which the pattern encodes."
     },
     "aws_elasticache_user": {
       "vendor_type": "ElastiCache:UserName",
@@ -3448,10 +3637,19 @@
       "rules": null
     },
     "aws_elb": {
-      "vendor_type": "Elastic Load Balancing:AccessPointName",
+      "vendor_type": "Elastic Load Balancing:CreateAccessPointInput.LoadBalancerName",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": null,
+        "max_length": 32,
+        "length_text": "This name must be unique within your set of load balancers for the region, must have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, and cannot begin or end with a hyphen.",
+        "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
+        "allowed_characters": "This name must be unique within your set of load balancers for the region, must have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, and cannot begin or end with a hyphen.",
+        "scope": "region",
+        "scope_text": "This name must be unique within your set of load balancers for the region, must have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, and cannot begin or end with a hyphen."
+      },
+      "curation": "The model's AccessPointName shape states no rule; CreateLoadBalancer on Classic Load Balancing states it in words, which the pattern encodes."
     },
     "aws_emr_cluster": {
       "vendor_type": null,
@@ -4514,10 +4712,19 @@
       "rules": null
     },
     "aws_key_pair": {
-      "vendor_type": null,
-      "name_attribute": "tags.Name",
+      "vendor_type": "EC2:CreateKeyPairRequest.KeyName",
+      "name_attribute": "key_name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": null,
+        "max_length": 255,
+        "length_text": "Up to 255 ASCII characters",
+        "pattern": null,
+        "allowed_characters": "Up to 255 ASCII characters",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "A key pair is named by key_name. The model's KeyName is a plain String; CreateKeyPair states a length only, so no pattern is set."
     },
     "aws_keyspaces_keyspace": {
       "vendor_type": null,
@@ -5204,10 +5411,19 @@
       }
     },
     "aws_mq_broker": {
-      "vendor_type": null,
+      "vendor_type": "mq:CreateBrokerRequest.BrokerName",
       "name_attribute": "broker_name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": 1,
+        "max_length": 50,
+        "length_text": "This value must be unique in your Amazon Web Services account, 1-50 characters long, must contain only letters, numbers, dashes, and underscores, and must not contain white spaces, brackets, wildcard characters, or special characters.",
+        "pattern": "^[a-zA-Z0-9_-]+$",
+        "allowed_characters": "This value must be unique in your Amazon Web Services account, 1-50 characters long, must contain only letters, numbers, dashes, and underscores, and must not contain white spaces, brackets, wildcard characters, or special characters.",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's BrokerName is a plain string; CreateBroker states the rule in words, which the pattern encodes."
     },
     "aws_mq_configuration": {
       "vendor_type": null,
@@ -5296,10 +5512,19 @@
       "rules": null
     },
     "aws_neptune_cluster": {
-      "vendor_type": null,
+      "vendor_type": "Neptune:CreateDBClusterMessage.DBClusterIdentifier",
       "name_attribute": "cluster_identifier",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": 1,
+        "max_length": 63,
+        "length_text": "Must contain from 1 to 63 letters, numbers, or hyphens. First character must be a letter. Cannot end with a hyphen or contain two consecutive hyphens.",
+        "pattern": "^[a-zA-Z]([a-zA-Z0-9]|-[a-zA-Z0-9])*$",
+        "allowed_characters": "Must contain from 1 to 63 letters, numbers, or hyphens. First character must be a letter. Cannot end with a hyphen or contain two consecutive hyphens.",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's DBClusterIdentifier is a plain String; Neptune's CreateDBCluster states the rule in words, which the pattern encodes."
     },
     "aws_neptune_cluster_endpoint": {
       "vendor_type": null,
@@ -5308,10 +5533,19 @@
       "rules": null
     },
     "aws_neptune_cluster_instance": {
-      "vendor_type": null,
+      "vendor_type": "Neptune:CreateDBInstanceMessage.DBInstanceIdentifier",
       "name_attribute": "identifier",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": 1,
+        "max_length": 63,
+        "length_text": "Must contain from 1 to 63 letters, numbers, or hyphens. First character must be a letter. Cannot end with a hyphen or contain two consecutive hyphens.",
+        "pattern": "^[a-zA-Z]([a-zA-Z0-9]|-[a-zA-Z0-9])*$",
+        "allowed_characters": "Must contain from 1 to 63 letters, numbers, or hyphens. First character must be a letter. Cannot end with a hyphen or contain two consecutive hyphens.",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's DBInstanceIdentifier is a plain String; Neptune's CreateDBInstance states the rule in words, which the pattern encodes."
     },
     "aws_neptune_cluster_parameter_group": {
       "vendor_type": null,
@@ -5332,16 +5566,34 @@
       "rules": null
     },
     "aws_neptune_parameter_group": {
-      "vendor_type": null,
+      "vendor_type": "Neptune:CreateDBParameterGroupMessage.DBParameterGroupName",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": 1,
+        "max_length": 255,
+        "length_text": "Must be 1 to 255 letters, numbers, or hyphens. First character must be a letter Cannot end with a hyphen or contain two consecutive hyphens",
+        "pattern": "^[a-zA-Z]([a-zA-Z0-9]|-[a-zA-Z0-9])*$",
+        "allowed_characters": "Must be 1 to 255 letters, numbers, or hyphens. First character must be a letter Cannot end with a hyphen or contain two consecutive hyphens",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's DBParameterGroupName is a plain String; Neptune's CreateDBParameterGroup states the rule in words, which the pattern encodes."
     },
     "aws_neptune_subnet_group": {
-      "vendor_type": null,
+      "vendor_type": "Neptune:CreateDBSubnetGroupMessage.DBSubnetGroupName",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": null,
+        "max_length": 255,
+        "length_text": "Must contain no more than 255 letters, numbers, periods, underscores, spaces, or hyphens. Must not be default.",
+        "pattern": "^[a-zA-Z0-9._ -]+$",
+        "allowed_characters": "Must contain no more than 255 letters, numbers, periods, underscores, spaces, or hyphens. Must not be default.",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's DBSubnetGroupName is a plain String; Neptune's CreateDBSubnetGroup states the rule in words, which the pattern encodes. The reserved name default is not checked."
     },
     "aws_neptunegraph_graph": {
       "vendor_type": null,
@@ -5836,10 +6088,19 @@
       "rules": null
     },
     "aws_placement_group": {
-      "vendor_type": null,
+      "vendor_type": "EC2:CreatePlacementGroupRequest.GroupName",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": null,
+        "max_length": 255,
+        "length_text": "Must be unique within the scope of your account for the Region. Constraints: Up to 255 ASCII characters",
+        "pattern": null,
+        "allowed_characters": "Must be unique within the scope of your account for the Region. Constraints: Up to 255 ASCII characters",
+        "scope": "region",
+        "scope_text": "Must be unique within the scope of your account for the Region. Constraints: Up to 255 ASCII characters"
+      },
+      "curation": "The model's GroupName is a plain String; CreatePlacementGroup states a length and the scope only, so no pattern is set."
     },
     "aws_prometheus_anomaly_detector": {
       "vendor_type": null,
@@ -6039,10 +6300,19 @@
       "rules": null
     },
     "aws_rds_cluster_instance": {
-      "vendor_type": null,
+      "vendor_type": "RDS:CreateDBInstanceMessage.DBInstanceIdentifier",
       "name_attribute": "identifier",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": 1,
+        "max_length": 63,
+        "length_text": "Must contain from 1 to 63 letters, numbers, or hyphens. First character must be a letter. Can't end with a hyphen or contain two consecutive hyphens.",
+        "pattern": "^[a-zA-Z]([a-zA-Z0-9]|-[a-zA-Z0-9])*$",
+        "allowed_characters": "Must contain from 1 to 63 letters, numbers, or hyphens. First character must be a letter. Can't end with a hyphen or contain two consecutive hyphens.",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "A cluster instance is created with CreateDBInstance, whose DBInstanceIdentifier rule is stated in words and encoded by the pattern, as for aws_db_instance."
     },
     "aws_rds_cluster_parameter_group": {
       "vendor_type": null,
@@ -7559,10 +7829,19 @@
       }
     },
     "aws_sns_platform_application": {
-      "vendor_type": null,
+      "vendor_type": "SNS:CreatePlatformApplicationInput.Name",
       "name_attribute": "name",
       "abbreviation": null,
-      "rules": null
+      "rules": {
+        "min_length": 1,
+        "max_length": 256,
+        "length_text": "Application names must be made up of only uppercase and lowercase ASCII letters, numbers, underscores, hyphens, and periods, and must be between 1 and 256 characters long.",
+        "pattern": "^[a-zA-Z0-9._-]+$",
+        "allowed_characters": "Application names must be made up of only uppercase and lowercase ASCII letters, numbers, underscores, hyphens, and periods, and must be between 1 and 256 characters long.",
+        "scope": "other",
+        "scope_text": ""
+      },
+      "curation": "The model's Name is a plain String; CreatePlatformApplication states the rule in words, which the pattern encodes."
     },
     "aws_sns_topic": {
       "vendor_type": "SNS:CreateTopicInput.Name",

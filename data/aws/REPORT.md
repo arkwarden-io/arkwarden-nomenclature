@@ -7,14 +7,14 @@ AWS publishes no abbreviations, so no entry has one.
 | Coverage | Types |
 | --- | ---: |
 | Resource types with a name | 1121 |
-| … named by an argument | 834 |
-| … named only by the `Name` tag | 287 |
-| … with AWS naming rules | 255 |
-| … with a maximum length | 232 |
-| … with a character pattern | 129 |
-| … curated by hand | 13 |
+| … named by an argument | 837 |
+| … named only by the `Name` tag | 284 |
+| … with AWS naming rules | 286 |
+| … with a maximum length | 260 |
+| … with a character pattern | 157 |
+| … curated by hand | 44 |
 
-## Name argument not mapped to an API model field (509)
+## Name argument not mapped to an API model field (501)
 
 tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not read. `curation.json` can add them, quoting the create call's documentation.
 
@@ -50,7 +50,6 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_auditmanager_assessment_report.name
 - aws_auditmanager_control.name
 - aws_auditmanager_framework.name
-- aws_autoscaling_group.name
 - aws_autoscaling_lifecycle_hook.name
 - aws_autoscaling_policy.name
 - aws_autoscalingplans_scaling_plan.name
@@ -62,7 +61,6 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_backup_restore_testing_selection.name
 - aws_batch_compute_environment.name
 - aws_batch_job_definition.name
-- aws_batch_job_queue.name
 - aws_batch_scheduling_policy.name
 - aws_bedrock_custom_model.custom_model_name
 - aws_bedrock_evaluation_job.job_name
@@ -113,8 +111,6 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_chimesdkvoice_voice_profile_domain.name
 - aws_cleanrooms_collaboration.name
 - aws_cleanrooms_configured_table.name
-- aws_cloudformation_stack.name
-- aws_cloudformation_stack_set.name
 - aws_cloudformation_type.type_name
 - aws_cloudfront_anycast_ip_list.name
 - aws_cloudfront_cache_policy.name
@@ -136,12 +132,10 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_cloudwatch_alarm_mute_rule.name
 - aws_cloudwatch_composite_alarm.alarm_name
 - aws_cloudwatch_contributor_insight_rule.rule_name
-- aws_cloudwatch_dashboard.dashboard_name
 - aws_cloudwatch_event_endpoint.name
 - aws_cloudwatch_log_anomaly_detector.detector_name
 - aws_cloudwatch_log_delivery_destination.name
 - aws_cloudwatch_log_delivery_source.name
-- aws_cloudwatch_metric_stream.name
 - aws_cloudwatch_query_definition.name
 - aws_cloudwatchomni_access_grant.name
 - aws_cloudwatchomni_access_profile.name
@@ -184,7 +178,6 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_datazone_glossary.name
 - aws_datazone_glossary_term.name
 - aws_datazone_project.name
-- aws_db_proxy.name
 - aws_devicefarm_instance_profile.name
 - aws_devicefarm_test_grid_project.name
 - aws_devopsagent_agent_space.name
@@ -200,7 +193,6 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_dx_transit_virtual_interface.name
 - aws_dynamodb_global_secondary_index.index_name
 - aws_ec2_availability_zone_group.group_name
-- aws_ec2_managed_prefix_list.name
 - aws_ecr_account_setting.name
 - aws_ecs_capacity_provider.name
 - aws_ecs_daemon.name
@@ -528,7 +520,7 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_workspacesweb_identity_provider.identity_provider_name
 - aws_xray_indexing_rule.name
 
-## Model field with no rule (70)
+## Model field with no rule (50)
 
 The model shape states no length or pattern (often a plain `String`). The create call's documentation may state the rule in words; `curation.json` can quote it.
 
@@ -541,19 +533,10 @@ The model shape states no length or pattern (often a plain `String`). The create
 - aws_apigatewayv2_stage.name (com.amazonaws.apigatewayv2#StringWithLengthBetween1And128)
 - aws_apigatewayv2_vpc_link.name (com.amazonaws.apigatewayv2#StringWithLengthBetween1And128)
 - aws_app_cookie_stickiness_policy.name (com.amazonaws.elasticloadbalancing#PolicyName)
-- aws_dax_cluster.cluster_name (com.amazonaws.dax#String)
 - aws_dax_parameter_group.name (com.amazonaws.dax#String)
 - aws_dax_subnet_group.name (com.amazonaws.dax#String)
-- aws_db_cluster_snapshot.db_cluster_snapshot_identifier (com.amazonaws.rds#String)
 - aws_db_event_subscription.name (com.amazonaws.rds#String)
-- aws_db_option_group.name (com.amazonaws.rds#String)
-- aws_db_parameter_group.name (com.amazonaws.rds#String)
-- aws_db_snapshot.db_snapshot_identifier (com.amazonaws.rds#String)
-- aws_db_subnet_group.name (com.amazonaws.rds#String)
-- aws_docdb_cluster.cluster_identifier (com.amazonaws.docdb#String)
-- aws_docdb_cluster_instance.identifier (com.amazonaws.docdb#String)
 - aws_docdb_cluster_parameter_group.name (com.amazonaws.docdb#String)
-- aws_docdb_subnet_group.name (com.amazonaws.docdb#String)
 - aws_dx_connection.name (com.amazonaws.directconnect#ConnectionName)
 - aws_dx_gateway.name (com.amazonaws.directconnect#DirectConnectGatewayName)
 - aws_dx_hosted_connection.name (com.amazonaws.directconnect#ConnectionName)
@@ -563,10 +546,7 @@ The model shape states no length or pattern (often a plain `String`). The create
 - aws_dx_private_virtual_interface.name (com.amazonaws.directconnect#VirtualInterfaceName)
 - aws_dx_public_virtual_interface.name (com.amazonaws.directconnect#VirtualInterfaceName)
 - aws_ecs_account_setting_default.name (com.amazonaws.ecs#SettingName)
-- aws_ecs_service.name (com.amazonaws.ecs#String)
 - aws_elasticache_parameter_group.name (com.amazonaws.elasticache#String)
-- aws_elasticache_subnet_group.name (com.amazonaws.elasticache#String)
-- aws_elb.name (com.amazonaws.elasticloadbalancing#AccessPointName)
 - aws_emr_cluster.name (com.amazonaws.emr#String)
 - aws_glacier_vault.name (com.amazonaws.glacier#string)
 - aws_launch_configuration.name (com.amazonaws.autoscaling#CreateLaunchConfigurationType)
@@ -575,20 +555,13 @@ The model shape states no length or pattern (often a plain `String`). The create
 - aws_licensemanager_license_configuration.name (com.amazonaws.licensemanager#String)
 - aws_lightsail_domain.domain_name (com.amazonaws.lightsail#DomainName)
 - aws_lightsail_instance.name (com.amazonaws.lightsail#string)
-- aws_mq_broker.broker_name (com.amazonaws.mq#__string)
 - aws_mq_configuration.name (com.amazonaws.mq#__string)
 - aws_msk_configuration.name (com.amazonaws.kafka#__string)
-- aws_neptune_cluster.cluster_identifier (com.amazonaws.neptune#String)
-- aws_neptune_cluster_instance.identifier (com.amazonaws.neptune#String)
 - aws_neptune_cluster_parameter_group.name (com.amazonaws.neptune#String)
 - aws_neptune_event_subscription.name (com.amazonaws.neptune#String)
-- aws_neptune_parameter_group.name (com.amazonaws.neptune#String)
-- aws_neptune_subnet_group.name (com.amazonaws.neptune#String)
 - aws_pinpoint_app.name (com.amazonaws.pinpoint#__string)
-- aws_placement_group.name (com.amazonaws.ec2#String)
 - aws_ram_resource_share.name (com.amazonaws.ram#String)
 - aws_rds_cluster_endpoint.cluster_endpoint_identifier (com.amazonaws.rds#String)
-- aws_rds_cluster_instance.identifier (com.amazonaws.rds#String)
 - aws_rds_cluster_parameter_group.name (com.amazonaws.rds#String)
 - aws_s3_bucket_inventory.name (com.amazonaws.s3#InventoryId)
 - aws_s3_bucket_metric.name (com.amazonaws.s3#MetricsId)
@@ -600,7 +573,6 @@ The model shape states no length or pattern (often a plain `String`). The create
 - aws_ses_receipt_rule.name (com.amazonaws.ses#ReceiptRuleName)
 - aws_ses_receipt_rule_set.rule_set_name (com.amazonaws.ses#ReceiptRuleSetName)
 - aws_ses_template.name (com.amazonaws.ses#TemplateName)
-- aws_sns_platform_application.name (com.amazonaws.sns#String)
 - aws_workspaces_ip_group.name (com.amazonaws.workspaces#IpGroupName)
 
 ## Patterns not kept (61)
@@ -677,7 +649,7 @@ None.
 
 None.
 
-## Name-like arguments that name another resource (258)
+## Name-like arguments that name another resource (256)
 
 The type's only name-like arguments name the resource it attaches to (`aws_lambda_permission.function_name`), so the type is named by its `Name` tag or not at all.
 
@@ -772,7 +744,6 @@ The type's only name-like arguments name the resource it attaches to (`aws_lambd
 - aws_eks_identity_provider_config (cluster_name)
 - aws_eks_pod_identity_association (cluster_name)
 - aws_elasticache_global_replication_group (parameter_group_name)
-- aws_elasticache_replication_group (final_snapshot_identifier, parameter_group_name, snapshot_name, subnet_group_name)
 - aws_elasticsearch_domain_policy (domain_name)
 - aws_elasticsearch_domain_saml_options (domain_name)
 - aws_emr_studio_session_mapping (identity_name)
@@ -792,7 +763,6 @@ The type's only name-like arguments name the resource it attaches to (`aws_lambd
 - aws_identitystore_group (display_name)
 - aws_instance (key_name)
 - aws_iot_thing_group_membership (thing_group_name, thing_name)
-- aws_key_pair (key_name)
 - aws_lambda_event_source_mapping (function_name)
 - aws_lambda_function_event_invoke_config (function_name)
 - aws_lambda_function_recursion_config (function_name)
