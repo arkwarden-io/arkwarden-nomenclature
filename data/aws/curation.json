@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schema/curation-aws.schema.json",
+  "resources": {
+    "aws_s3_bucket": {
+      "reason": "The S3 model's BucketName shape states no rule; the user guide does. The pattern encodes the length-free character and first/last rules; the prefixes, suffixes and IP-address form the page also forbids are not checked.",
+      "rules": {
+        "quote": "Bucket names must be between 3 (min) and 63 (max) characters long. Bucket names can consist only of lowercase letters, numbers, periods (.), and hyphens (-). Bucket names must begin and end with a letter or number.",
+        "page": "bucket-names",
+        "min_length": 3,
+        "max_length": 63,
+        "pattern": "^[a-z0-9][a-z0-9.-]*[a-z0-9]$"
+      }
+    },
+    "aws_lambda_function": {
+      "reason": "The model's FunctionName shape is sized for a full ARN (140); CreateFunction states the limit for a plain name. The model's pattern, which also accepts an ARN, is kept.",
+      "rules": {
+        "quote": "If you specify only the function name, it is limited to 64 characters in length.",
+        "member": "com.amazonaws.lambda#CreateFunctionRequest$FunctionName",
+        "max_length": 64
+      }
+    },
+    "aws_sqs_queue": {
+      "reason": "The model's QueueName is a plain String; CreateQueue states the rule in words, which the pattern encodes, with the .fifo suffix a FIFO queue carries.",
+      "rules": {
+        "quote": "A queue name can have up to 80 characters. Valid values: alphanumeric characters, hyphens (-), and underscores (_). A FIFO queue name must end with the .fifo suffix.",
+        "member": "com.amazonaws.sqs#CreateQueueRequest$QueueName",
+        "max_length": 80,
+        "pattern": "^[a-zA-Z0-9_-]+(\\.fifo)?$"
+      }
+    },
+    "aws_sns_topic": {
+      "reason": "The model's topicName shape states no rule; CreateTopic states it in words, which the pattern encodes, with the .fifo suffix a FIFO topic carries.",
+      "rules": {
+        "quote": "Topic names must be made up of only uppercase and lowercase ASCII letters, numbers, underscores, and hyphens, and must be between 1 and 256 characters long. For a FIFO (first-in-first-out) topic, the name must end with the .fifo suffix.",
+        "member": "com.amazonaws.sns#CreateTopicInput$Name",
+        "min_length": 1,
+        "max_length": 256,
+        "pattern": "^[a-zA-Z0-9_-]+(\\.fifo)?$"
+      }
+    },
+    "aws_lb": {
+      "reason": "The model's LoadBalancerName shape states no rule; CreateLoadBalancer states it in words. The pattern encodes the characters and the hyphen rule; the reserved internal- prefix needs a lookahead, which the checker does not use, so it is not checked.",
+      "rules": {
+        "quote": "This name must be unique per region per account, can have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, must not begin or end with a hyphen, and must not begin with \"internal-\".",
+        "member": "com.amazonaws.elasticloadbalancingv2#CreateLoadBalancerInput$Name",
+        "max_length": 32,
+        "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
+        "scope": "region"
+      }
+    },
+    "aws_alb": {
+      "reason": "aws_alb is the provider's other name for aws_lb, with the same rule from CreateLoadBalancer. The reserved internal- prefix is not checked.",
+      "rules": {
+        "quote": "This name must be unique per region per account, can have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, must not begin or end with a hyphen, and must not begin with \"internal-\".",
+        "member": "com.amazonaws.elasticloadbalancingv2#CreateLoadBalancerInput$Name",
+        "max_length": 32,
+        "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
+        "scope": "region"
+      }
+    },
+    "aws_lb_target_group": {
+      "reason": "The model's TargetGroupName shape states no rule; CreateTargetGroup states it in words, which the pattern encodes.",
+      "rules": {
+        "quote": "This name must be unique per region per account, can have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, and must not begin or end with a hyphen.",
+        "member": "com.amazonaws.elasticloadbalancingv2#CreateTargetGroupInput$Name",
+        "max_length": 32,
+        "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
+        "scope": "region"
+      }
+    },
+    "aws_alb_target_group": {
+      "reason": "aws_alb_target_group is the provider's other name for aws_lb_target_group, with the same rule from CreateTargetGroup.",
+      "rules": {
+        "quote": "This name must be unique per region per account, can have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, and must not begin or end with a hyphen.",
+        "member": "com.amazonaws.elasticloadbalancingv2#CreateTargetGroupInput$Name",
+        "max_length": 32,
+        "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
+        "scope": "region"
+      }
+    },
+    "aws_db_instance": {
+      "reason": "The model's DBInstanceIdentifier is a plain String; CreateDBInstance states the rule in words. The pattern encodes them: a letter first, then letters, numbers or single hyphens, never a hyphen last.",
+      "rules": {
+        "quote": "Must contain from 1 to 63 letters, numbers, or hyphens. First character must be a letter. Can't end with a hyphen or contain two consecutive hyphens.",
+        "member": "com.amazonaws.rds#CreateDBInstanceMessage$DBInstanceIdentifier",
+        "min_length": 1,
+        "max_length": 63,
+        "pattern": "^[a-zA-Z]([a-zA-Z0-9]|-[a-zA-Z0-9])*$"
+      }
+    },
+    "aws_rds_cluster": {
+      "reason": "The model's DBClusterIdentifier is a plain String; CreateDBCluster states the rule in words. The maximum is Aurora's 63, the larger of the two the text gives (Multi-AZ DB clusters allow 52), so no valid name is reported.",
+      "rules": {
+        "quote": "Must contain from 1 to 63 (for Aurora DB clusters) or 1 to 52 (for Multi-AZ DB clusters) letters, numbers, or hyphens. First character must be a letter. Can't end with a hyphen or contain two consecutive hyphens.",
+        "member": "com.amazonaws.rds#CreateDBClusterMessage$DBClusterIdentifier",
+        "min_length": 1,
+        "max_length": 63,
+        "pattern": "^[a-zA-Z]([a-zA-Z0-9]|-[a-zA-Z0-9])*$"
+      }
+    },
+    "aws_elasticache_cluster": {
+      "reason": "The cluster's own identifier is cluster_id; an _id argument usually names another resource, so the generator does not pick it. The model's CacheClusterId is a plain String; CreateCacheCluster states the rule in words, which the pattern encodes.",
+      "name_attribute": "cluster_id",
+      "rules": {
+        "quote": "A name must contain from 1 to 50 alphanumeric characters or hyphens. The first character must be a letter. A name cannot end with a hyphen or contain two consecutive hyphens.",
+        "member": "com.amazonaws.elasticache#CreateCacheClusterMessage$CacheClusterId",
+        "min_length": 1,
+        "max_length": 50,
+        "pattern": "^[a-zA-Z]([a-zA-Z0-9]|-[a-zA-Z0-9])*$"
+      }
+    },
+    "aws_security_group": {
+      "reason": "The model's GroupName is a plain String; CreateSecurityGroup states the rule in words, which the pattern encodes. The reserved sg- prefix needs a lookahead, which the checker does not use, so it is not checked.",
+      "rules": {
+        "quote": "Names are case-insensitive and must be unique within the VPC. Constraints: Up to 255 characters in length. Can't start with sg-. Valid characters: a-z, A-Z, 0-9, spaces, and ._-:/()#,@[]+=&;{}!$",
+        "member": "com.amazonaws.ec2#CreateSecurityGroupRequest$GroupName",
+        "max_length": 255,
+        "pattern": "^[a-zA-Z0-9 ._:/()#,@\\[\\]+=&;{}!$*-]+$",
+        "scope": "parent"
+      }
+    },
+    "aws_ecs_cluster": {
+      "reason": "The model's clusterName is a plain String; CreateCluster states the rule in words, which the pattern encodes.",
+      "rules": {
+        "quote": "Up to 255 letters (uppercase and lowercase), numbers, underscores, and hyphens are allowed.",
+        "member": "com.amazonaws.ecs#CreateClusterRequest$clusterName",
+        "max_length": 255,
+        "pattern": "^[a-zA-Z0-9_-]+$"
+      }
+    }
+  }
+}

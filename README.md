@@ -11,7 +11,7 @@ For each resource type, it tells you:
 - the **length** limits and allowed **characters** of the name, with a regular expression where one exists;
 - where the name must be **unique** (globally, per subscription or project, per resource group, per parent resource);
 - the vendor's resource type behind the Terraform type (`Microsoft.Storage/storageAccounts`, `compute.googleapis.com/Network`);
-- the Terraform argument that holds the name (`name`, or `project_id` for `google_project`).
+- the Terraform argument that holds the name (`name`, `project_id` for `google_project`, `bucket` for `aws_s3_bucket`, or `tags.Name` for an AWS resource named by its `Name` tag).
 
 The data is plain JSON with a JSON Schema, so any language can read it. A small TypeScript package
 checks names against it.
@@ -23,7 +23,7 @@ published separately so that anyone can use or correct it.
 | --- | --- | --- |
 | Azure | `hashicorp/azurerm` 5.16.0 | Available: 917 resource types, 352 with Microsoft's naming rules, 187 with an abbreviation ([report](data/azure/REPORT.md)) |
 | Google Cloud | `hashicorp/google` 8.12.0 | Available: 694 resource types, 313 with Google's naming rules, 16 with an abbreviation ([report](data/google/REPORT.md)) |
-| AWS | `hashicorp/aws` | Planned |
+| AWS | `hashicorp/aws` 6.75.0 | Available: 1,121 resource types, 255 with AWS's naming rules, 287 named by their `Name` tag; AWS publishes no abbreviations ([report](data/aws/REPORT.md)) |
 
 ## Where the data comes from
 
@@ -74,7 +74,28 @@ and the generator refuses a quote that is not in the API description; quotes fro
 checked against the live page every week. Open items are in [`data/google/REPORT.md`](data/google/REPORT.md).
 
 Every pattern in the data runs in JavaScript without flags and in Go's RE2: no lookarounds,
-back-references or Unicode classes.
+back-references or Unicode classes. A test runs every pattern against long names built to make a
+backtracking engine slow, because Refactor runs them on names from pull requests.
+
+### AWS
+
+AWS publishes no naming table and no abbreviations. Its rules are in its API models, field by field.
+
+- **Rules** come from the `length` and `pattern` of the field the name is sent as, in AWS's
+  [API models](https://github.com/aws/api-models-aws) (Smithy, pinned to a commit).
+  [tflint-ruleset-aws](https://github.com/terraform-linters/tflint-ruleset-aws) says which model field
+  each Terraform argument is. A pattern is kept only when it is anchored, runs the same way in
+  JavaScript and RE2, and cannot backtrack without limit; otherwise only the length is checked.
+- **Where the model field is a plain `String`**, [`data/aws/curation.json`](data/aws/curation.json)
+  quotes the create call's documentation in the same pinned model (SQS queues, SNS topics, load
+  balancers, RDS, ElastiCache, security groups) or the S3 bucket naming page. The generator checks
+  every quote against the model, and the weekly drift run checks the page.
+- **Many AWS resources have no name argument**: their console name is the `Name` tag
+  (`aws_instance`, `aws_vpc`, `aws_subnet`). Their entry has `name_attribute: "tags.Name"` and no
+  rules. A tag changes in place, so renaming one never replaces the resource.
+- **No abbreviations**: every `aws` entry has `abbreviation: null`. Use your own `pattern`.
+
+Open items are in [`data/aws/REPORT.md`](data/aws/REPORT.md).
 
 ## The data
 
@@ -132,7 +153,8 @@ abbreviationFor(azureResource("azurerm_cognitive_account")!, { kind: "OpenAI" })
 `checkName` returns `null` when there are no rules to check against, and an empty array when every
 published rule holds.
 
-Google Cloud works the same way, with `googleResource` from `@arkwarden/nomenclature/google`.
+Google Cloud and AWS work the same way, with `googleResource` from `@arkwarden/nomenclature/google`
+and `awsResource` from `@arkwarden/nomenclature/aws`.
 The name is in the argument `name_attribute` names:
 
 ```ts
@@ -140,6 +162,11 @@ import { googleResource } from "@arkwarden/nomenclature/google";
 
 const project = googleResource("google_project")!; // name_attribute: "project_id", abbreviation: "prj"
 checkName(project, "prj-c-logging-a1b2"); // []
+
+import { awsResource } from "@arkwarden/nomenclature/aws";
+
+checkName(awsResource("aws_s3_bucket")!, "My_Logs"); // a "characters" violation
+awsResource("aws_instance")!.name_attribute; // "tags.Name"
 ```
 
 From another language, read `data/<cloud>/rules.json` from a tagged release.
@@ -150,6 +177,7 @@ From another language, read `data/<cloud>/rules.json` from a tagged release.
 pnpm install
 pnpm generate:azure    # needs terraform on PATH, for the provider schema
 pnpm generate:google   # also needs git, for the provider's metadata files
+pnpm generate:aws      # also needs git, for the models and mappings
 ```
 
 The generator fetches its inputs at the pinned commits (cached in `.cache/`), joins them, and
@@ -167,4 +195,5 @@ and the regenerated files. See [CONTRIBUTING.md](CONTRIBUTING.md).
 Apache-2.0, see [LICENSE](LICENSE). The data contains material from Microsoft Learn (CC BY 4.0),
 the Azure Verified Modules naming utility (MIT), aztft (MPL-2.0), the Google Cloud documentation
 (CC BY 4.0), Google's API discovery documents as published in google-api-go-client (BSD-3-Clause)
-and terraform-provider-google (MPL-2.0), attributed in [NOTICE](NOTICE).
+terraform-provider-google (MPL-2.0), AWS's API models (Apache-2.0), the Amazon S3 User Guide
+(CC BY-SA 4.0, for the quoted bucket rule) and tflint-ruleset-aws (MPL-2.0), attributed in [NOTICE](NOTICE).
