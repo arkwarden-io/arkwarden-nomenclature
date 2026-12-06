@@ -158,6 +158,10 @@ function shapeNameRules(
   const parsed = shapeRules(shape);
   if (!parsed) return null;
   const raw = shape.traits?.["smithy.api#pattern"] as string | undefined;
+  // The model's own pattern, when it is written here as explicit classes or without a quadratic split.
+  const rewritten = parsed.rewritten
+    ? ` The model writes it \`${raw}\`; this matches the same names and reads the same in JavaScript and Go.`
+    : "";
   const from = origin ? ` (AWS API model shape \`${origin}\`)` : " (AWS API model)";
   let pattern = parsed.pattern;
   let words = "";
@@ -175,7 +179,7 @@ function shapeNameRules(
       words = `The AWS API model's pattern \`${pattern}\` rejects plain names, so it is not checked.`;
       pattern = null;
     } else {
-      words = `Must match the regular expression \`${pattern}\`${from}.`;
+      words = `Must match the regular expression \`${pattern}\`${from}.${rewritten}`;
     }
   }
   // The words always name the shape a member's rule was read from.

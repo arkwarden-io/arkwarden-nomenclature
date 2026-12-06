@@ -54,8 +54,12 @@ and fails when the committed files differ.
   by `tags.Name`, with no rules. An argument such as `function_name` is the type's own name only when
   the type's name ends with its stem; on `aws_lambda_permission` it names the function.
 - **Patterns must not backtrack without limit.** Refactor runs them on pull-request text. The AWS
-  generator refuses unanchored patterns and nested repetition; `test/patterns.test.ts` times every
-  pattern of every cloud against hostile names.
+  generator refuses unanchored patterns, nested repetition and two overlapping repetitions side by
+  side (`^.*\S.*$`), after writing `\s`, `\S` and `.` as explicit classes and splitting the one
+  common ambiguous shape; `test/patterns.test.ts` checks every pattern of every cloud for the
+  side-by-side shape and times it against hostile names ending in each kind of invalid character.
+  `checkName` runs the length rules first and skips the pattern for a name over the maximum or
+  over 4096 characters.
 - **A reserved prefix or suffix is data, not a pattern.** When the vendor forbids a name start or end
   (`sg-`, `internal-`, S3's `xn--`), set `forbidden_prefixes` or `forbidden_suffixes` in the curation
   with the vendor's words in the quote (the generator checks each affix is in the quote). They are compared

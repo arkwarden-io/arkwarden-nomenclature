@@ -13,11 +13,22 @@ export interface Violation {
 }
 
 /**
+ * The longest name a pattern is run on. A name is never this long, and a pattern
+ * that backtracks takes time that grows with the length of the text, so the
+ * checker does not hand it more.
+ */
+export const MAX_PATTERN_INPUT = 4096;
+
+/**
  * Checks a literal name against the vendor's validity rules.
  *
  * Returns null when the entry has no rules to check against (the vendor publishes
  * none, or the Terraform name is not the vendor's resource name): "unknown" must
  * not read as "valid". An empty array means every published rule holds.
+ *
+ * The length is checked first. A name over the maximum is rejected without running the
+ * pattern, and a name over {@link MAX_PATTERN_INPUT} is never run through it: with no
+ * violation found, the answer is then null, because the characters were not checked.
  */
 export function checkName(entry: ResourceEntry, name: string): Violation[] | null {
   const rules = entry.rules;
@@ -36,7 +47,10 @@ export function checkName(entry: ResourceEntry, name: string): Violation[] | nul
       message: `"${name}" has ${length} characters; the maximum is ${rules.max_length}.`,
     });
   }
-  if (rules.pattern !== null && !new RegExp(rules.pattern).test(name)) {
+  // A name over the maximum is rejected already; the pattern is not run on it.
+  const tooLong = out.some((v) => v.code === "too_long");
+  const unchecked = rules.pattern !== null && !tooLong && length > MAX_PATTERN_INPUT;
+  if (rules.pattern !== null && !tooLong && !unchecked && !new RegExp(rules.pattern).test(name)) {
     out.push({
       code: "characters",
       message: `"${name}" breaks the character rule: ${rules.allowed_characters}`,
@@ -62,7 +76,7 @@ export function checkName(entry: ResourceEntry, name: string): Violation[] | nul
       });
     }
   }
-  return out;
+  return unchecked && out.length === 0 ? null : out;
 }
 
 /** Every value a dotted path reaches, descending into nested blocks (arrays). */

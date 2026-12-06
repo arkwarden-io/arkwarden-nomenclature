@@ -203,7 +203,7 @@ describe("build", () => {
     expect(report.noShape).toEqual(["aws_lost_thing.name (Gone in models/x.json)"]);
     expect(report.noRules).toEqual(["aws_plain_thing.name (com.amazonaws.x#String)"]);
     expect(resources.aws_plain_thing?.vendor_type).toBeNull();
-    expect(report.rejectsOrdinary).toEqual(["aws_path_thing: `^/.+$`"]);
+    expect(report.rejectsOrdinary).toEqual(["aws_path_thing: `^/[^\\n]+$`"]);
     expect(resources.aws_path_thing?.rules).toMatchObject({
       pattern: null,
       allowed_characters: expect.stringContaining("rejects plain names"),
@@ -404,7 +404,7 @@ describe("build", () => {
       expect(report.unportable).toContain(
         "aws_slow: `^[a-z](-?[a-z0-9]+)*$` (a repetition inside a repetition, which can backtrack without limit)",
       );
-      expect(report.rejectsOrdinary).toContain("aws_arn: `^arn:.+$`");
+      expect(report.rejectsOrdinary).toContain("aws_arn: `^arn:[^\\n]+$`");
     });
 
     it("fills in what a quote leaves out, and says where a length came from", () => {

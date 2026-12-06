@@ -2230,8 +2230,8 @@
         "min_length": 1,
         "max_length": 128,
         "length_text": "1-128",
-        "pattern": "^[\\w\\s+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w\\s+=,.@-]+$` (AWS API model).",
+        "pattern": "^[\\w \\t\\n\\r\\f+=,.@-]+$",
+        "allowed_characters": "Must match the regular expression `^[\\w \\t\\n\\r\\f+=,.@-]+$` (AWS API model). The model writes it `^[\\w\\s+=,.@-]+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -2258,8 +2258,8 @@
         "min_length": 1,
         "max_length": 256,
         "length_text": "1-256",
-        "pattern": "^[\\w\\s+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w\\s+=,.@-]+$` (AWS API model).",
+        "pattern": "^[\\w \\t\\n\\r\\f+=,.@-]+$",
+        "allowed_characters": "Must match the regular expression `^[\\w \\t\\n\\r\\f+=,.@-]+$` (AWS API model). The model writes it `^[\\w\\s+=,.@-]+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -2286,8 +2286,8 @@
         "min_length": 1,
         "max_length": 128,
         "length_text": "1-128",
-        "pattern": "^[\\w\\s+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w\\s+=,.@-]+$` (AWS API model).",
+        "pattern": "^[\\w \\t\\n\\r\\f+=,.@-]+$",
+        "allowed_characters": "Must match the regular expression `^[\\w \\t\\n\\r\\f+=,.@-]+$` (AWS API model). The model writes it `^[\\w\\s+=,.@-]+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -2300,8 +2300,8 @@
         "min_length": 1,
         "max_length": 128,
         "length_text": "1-128",
-        "pattern": "^[\\w\\s+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w\\s+=,.@-]+$` (AWS API model).",
+        "pattern": "^[\\w \\t\\n\\r\\f+=,.@-]+$",
+        "allowed_characters": "Must match the regular expression `^[\\w \\t\\n\\r\\f+=,.@-]+$` (AWS API model). The model writes it `^[\\w\\s+=,.@-]+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -2713,8 +2713,8 @@
         "min_length": null,
         "max_length": 256,
         "length_text": "up to 256",
-        "pattern": "^[a-zA-Z0-9\\s+=._:@/-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9\\s+=._:@/-]+$` (AWS API model).",
+        "pattern": "^[a-zA-Z0-9 \\t\\n\\r\\f+=._:@/-]+$",
+        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9 \\t\\n\\r\\f+=._:@/-]+$` (AWS API model). The model writes it `^[a-zA-Z0-9\\s+=._:@/-]+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -2793,8 +2793,8 @@
         "min_length": null,
         "max_length": 256,
         "length_text": "up to 256",
-        "pattern": "^[a-zA-Z0-9\\s+=._:@/-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9\\s+=._:@/-]+$` (AWS API model).",
+        "pattern": "^[a-zA-Z0-9 \\t\\n\\r\\f+=._:@/-]+$",
+        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9 \\t\\n\\r\\f+=._:@/-]+$` (AWS API model). The model writes it `^[a-zA-Z0-9\\s+=._:@/-]+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -4348,8 +4348,8 @@
         "min_length": 1,
         "max_length": 1024,
         "length_text": "1-1024",
-        "pattern": "^.*\\S.*$",
-        "allowed_characters": "Must match the regular expression `^.*\\S.*$` (AWS API model).",
+        "pattern": "^[ \\t\\f\\r]*[^ \\t\\n\\r\\f][^\\n]*$",
+        "allowed_characters": "Must match the regular expression `^[ \\t\\f\\r]*[^ \\t\\n\\r\\f][^\\n]*$` (AWS API model). The model writes it `^.*\\S.*$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -7771,8 +7771,8 @@
         "min_length": 1,
         "max_length": 64,
         "length_text": "1-64",
-        "pattern": "^\\S+$",
-        "allowed_characters": "Must match the regular expression `^\\S+$` (AWS API model).",
+        "pattern": "^[^ \\t\\n\\r\\f]+$",
+        "allowed_characters": "Must match the regular expression `^[^ \\t\\n\\r\\f]+$` (AWS API model). The model writes it `^\\S+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -7785,8 +7785,8 @@
         "min_length": 1,
         "max_length": 64,
         "length_text": "1-64",
-        "pattern": "^\\S+$",
-        "allowed_characters": "Must match the regular expression `^\\S+$` (AWS API model).",
+        "pattern": "^[^ \\t\\n\\r\\f]+$",
+        "allowed_characters": "Must match the regular expression `^[^ \\t\\n\\r\\f]+$` (AWS API model). The model writes it `^\\S+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -7799,8 +7799,8 @@
         "min_length": 1,
         "max_length": 64,
         "length_text": "1-64",
-        "pattern": "^\\S+$",
-        "allowed_characters": "Must match the regular expression `^\\S+$` (AWS API model).",
+        "pattern": "^[^ \\t\\n\\r\\f]+$",
+        "allowed_characters": "Must match the regular expression `^[^ \\t\\n\\r\\f]+$` (AWS API model). The model writes it `^\\S+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -7813,8 +7813,8 @@
         "min_length": 1,
         "max_length": 64,
         "length_text": "1-64",
-        "pattern": "^\\S+$",
-        "allowed_characters": "Must match the regular expression `^\\S+$` (AWS API model).",
+        "pattern": "^[^ \\t\\n\\r\\f]+$",
+        "allowed_characters": "Must match the regular expression `^[^ \\t\\n\\r\\f]+$` (AWS API model). The model writes it `^\\S+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9308,8 +9308,8 @@
         "min_length": 2,
         "max_length": 255,
         "length_text": "2-255",
-        "pattern": "^[ -\\.0-\\[\\]-~]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$",
-        "allowed_characters": "Must match the regular expression `^[ -\\.0-\\[\\]-~]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$` (AWS API model).",
+        "pattern": "^[ ]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$",
+        "allowed_characters": "Must match the regular expression `^[ ]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$` (AWS API model). The model writes it `^[ -\\.0-\\[\\]-~]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9358,8 +9358,8 @@
         "min_length": 1,
         "max_length": 100,
         "length_text": "1-100",
-        "pattern": "^[ -\\.0-\\[\\]-~]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$",
-        "allowed_characters": "Must match the regular expression `^[ -\\.0-\\[\\]-~]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$` (AWS API model).",
+        "pattern": "^[ ]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$",
+        "allowed_characters": "Must match the regular expression `^[ ]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$` (AWS API model). The model writes it `^[ -\\.0-\\[\\]-~]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }

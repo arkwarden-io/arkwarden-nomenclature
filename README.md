@@ -74,8 +74,10 @@ and the generator refuses a quote that is not in the API description; quotes fro
 checked against the live page every week. Open items are in [`data/google/REPORT.md`](data/google/REPORT.md).
 
 Every pattern in the data runs in JavaScript without flags and in Go's RE2: no lookarounds,
-back-references or Unicode classes. A test runs every pattern against long names built to make a
-backtracking engine slow, because Refactor runs them on names from pull requests.
+back-references, Unicode classes, or `\s`, `\S` and `.` (which the two read differently; the data
+spells them out as classes). A test runs every pattern against long names built to make a
+backtracking engine slow, because Refactor runs them on names from pull requests. The checker also
+runs the length rules first and never hands a pattern a name over its maximum or over 4096 characters.
 
 ### AWS
 
@@ -85,7 +87,8 @@ AWS publishes no naming table and no abbreviations. Its rules are in its API mod
   [API models](https://github.com/aws/api-models-aws) (Smithy, pinned to a commit).
   [tflint-ruleset-aws](https://github.com/terraform-linters/tflint-ruleset-aws) says which model field
   each Terraform argument is. A pattern is kept only when it is anchored, runs the same way in
-  JavaScript and RE2, and cannot backtrack without limit; otherwise only the length is checked.
+  JavaScript and RE2, and cannot backtrack without limit (no repetition inside a repetition, no two
+  overlapping repetitions side by side); otherwise only the length is checked.
 - **Where the model field is a plain `String`**, [`data/aws/curation.json`](data/aws/curation.json)
   quotes the create call's documentation in the same pinned model (SQS queues, SNS topics, load
   balancers, RDS, ElastiCache, security groups) or the S3 bucket naming page. The generator checks

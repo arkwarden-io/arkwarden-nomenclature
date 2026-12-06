@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 import { describe, expect, it } from "vitest";
 import {
+  adjacentRepetition,
+  disambiguate,
   docText,
+  explicitClasses,
   findMember,
   findMemberShape,
   findShape,
@@ -141,12 +144,26 @@ describe("unportable", () => {
     ["^[[:alpha:]]+$", "a POSIX class"],
     ["^(a+)+$", "a repetition inside a repetition, which can backtrack without limit"],
     ["^[a-z$", "a syntax error"],
+    ["^\\S+$", "`\\s`, `\\S` or `.`, which JavaScript and RE2 read differently"],
+    ["^.+$", "`\\s`, `\\S` or `.`, which JavaScript and RE2 read differently"],
+    ["^[\\w\\s]+$", "`\\s`, `\\S` or `.`, which JavaScript and RE2 read differently"],
+    ["^[\\w\\S]+$", "`\\s`, `\\S` or `.`, which JavaScript and RE2 read differently"],
+    [
+      "^[^\\n]*[^ \\t\\n\\r\\f][^\\n]*$",
+      "two overlapping repetitions side by side, which take quadratic time to fail",
+    ],
+    [
+      "^[a-z]*[a-z0-9]*$",
+      "two overlapping repetitions side by side, which take quadratic time to fail",
+    ],
   ])("refuses %s (%s)", (pattern, why) => {
     expect(unportable(pattern)).toBe(why);
   });
 
   it("keeps a pattern both engines read the same way", () => {
     expect(unportable("^[\\w+=,.@-]+$")).toBeNull();
+    expect(unportable("^[\\s\\S]*$")).toBeNull();
+    expect(unportable("^[ \\t\\f\\r]*[^ \\t\\n\\r\\f][^\\n]*$")).toBeNull();
   });
 });
 
@@ -169,6 +186,85 @@ describe("nestedRepetition", () => {
   });
 });
 
+describe("adjacentRepetition", () => {
+  it.each([
+    ["^[a-z]*[a-z0-9]*$", true],
+    ["^a*a*$", true],
+    ["^[a-z]+[a-z0-9]*$", true],
+    ["^[^\\n]*[^ ][^\\n]*$", true],
+    ["^[ -~]*[!-~][ -~]*$", true],
+    ["^[a-z]*(?:[0-9]|[a-z])+$", true],
+    ["^(?:[a-z]*x[a-z]*)$", true],
+    ["^[a-z]+-[a-z]+$", false],
+    ["^[a-z]+[0-9]*$", false],
+    ["^[a-z0-9]*[a-z]$", false],
+    ["^[a-z]+(?:-[a-z]+)?$", false],
+    ["^[a-z]*[0-9]?[a-z]*$", true],
+    ["^[a-z]*-?[0-9]*$", false],
+    ["^[a-z]{1,5}[a-z]{1,5}$", false],
+    ["^[a-z]{2,}[a-z]{2,}$", true],
+    ["^\\x41*\\x41*$", true],
+  ])("%s → %s", (pattern, adjacent) => {
+    expect(adjacentRepetition(pattern)).toBe(adjacent);
+  });
+});
+
+describe("explicitClasses", () => {
+  it.each([
+    ["^\\S+$", "^[^ \\t\\n\\r\\f]+$"],
+    ["^.*$", "^[^\\n]*$"],
+    ["^\\s*x$", "^[ \\t\\n\\r\\f]*x$"],
+    ["^[\\w\\s.-]+$", "^[\\w \\t\\n\\r\\f.-]+$"],
+    ["^[^\\s]+$", "^[^ \\t\\n\\r\\f]+$"],
+    ["^a\\.b\\\\s$", "^a\\.b\\\\s$"],
+    ["^[\\s\\S]*$", "^[\\s\\S]*$"],
+    ["^[a-z.]+$", "^[a-z.]+$"],
+  ])("%s → %s", (pattern, written) => {
+    expect(explicitClasses(pattern)).toBe(written);
+  });
+});
+
+describe("disambiguate", () => {
+  it.each([
+    ["^.*\\S.*$", "^[ \\t\\f\\r]*[^ \\t\\n\\r\\f][^\\n]*$"],
+    [
+      "^[ -\\.0-\\[\\]-~]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$",
+      "^[ ]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$",
+    ],
+    ["^[a-z]*[a-z][a-z]*$", "^[a-z]+$"],
+    ["^[a-z]*[A-Z][a-z]*$", null],
+    ["^[a-z]*[a-z]+[a-z]*$", null],
+    ["^[a-z]*(?:b)[a-z]*$", null],
+    ["^[a-z]*[b]?[a-z]*$", null],
+    ["^[a-z]*[b][a-c]*$", null],
+    ["^[a-z]+[b][a-z]+$", null],
+    ["^(?=a)[a-z]*b[a-z]*$", null],
+    ["^[\\u0020-\\uD7FF]*[a][\\u0020-\\uD7FF]*$", null],
+    ["^[ -\\uffff]*[a][ -\\uffff]*$", null],
+    ["^[\\x00-\\xff]*[a][\\x00-\\xff]*$", null],
+  ])("%s", (pattern, written) => {
+    expect(disambiguate(explicitClasses(pattern))).toBe(written ?? explicitClasses(pattern));
+  });
+
+  it("says the same as the pattern it replaces", () => {
+    const alphabet = [" ", "\t", "\r", "\f", "a", "Z", "-", "!", "/", "\n"];
+    for (const original of [
+      "^.*\\S.*$",
+      "^[ -\\.0-\\[\\]-~]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$",
+    ]) {
+      // The classes RE2 means: JavaScript's own `.` and `\\s` read U+2028 and others differently.
+      const before = new RegExp(explicitClasses(original));
+      const after = new RegExp(disambiguate(explicitClasses(original)));
+      for (let n = 0; n < 5000; n++) {
+        let text = "";
+        for (let i = n % 7; i >= 0; i--)
+          text += alphabet[(n * 31 + i * 17 + (n >> 3)) % alphabet.length];
+        expect(after.test(text), JSON.stringify(text)).toBe(before.test(text));
+      }
+    }
+  });
+});
+
 describe("shapeRules", () => {
   it("reads the length and a portable pattern", () => {
     expect(shapeRules(model.shapes["com.amazonaws.lambda#FunctionName"]!)).toEqual({
@@ -176,6 +272,7 @@ describe("shapeRules", () => {
       max: 140,
       pattern: "^[a-z-]+$",
       dropped: null,
+      rewritten: false,
     });
   });
 
@@ -184,11 +281,33 @@ describe("shapeRules", () => {
       shapeRules({
         traits: { "smithy.api#length": { min: 0 }, "smithy.api#pattern": "^(?s).+$" },
       }),
-    ).toEqual({ min: null, max: null, pattern: null, dropped: "an inline flag" });
+    ).toEqual({
+      min: null,
+      max: null,
+      pattern: null,
+      dropped: "an inline flag",
+      rewritten: false,
+    });
     expect(shapeRules({ traits: { "smithy.api#pattern": "^[a-z]+$" } })).toMatchObject({
       min: null,
       max: null,
       pattern: "^[a-z]+$",
+    });
+  });
+
+  it("writes \\s, \\S and . as classes and removes a quadratic split, saying it did", () => {
+    const rules = (pattern: string) => shapeRules({ traits: { "smithy.api#pattern": pattern } });
+    expect(rules("^\\S+$")).toMatchObject({ pattern: "^[^ \\t\\n\\r\\f]+$", rewritten: true });
+    expect(rules("^.*\\S.*$")).toMatchObject({
+      pattern: "^[ \\t\\f\\r]*[^ \\t\\n\\r\\f][^\\n]*$",
+      dropped: null,
+      rewritten: true,
+    });
+    // What it cannot make safe it drops.
+    expect(rules("^[a-z]*[a-z0-9]*$")).toMatchObject({
+      pattern: null,
+      rewritten: false,
+      dropped: "two overlapping repetitions side by side, which take quadratic time to fail",
     });
   });
 
