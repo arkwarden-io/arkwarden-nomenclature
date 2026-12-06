@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.4](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/nomenclature-v0.1.3...nomenclature-v0.1.4) (2026-12-06)
+
+
+### Features
+
+* **aws:** take naming rules from the target shape of a create-call member, adding 138 types ([#15](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/15)) ([6a9b68d](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/6a9b68d71bb42bb7337e135985f178a17a9488fb08e37ccccd76a69dead7b17c))
+
 ## [0.1.3](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/nomenclature-v0.1.2...nomenclature-v0.1.3) (2026-12-06)
 
 
