@@ -15,7 +15,8 @@
     "cloud-adoption-framework",
     "abbreviations",
     "google-cloud",
-    "gcp"
+    "gcp",
+    "aws"
   ],
   "type": "module",
   "publishConfig": {
@@ -29,6 +30,11 @@
       "types": "./dist/src/azure.d.ts",
       "import": "./dist/src/azure.js",
       "default": "./dist/src/azure.js"
+    },
+    "./aws": {
+      "types": "./dist/src/aws.d.ts",
+      "import": "./dist/src/aws.js",
+      "default": "./dist/src/aws.js"
     },
     "./google": {
       "types": "./dist/src/google.d.ts",
@@ -46,6 +52,7 @@
       "default": "./dist/src/types.js"
     },
     "./data/azure/rules.json": "./dist/data/azure/rules.json",
+    "./data/aws/rules.json": "./dist/data/aws/rules.json",
     "./data/google/rules.json": "./dist/data/google/rules.json",
     "./schema/rules.schema.json": "./schema/rules.schema.json"
   },
@@ -61,6 +68,7 @@
     "check:package": "publint --strict && attw --pack --profile esm-only",
     "format": "biome format --write .",
     "generate:azure": "node scripts/generate-azure.ts",
+    "generate:aws": "node scripts/generate-aws.ts",
     "generate:google": "node scripts/generate-google.ts",
     "lint": "biome check .",
     "lint:ci": "biome ci .",

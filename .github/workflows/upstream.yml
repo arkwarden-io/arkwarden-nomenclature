@@ -35,7 +35,7 @@ jobs:
   regenerate:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -59,18 +59,19 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm generate:azure
       - run: pnpm generate:google
+      - run: pnpm generate:aws
 
       - name: The committed data is the generator's output
         run: |
           if ! git diff --exit-code -- data/; then
-            echo "::error::data/ differs from the generator's output. Run pnpm generate:azure and pnpm generate:google and commit the result."
+            echo "::error::data/ differs from the generator's output. Run pnpm generate:azure, pnpm generate:google and pnpm generate:aws and commit the result."
             exit 1
           fi
 
   drift:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/arkwarden-io/arkwarden-nomenclature/schema/curation-aws.schema.json",
+  "title": "Hand curation of the AWS naming rule set",
+  "description": "Choices a person made where AWS's API models do not decide on their own. Every rule quotes AWS's words, from a create call's documentation in a pinned model or from an AWS docs page, and every choice gives its reason.",
+  "type": "object",
+  "required": ["resources"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "resources": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*_[a-z0-9_]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["reason"],
+        "additionalProperties": false,
+        "minProperties": 2,
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 10
+          },
+          "name_attribute": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)?$"
+          },
+          "rules": {
+            "type": "object",
+            "required": ["quote"],
+            "additionalProperties": false,
+            "properties": {
+              "quote": {
+                "type": "string",
+                "minLength": 10
+              },
+              "page": {
+                "type": "string",
+                "minLength": 1
+              },
+              "min_length": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "max_length": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "pattern": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope": {
+                "enum": ["global", "project", "region", "parent", "other"]
+              },
+              "member": {
+                "type": "string",
+                "pattern": "^com\\.amazonaws\\.[a-z0-9]+#[A-Za-z0-9]+\\$[A-Za-z0-9]+$"
+              }
+            },
+            "oneOf": [
+              {
+                "required": ["page"],
+                "properties": {
+                  "page": true
+                }
+              },
+              {
+                "required": ["member"],
+                "properties": {
+                  "member": true
+                }
+              }
+            ]
+          },
+          "exclude_rules": {
+            "const": true
+          }
+        }
+      }
+    }
+  }
+}

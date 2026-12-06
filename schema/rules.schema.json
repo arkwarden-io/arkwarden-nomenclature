@@ -63,7 +63,11 @@
       "additionalProperties": false,
       "properties": {
         "vendor_type": { "type": ["string", "null"], "minLength": 1 },
-        "name_attribute": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" },
+        "name_attribute": {
+          "type": "string",
+          "description": "The argument that holds the cloud name, or a key of a map argument (tags.Name on AWS).",
+          "pattern": "^[a-z_][a-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)?$"
+        },
         "abbreviation": { "oneOf": [{ "$ref": "#/$defs/abbreviation" }, { "type": "null" }] },
         "abbreviation_variants": {
           "type": "array",

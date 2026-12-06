@@ -128,3 +128,44 @@ vendor_type fields of data/google/rules.json is read from the *_meta.yaml files
 of https://github.com/hashicorp/terraform-provider-google, licensed under the
 Mozilla Public License 2.0. No provider source file is included in this
 product; its source is available at that address.
+
+--------------------------------------------------------------------------------
+AWS API models (Apache-2.0)
+--------------------------------------------------------------------------------
+
+The lengths and patterns in data/aws/rules.json, and the curated rules that
+quote a create call's documentation, are taken from the Smithy API models at
+https://github.com/aws/api-models-aws, licensed under the Apache License 2.0,
+whose NOTICE reads:
+
+    Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+
+Changes: each pattern was kept only where JavaScript and RE2 read it the same
+way and it cannot backtrack without limit; documentation was reduced to plain
+words.
+
+--------------------------------------------------------------------------------
+Amazon S3 User Guide (CC BY-SA 4.0)
+--------------------------------------------------------------------------------
+
+The S3 bucket name rule in data/aws/rules.json and data/aws/curation.json
+quotes "General purpose bucket naming rules" in the Amazon S3 User Guide,
+© Amazon.com, Inc. or its affiliates, licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License
+(https://creativecommons.org/licenses/by-sa/4.0/). The quoted sentences remain
+under that licence:
+
+    https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html
+
+Changes: three sentences were quoted and the rule they state was written as a
+length and a regular expression.
+
+--------------------------------------------------------------------------------
+tflint-ruleset-aws (MPL-2.0)
+--------------------------------------------------------------------------------
+
+The Terraform argument to AWS API model shape mapping behind data/aws/rules.json
+is read from the mapping files of
+https://github.com/terraform-linters/tflint-ruleset-aws, licensed under the
+Mozilla Public License 2.0. No source file of that project is included in this
+product; its source is available at that address.
