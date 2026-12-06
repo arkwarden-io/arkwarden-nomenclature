@@ -430,6 +430,838 @@
         "max_length": 256,
         "pattern": "^[a-zA-Z0-9._-]+$"
       }
+    },
+    "aws_accessanalyzer_archive_rule": {
+      "reason": "The name argument is the create call's CreateArchiveRuleRequest.ruleName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape Name.",
+      "rules": {
+        "member": "com.amazonaws.accessanalyzer#CreateArchiveRuleRequest$ruleName"
+      }
+    },
+    "aws_appautoscaling_policy": {
+      "reason": "The name argument is the create call's PutScalingPolicyRequest.PolicyName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape PolicyName.",
+      "rules": {
+        "member": "com.amazonaws.applicationautoscaling#PutScalingPolicyRequest$PolicyName"
+      }
+    },
+    "aws_appautoscaling_scheduled_action": {
+      "reason": "The name argument is the create call's PutScheduledActionRequest.ScheduledActionName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ScheduledActionName.",
+      "rules": {
+        "member": "com.amazonaws.applicationautoscaling#PutScheduledActionRequest$ScheduledActionName"
+      }
+    },
+    "aws_appconfig_extension": {
+      "reason": "The name argument is the create call's CreateExtensionRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ExtensionOrParameterName.",
+      "rules": {
+        "member": "com.amazonaws.appconfig#CreateExtensionRequest$Name"
+      }
+    },
+    "aws_apprunner_observability_configuration": {
+      "reason": "The name argument is the create call's CreateObservabilityConfigurationRequest.ObservabilityConfigurationName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ObservabilityConfigurationName.",
+      "rules": {
+        "member": "com.amazonaws.apprunner#CreateObservabilityConfigurationRequest$ObservabilityConfigurationName"
+      }
+    },
+    "aws_apprunner_vpc_connector": {
+      "reason": "The name argument is the create call's CreateVpcConnectorRequest.VpcConnectorName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape VpcConnectorName.",
+      "rules": {
+        "member": "com.amazonaws.apprunner#CreateVpcConnectorRequest$VpcConnectorName"
+      }
+    },
+    "aws_apprunner_vpc_ingress_connection": {
+      "reason": "The name argument is the create call's CreateVpcIngressConnectionRequest.VpcIngressConnectionName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape VpcIngressConnectionName.",
+      "rules": {
+        "member": "com.amazonaws.apprunner#CreateVpcIngressConnectionRequest$VpcIngressConnectionName"
+      }
+    },
+    "aws_appstream_stack": {
+      "reason": "The name argument is the create call's CreateStackRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape Name.",
+      "rules": {
+        "member": "com.amazonaws.appstream#CreateStackRequest$Name"
+      }
+    },
+    "aws_appsync_api": {
+      "reason": "The name argument is the create call's CreateApiRequest.name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ApiName.",
+      "rules": {
+        "member": "com.amazonaws.appsync#CreateApiRequest$name"
+      }
+    },
+    "aws_appsync_channel_namespace": {
+      "reason": "The name argument is the create call's CreateChannelNamespaceRequest.name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape Namespace.",
+      "rules": {
+        "member": "com.amazonaws.appsync#CreateChannelNamespaceRequest$name"
+      }
+    },
+    "aws_athena_capacity_reservation": {
+      "reason": "The name argument is the create call's CreateCapacityReservationInput.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape CapacityReservationName.",
+      "rules": {
+        "member": "com.amazonaws.athena#CreateCapacityReservationInput$Name"
+      }
+    },
+    "aws_athena_data_catalog": {
+      "reason": "The name argument is the create call's CreateDataCatalogInput.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape CatalogNameString.",
+      "rules": {
+        "member": "com.amazonaws.athena#CreateDataCatalogInput$Name"
+      }
+    },
+    "aws_autoscaling_lifecycle_hook": {
+      "reason": "The name argument is the create call's PutLifecycleHookType.LifecycleHookName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape AsciiStringMaxLen255.",
+      "rules": {
+        "member": "com.amazonaws.autoscaling#PutLifecycleHookType$LifecycleHookName"
+      }
+    },
+    "aws_autoscaling_policy": {
+      "reason": "The name argument is the create call's PutScalingPolicyType.PolicyName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape XmlStringMaxLen255.",
+      "rules": {
+        "member": "com.amazonaws.autoscaling#PutScalingPolicyType$PolicyName"
+      }
+    },
+    "aws_backup_framework": {
+      "reason": "The name argument is the create call's CreateFrameworkInput.FrameworkName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape FrameworkName.",
+      "rules": {
+        "member": "com.amazonaws.backup#CreateFrameworkInput$FrameworkName"
+      }
+    },
+    "aws_backup_logically_air_gapped_vault": {
+      "reason": "The name argument is the create call's CreateLogicallyAirGappedBackupVaultInput.BackupVaultName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape BackupVaultName.",
+      "rules": {
+        "member": "com.amazonaws.backup#CreateLogicallyAirGappedBackupVaultInput$BackupVaultName"
+      }
+    },
+    "aws_backup_report_plan": {
+      "reason": "The name argument is the create call's CreateReportPlanInput.ReportPlanName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ReportPlanName.",
+      "rules": {
+        "member": "com.amazonaws.backup#CreateReportPlanInput$ReportPlanName"
+      }
+    },
+    "aws_cloudformation_type": {
+      "reason": "The name argument is the create call's RegisterTypeInput.TypeName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape TypeName.",
+      "rules": {
+        "member": "com.amazonaws.cloudformation#RegisterTypeInput$TypeName"
+      }
+    },
+    "aws_cloudfront_anycast_ip_list": {
+      "reason": "The name argument is the create call's CreateAnycastIpListRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape AnycastIpListName.",
+      "rules": {
+        "member": "com.amazonaws.cloudfront#CreateAnycastIpListRequest$Name"
+      }
+    },
+    "aws_cloudfront_connection_function": {
+      "reason": "The name argument is the create call's CreateConnectionFunctionRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape FunctionName.",
+      "rules": {
+        "member": "com.amazonaws.cloudfront#CreateConnectionFunctionRequest$Name"
+      }
+    },
+    "aws_cloudfront_distribution_tenant": {
+      "reason": "The name argument is the create call's CreateDistributionTenantRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape string.",
+      "rules": {
+        "member": "com.amazonaws.cloudfront#CreateDistributionTenantRequest$Name"
+      }
+    },
+    "aws_cloudfront_key_value_store": {
+      "reason": "The name argument is the create call's CreateKeyValueStoreRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape KeyValueStoreName.",
+      "rules": {
+        "member": "com.amazonaws.cloudfront#CreateKeyValueStoreRequest$Name"
+      }
+    },
+    "aws_cloudtrail_event_data_store": {
+      "reason": "The name argument is the create call's CreateEventDataStoreRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape EventDataStoreName.",
+      "rules": {
+        "member": "com.amazonaws.cloudtrail#CreateEventDataStoreRequest$Name"
+      }
+    },
+    "aws_cloudwatch_alarm_mute_rule": {
+      "reason": "The name argument is the create call's PutAlarmMuteRuleInput.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape Name.",
+      "rules": {
+        "member": "com.amazonaws.cloudwatch#PutAlarmMuteRuleInput$Name"
+      }
+    },
+    "aws_cloudwatch_composite_alarm": {
+      "reason": "The name argument is the create call's PutCompositeAlarmInput.AlarmName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape AlarmName.",
+      "rules": {
+        "member": "com.amazonaws.cloudwatch#PutCompositeAlarmInput$AlarmName"
+      }
+    },
+    "aws_cloudwatch_contributor_insight_rule": {
+      "reason": "The name argument is the create call's PutInsightRuleInput.RuleName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape InsightRuleName.",
+      "rules": {
+        "member": "com.amazonaws.cloudwatch#PutInsightRuleInput$RuleName"
+      }
+    },
+    "aws_cloudwatch_log_anomaly_detector": {
+      "reason": "The name argument is the create call's CreateLogAnomalyDetectorRequest.detectorName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape DetectorName.",
+      "rules": {
+        "member": "com.amazonaws.cloudwatchlogs#CreateLogAnomalyDetectorRequest$detectorName"
+      }
+    },
+    "aws_cloudwatch_log_delivery_destination": {
+      "reason": "The name argument is the create call's PutDeliveryDestinationRequest.name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape DeliveryDestinationName.",
+      "rules": {
+        "member": "com.amazonaws.cloudwatchlogs#PutDeliveryDestinationRequest$name"
+      }
+    },
+    "aws_cloudwatch_log_delivery_source": {
+      "reason": "The name argument is the create call's PutDeliverySourceRequest.name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape DeliverySourceName.",
+      "rules": {
+        "member": "com.amazonaws.cloudwatchlogs#PutDeliverySourceRequest$name"
+      }
+    },
+    "aws_cloudwatch_query_definition": {
+      "reason": "The name argument is the create call's PutQueryDefinitionRequest.name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape QueryDefinitionName.",
+      "rules": {
+        "member": "com.amazonaws.cloudwatchlogs#PutQueryDefinitionRequest$name"
+      }
+    },
+    "aws_codebuild_fleet": {
+      "reason": "The name argument is the create call's CreateFleetInput.name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape FleetName.",
+      "rules": {
+        "member": "com.amazonaws.codebuild#CreateFleetInput$name"
+      }
+    },
+    "aws_codebuild_project": {
+      "reason": "The name argument is the create call's CreateProjectInput.name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ProjectName.",
+      "rules": {
+        "member": "com.amazonaws.codebuild#CreateProjectInput$name"
+      }
+    },
+    "aws_config_organization_custom_policy_rule": {
+      "reason": "The name argument is the create call's PutOrganizationConfigRuleRequest.OrganizationConfigRuleName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape OrganizationConfigRuleName.",
+      "rules": {
+        "member": "com.amazonaws.configservice#PutOrganizationConfigRuleRequest$OrganizationConfigRuleName"
+      }
+    },
+    "aws_connect_contact_flow_module": {
+      "reason": "The name argument is the create call's CreateContactFlowModuleRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ContactFlowModuleName.",
+      "rules": {
+        "member": "com.amazonaws.connect#CreateContactFlowModuleRequest$Name"
+      }
+    },
+    "aws_connect_queue": {
+      "reason": "The name argument is the create call's CreateQueueRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape CommonNameLength127.",
+      "rules": {
+        "member": "com.amazonaws.connect#CreateQueueRequest$Name"
+      }
+    },
+    "aws_connect_quick_connect": {
+      "reason": "The name argument is the create call's CreateQuickConnectRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape QuickConnectName.",
+      "rules": {
+        "member": "com.amazonaws.connect#CreateQuickConnectRequest$Name"
+      }
+    },
+    "aws_connect_routing_profile": {
+      "reason": "The name argument is the create call's CreateRoutingProfileRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape RoutingProfileName.",
+      "rules": {
+        "member": "com.amazonaws.connect#CreateRoutingProfileRequest$Name"
+      }
+    },
+    "aws_connect_security_profile": {
+      "reason": "The name argument is the create call's CreateSecurityProfileRequest.SecurityProfileName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape CreateSecurityProfileName.",
+      "rules": {
+        "member": "com.amazonaws.connect#CreateSecurityProfileRequest$SecurityProfileName"
+      }
+    },
+    "aws_connect_user": {
+      "reason": "The name argument is the create call's CreateUserRequest.Username, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape AgentUsername.",
+      "rules": {
+        "member": "com.amazonaws.connect#CreateUserRequest$Username"
+      }
+    },
+    "aws_connect_vocabulary": {
+      "reason": "The name argument is the create call's CreateVocabularyRequest.VocabularyName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape VocabularyName.",
+      "rules": {
+        "member": "com.amazonaws.connect#CreateVocabularyRequest$VocabularyName"
+      }
+    },
+    "aws_datapipeline_pipeline": {
+      "reason": "The name argument is the create call's CreatePipelineInput.name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape id.",
+      "rules": {
+        "member": "com.amazonaws.datapipeline#CreatePipelineInput$name"
+      }
+    },
+    "aws_devicefarm_instance_profile": {
+      "reason": "The name argument is the create call's CreateInstanceProfileRequest.name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape Name.",
+      "rules": {
+        "member": "com.amazonaws.devicefarm#CreateInstanceProfileRequest$name"
+      }
+    },
+    "aws_devicefarm_test_grid_project": {
+      "reason": "The name argument is the create call's CreateTestGridProjectRequest.name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ResourceName.",
+      "rules": {
+        "member": "com.amazonaws.devicefarm#CreateTestGridProjectRequest$name"
+      }
+    },
+    "aws_dynamodb_global_secondary_index": {
+      "reason": "The name argument is the create call's CreateGlobalSecondaryIndexAction.IndexName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape IndexName.",
+      "rules": {
+        "member": "com.amazonaws.dynamodb#CreateGlobalSecondaryIndexAction$IndexName"
+      }
+    },
+    "aws_emr_security_configuration": {
+      "reason": "The name argument is the create call's CreateSecurityConfigurationInput.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape XmlString.",
+      "rules": {
+        "member": "com.amazonaws.emr#CreateSecurityConfigurationInput$Name"
+      }
+    },
+    "aws_emr_studio": {
+      "reason": "The name argument is the create call's CreateStudioInput.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape XmlStringMaxLen256.",
+      "rules": {
+        "member": "com.amazonaws.emr#CreateStudioInput$Name"
+      }
+    },
+    "aws_fsx_openzfs_volume": {
+      "reason": "The name argument is the create call's CreateVolumeRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape VolumeName.",
+      "rules": {
+        "member": "com.amazonaws.fsx#CreateVolumeRequest$Name"
+      }
+    },
+    "aws_gamelift_game_server_group": {
+      "reason": "The name argument is the create call's CreateGameServerGroupInput.GameServerGroupName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape GameServerGroupName.",
+      "rules": {
+        "member": "com.amazonaws.gamelift#CreateGameServerGroupInput$GameServerGroupName"
+      }
+    },
+    "aws_gamelift_script": {
+      "reason": "The name argument is the create call's CreateScriptInput.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape NonZeroAndMaxString.",
+      "rules": {
+        "member": "com.amazonaws.gamelift#CreateScriptInput$Name"
+      }
+    },
+    "aws_globalaccelerator_cross_account_attachment": {
+      "reason": "The name argument is the create call's CreateCrossAccountAttachmentRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape AttachmentName.",
+      "rules": {
+        "member": "com.amazonaws.globalaccelerator#CreateCrossAccountAttachmentRequest$Name"
+      }
+    },
+    "aws_globalaccelerator_custom_routing_accelerator": {
+      "reason": "The name argument is the create call's CreateCustomRoutingAcceleratorRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape GenericString.",
+      "rules": {
+        "member": "com.amazonaws.globalaccelerator#CreateCustomRoutingAcceleratorRequest$Name"
+      }
+    },
+    "aws_glue_catalog": {
+      "reason": "The name argument is the create call's CreateCatalogRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape CatalogNameString.",
+      "rules": {
+        "member": "com.amazonaws.glue#CreateCatalogRequest$Name"
+      }
+    },
+    "aws_glue_catalog_table": {
+      "reason": "The name argument is the create call's CreateTableRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape NameString.",
+      "rules": {
+        "member": "com.amazonaws.glue#CreateTableRequest$Name"
+      }
+    },
+    "aws_glue_crawler": {
+      "reason": "The name argument is the create call's CreateCrawlerRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape NameString.",
+      "rules": {
+        "member": "com.amazonaws.glue#CreateCrawlerRequest$Name"
+      }
+    },
+    "aws_glue_data_quality_ruleset": {
+      "reason": "The name argument is the create call's CreateDataQualityRulesetRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape NameString.",
+      "rules": {
+        "member": "com.amazonaws.glue#CreateDataQualityRulesetRequest$Name"
+      }
+    },
+    "aws_glue_job": {
+      "reason": "The name argument is the create call's CreateJobRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape NameString.",
+      "rules": {
+        "member": "com.amazonaws.glue#CreateJobRequest$Name"
+      }
+    },
+    "aws_glue_ml_transform": {
+      "reason": "The name argument is the create call's CreateMLTransformRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape NameString.",
+      "rules": {
+        "member": "com.amazonaws.glue#CreateMLTransformRequest$Name"
+      }
+    },
+    "aws_glue_security_configuration": {
+      "reason": "The name argument is the create call's CreateSecurityConfigurationRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape NameString.",
+      "rules": {
+        "member": "com.amazonaws.glue#CreateSecurityConfigurationRequest$Name"
+      }
+    },
+    "aws_glue_trigger": {
+      "reason": "The name argument is the create call's CreateTriggerRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape NameString.",
+      "rules": {
+        "member": "com.amazonaws.glue#CreateTriggerRequest$Name"
+      }
+    },
+    "aws_glue_workflow": {
+      "reason": "The name argument is the create call's CreateWorkflowRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape NameString.",
+      "rules": {
+        "member": "com.amazonaws.glue#CreateWorkflowRequest$Name"
+      }
+    },
+    "aws_iam_virtual_mfa_device": {
+      "reason": "The name argument is the create call's CreateVirtualMFADeviceRequest.VirtualMFADeviceName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape virtualMFADeviceName.",
+      "rules": {
+        "member": "com.amazonaws.iam#CreateVirtualMFADeviceRequest$VirtualMFADeviceName"
+      }
+    },
+    "aws_imagebuilder_container_recipe": {
+      "reason": "The name argument is the create call's CreateContainerRecipeRequest.name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ResourceName.",
+      "rules": {
+        "member": "com.amazonaws.imagebuilder#CreateContainerRecipeRequest$name"
+      }
+    },
+    "aws_imagebuilder_lifecycle_policy": {
+      "reason": "The name argument is the create call's CreateLifecyclePolicyRequest.name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ResourceName.",
+      "rules": {
+        "member": "com.amazonaws.imagebuilder#CreateLifecyclePolicyRequest$name"
+      }
+    },
+    "aws_imagebuilder_workflow": {
+      "reason": "The name argument is the create call's CreateWorkflowRequest.name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ResourceName.",
+      "rules": {
+        "member": "com.amazonaws.imagebuilder#CreateWorkflowRequest$name"
+      }
+    },
+    "aws_iot_authorizer": {
+      "reason": "The name argument is the create call's CreateAuthorizerRequest.authorizerName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape AuthorizerName.",
+      "rules": {
+        "member": "com.amazonaws.iot#CreateAuthorizerRequest$authorizerName"
+      }
+    },
+    "aws_iot_billing_group": {
+      "reason": "The name argument is the create call's CreateBillingGroupRequest.billingGroupName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape BillingGroupName.",
+      "rules": {
+        "member": "com.amazonaws.iot#CreateBillingGroupRequest$billingGroupName"
+      }
+    },
+    "aws_iot_domain_configuration": {
+      "reason": "The name argument is the create call's CreateDomainConfigurationRequest.domainConfigurationName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape DomainConfigurationName.",
+      "rules": {
+        "member": "com.amazonaws.iot#CreateDomainConfigurationRequest$domainConfigurationName"
+      }
+    },
+    "aws_iot_provisioning_template": {
+      "reason": "The name argument is the create call's CreateProvisioningTemplateRequest.templateName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape TemplateName.",
+      "rules": {
+        "member": "com.amazonaws.iot#CreateProvisioningTemplateRequest$templateName"
+      }
+    },
+    "aws_iot_thing_group": {
+      "reason": "The name argument is the create call's CreateThingGroupRequest.thingGroupName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ThingGroupName.",
+      "rules": {
+        "member": "com.amazonaws.iot#CreateThingGroupRequest$thingGroupName"
+      }
+    },
+    "aws_kms_custom_key_store": {
+      "reason": "The name argument is the create call's CreateCustomKeyStoreRequest.CustomKeyStoreName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape CustomKeyStoreNameType.",
+      "rules": {
+        "member": "com.amazonaws.kms#CreateCustomKeyStoreRequest$CustomKeyStoreName"
+      }
+    },
+    "aws_lakeformation_lf_tag_expression": {
+      "reason": "The name argument is the create call's CreateLFTagExpressionRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape NameString.",
+      "rules": {
+        "member": "com.amazonaws.lakeformation#CreateLFTagExpressionRequest$Name"
+      }
+    },
+    "aws_lambda_alias": {
+      "reason": "The name argument is the create call's CreateAliasRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape Alias.",
+      "rules": {
+        "member": "com.amazonaws.lambda#CreateAliasRequest$Name"
+      }
+    },
+    "aws_lb_trust_store": {
+      "reason": "The name argument is the create call's CreateTrustStoreInput.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape TrustStoreName.",
+      "rules": {
+        "member": "com.amazonaws.elasticloadbalancingv2#CreateTrustStoreInput$Name"
+      }
+    },
+    "aws_lightsail_bucket": {
+      "reason": "The name argument is the create call's CreateBucketRequest.bucketName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape BucketName.",
+      "rules": {
+        "member": "com.amazonaws.lightsail#CreateBucketRequest$bucketName"
+      }
+    },
+    "aws_lightsail_disk": {
+      "reason": "The name argument is the create call's CreateDiskRequest.diskName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ResourceName.",
+      "rules": {
+        "member": "com.amazonaws.lightsail#CreateDiskRequest$diskName"
+      }
+    },
+    "aws_lightsail_distribution": {
+      "reason": "The name argument is the create call's CreateDistributionRequest.distributionName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ResourceName.",
+      "rules": {
+        "member": "com.amazonaws.lightsail#CreateDistributionRequest$distributionName"
+      }
+    },
+    "aws_msk_replicator": {
+      "reason": "The name argument is the create call's CreateReplicatorRequest.ReplicatorName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape __stringMin1Max128Pattern09AZaZ09AZaZ0.",
+      "rules": {
+        "member": "com.amazonaws.kafka#CreateReplicatorRequest$ReplicatorName"
+      }
+    },
+    "aws_msk_serverless_cluster": {
+      "reason": "The name argument is the create call's CreateClusterV2Request.ClusterName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape __stringMin1Max64.",
+      "rules": {
+        "member": "com.amazonaws.kafka#CreateClusterV2Request$ClusterName"
+      }
+    },
+    "aws_neptune_global_cluster": {
+      "reason": "The name argument is the create call's CreateGlobalClusterMessage.GlobalClusterIdentifier, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape GlobalClusterIdentifier.",
+      "rules": {
+        "member": "com.amazonaws.neptune#CreateGlobalClusterMessage$GlobalClusterIdentifier"
+      }
+    },
+    "aws_networkfirewall_tls_inspection_configuration": {
+      "reason": "The name argument is the create call's CreateTLSInspectionConfigurationRequest.TLSInspectionConfigurationName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ResourceName.",
+      "rules": {
+        "member": "com.amazonaws.networkfirewall#CreateTLSInspectionConfigurationRequest$TLSInspectionConfigurationName"
+      }
+    },
+    "aws_opensearch_application": {
+      "reason": "The name argument is the create call's CreateApplicationRequest.name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ApplicationName.",
+      "rules": {
+        "member": "com.amazonaws.opensearch#CreateApplicationRequest$name"
+      }
+    },
+    "aws_opensearch_domain": {
+      "reason": "The name argument is the create call's CreateDomainRequest.DomainName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape DomainName.",
+      "rules": {
+        "member": "com.amazonaws.opensearch#CreateDomainRequest$DomainName"
+      }
+    },
+    "aws_opensearch_package": {
+      "reason": "The name argument is the create call's CreatePackageRequest.PackageName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape PackageName.",
+      "rules": {
+        "member": "com.amazonaws.opensearch#CreatePackageRequest$PackageName"
+      }
+    },
+    "aws_quicksight_analysis": {
+      "reason": "The name argument is the create call's CreateAnalysisRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape AnalysisName.",
+      "rules": {
+        "member": "com.amazonaws.quicksight#CreateAnalysisRequest$Name"
+      }
+    },
+    "aws_quicksight_custom_permissions": {
+      "reason": "The name argument is the create call's CreateCustomPermissionsRequest.CustomPermissionsName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape CustomPermissionsName.",
+      "rules": {
+        "member": "com.amazonaws.quicksight#CreateCustomPermissionsRequest$CustomPermissionsName"
+      }
+    },
+    "aws_quicksight_dashboard": {
+      "reason": "The name argument is the create call's CreateDashboardRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape DashboardName.",
+      "rules": {
+        "member": "com.amazonaws.quicksight#CreateDashboardRequest$Name"
+      }
+    },
+    "aws_quicksight_data_set": {
+      "reason": "The name argument is the create call's CreateDataSetRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ResourceName.",
+      "rules": {
+        "member": "com.amazonaws.quicksight#CreateDataSetRequest$Name"
+      }
+    },
+    "aws_quicksight_folder": {
+      "reason": "The name argument is the create call's CreateFolderRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape FolderName.",
+      "rules": {
+        "member": "com.amazonaws.quicksight#CreateFolderRequest$Name"
+      }
+    },
+    "aws_quicksight_template": {
+      "reason": "The name argument is the create call's CreateTemplateRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape TemplateName.",
+      "rules": {
+        "member": "com.amazonaws.quicksight#CreateTemplateRequest$Name"
+      }
+    },
+    "aws_quicksight_template_alias": {
+      "reason": "The name argument is the create call's CreateTemplateAliasRequest.AliasName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape AliasName.",
+      "rules": {
+        "member": "com.amazonaws.quicksight#CreateTemplateAliasRequest$AliasName"
+      }
+    },
+    "aws_quicksight_theme": {
+      "reason": "The name argument is the create call's CreateThemeRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ThemeName.",
+      "rules": {
+        "member": "com.amazonaws.quicksight#CreateThemeRequest$Name"
+      }
+    },
+    "aws_quicksight_vpc_connection": {
+      "reason": "The name argument is the create call's CreateVPCConnectionRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ResourceName.",
+      "rules": {
+        "member": "com.amazonaws.quicksight#CreateVPCConnectionRequest$Name"
+      }
+    },
+    "aws_ram_permission": {
+      "reason": "The name argument is the create call's CreatePermissionRequest.name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape PermissionName.",
+      "rules": {
+        "member": "com.amazonaws.ram#CreatePermissionRequest$name"
+      }
+    },
+    "aws_rds_global_cluster": {
+      "reason": "The name argument is the create call's CreateGlobalClusterMessage.GlobalClusterIdentifier, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape GlobalClusterIdentifier.",
+      "rules": {
+        "member": "com.amazonaws.rds#CreateGlobalClusterMessage$GlobalClusterIdentifier"
+      }
+    },
+    "aws_rds_integration": {
+      "reason": "The name argument is the create call's CreateIntegrationMessage.IntegrationName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape IntegrationName.",
+      "rules": {
+        "member": "com.amazonaws.rds#CreateIntegrationMessage$IntegrationName"
+      }
+    },
+    "aws_redshift_authentication_profile": {
+      "reason": "The name argument is the create call's CreateAuthenticationProfileMessage.AuthenticationProfileName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape AuthenticationProfileNameString.",
+      "rules": {
+        "member": "com.amazonaws.redshift#CreateAuthenticationProfileMessage$AuthenticationProfileName"
+      }
+    },
+    "aws_redshift_idc_application": {
+      "reason": "The name argument is the create call's CreateRedshiftIdcApplicationMessage.RedshiftIdcApplicationName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape RedshiftIdcApplicationName.",
+      "rules": {
+        "member": "com.amazonaws.redshift#CreateRedshiftIdcApplicationMessage$RedshiftIdcApplicationName"
+      }
+    },
+    "aws_redshift_integration": {
+      "reason": "The name argument is the create call's CreateIntegrationMessage.IntegrationName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape IntegrationName.",
+      "rules": {
+        "member": "com.amazonaws.redshift#CreateIntegrationMessage$IntegrationName"
+      }
+    },
+    "aws_route53_cidr_collection": {
+      "reason": "The name argument is the create call's CreateCidrCollectionRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape CollectionName.",
+      "rules": {
+        "member": "com.amazonaws.route53#CreateCidrCollectionRequest$Name"
+      }
+    },
+    "aws_route53_key_signing_key": {
+      "reason": "The name argument is the create call's CreateKeySigningKeyRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape SigningKeyName.",
+      "rules": {
+        "member": "com.amazonaws.route53#CreateKeySigningKeyRequest$Name"
+      }
+    },
+    "aws_route53_resolver_endpoint": {
+      "reason": "The name argument is the create call's CreateResolverEndpointRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape Name.",
+      "rules": {
+        "member": "com.amazonaws.route53resolver#CreateResolverEndpointRequest$Name"
+      }
+    },
+    "aws_route53_resolver_firewall_domain_list": {
+      "reason": "The name argument is the create call's CreateFirewallDomainListRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape Name.",
+      "rules": {
+        "member": "com.amazonaws.route53resolver#CreateFirewallDomainListRequest$Name"
+      }
+    },
+    "aws_route53_resolver_firewall_rule": {
+      "reason": "The name argument is the create call's CreateFirewallRuleRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape Name.",
+      "rules": {
+        "member": "com.amazonaws.route53resolver#CreateFirewallRuleRequest$Name"
+      }
+    },
+    "aws_route53_resolver_firewall_rule_group": {
+      "reason": "The name argument is the create call's CreateFirewallRuleGroupRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape Name.",
+      "rules": {
+        "member": "com.amazonaws.route53resolver#CreateFirewallRuleGroupRequest$Name"
+      }
+    },
+    "aws_route53_resolver_query_log_config": {
+      "reason": "The name argument is the create call's CreateResolverQueryLogConfigRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ResolverQueryLogConfigName.",
+      "rules": {
+        "member": "com.amazonaws.route53resolver#CreateResolverQueryLogConfigRequest$Name"
+      }
+    },
+    "aws_route53_resolver_rule": {
+      "reason": "The name argument is the create call's CreateResolverRuleRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape Name.",
+      "rules": {
+        "member": "com.amazonaws.route53resolver#CreateResolverRuleRequest$Name"
+      }
+    },
+    "aws_route53_traffic_policy": {
+      "reason": "The name argument is the create call's CreateTrafficPolicyRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape TrafficPolicyName.",
+      "rules": {
+        "member": "com.amazonaws.route53#CreateTrafficPolicyRequest$Name"
+      }
+    },
+    "aws_sagemaker_algorithm": {
+      "reason": "The name argument is the create call's CreateAlgorithmInput.AlgorithmName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape EntityName.",
+      "rules": {
+        "member": "com.amazonaws.sagemaker#CreateAlgorithmInput$AlgorithmName"
+      }
+    },
+    "aws_sagemaker_app_image_config": {
+      "reason": "The name argument is the create call's CreateAppImageConfigRequest.AppImageConfigName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape AppImageConfigName.",
+      "rules": {
+        "member": "com.amazonaws.sagemaker#CreateAppImageConfigRequest$AppImageConfigName"
+      }
+    },
+    "aws_sagemaker_hub": {
+      "reason": "The name argument is the create call's CreateHubRequest.HubName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape HubName.",
+      "rules": {
+        "member": "com.amazonaws.sagemaker#CreateHubRequest$HubName"
+      }
+    },
+    "aws_sagemaker_hyper_parameter_tuning_job": {
+      "reason": "The name argument is the create call's CreateHyperParameterTuningJobRequest.HyperParameterTuningJobName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape HyperParameterTuningJobName.",
+      "rules": {
+        "member": "com.amazonaws.sagemaker#CreateHyperParameterTuningJobRequest$HyperParameterTuningJobName"
+      }
+    },
+    "aws_sagemaker_inference_component": {
+      "reason": "The name argument is the create call's CreateInferenceComponentInput.InferenceComponentName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape InferenceComponentName.",
+      "rules": {
+        "member": "com.amazonaws.sagemaker#CreateInferenceComponentInput$InferenceComponentName"
+      }
+    },
+    "aws_sagemaker_labeling_job": {
+      "reason": "The name argument is the create call's CreateLabelingJobRequest.LabelingJobName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape LabelingJobName.",
+      "rules": {
+        "member": "com.amazonaws.sagemaker#CreateLabelingJobRequest$LabelingJobName"
+      }
+    },
+    "aws_sagemaker_mlflow_app": {
+      "reason": "The name argument is the create call's CreateMlflowAppRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape MlflowAppName.",
+      "rules": {
+        "member": "com.amazonaws.sagemaker#CreateMlflowAppRequest$Name"
+      }
+    },
+    "aws_sagemaker_mlflow_tracking_server": {
+      "reason": "The name argument is the create call's CreateMlflowTrackingServerRequest.TrackingServerName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape TrackingServerName.",
+      "rules": {
+        "member": "com.amazonaws.sagemaker#CreateMlflowTrackingServerRequest$TrackingServerName"
+      }
+    },
+    "aws_sagemaker_model_card": {
+      "reason": "The name argument is the create call's CreateModelCardRequest.ModelCardName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape EntityName.",
+      "rules": {
+        "member": "com.amazonaws.sagemaker#CreateModelCardRequest$ModelCardName"
+      }
+    },
+    "aws_sagemaker_model_card_export_job": {
+      "reason": "The name argument is the create call's CreateModelCardExportJobRequest.ModelCardExportJobName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape EntityName.",
+      "rules": {
+        "member": "com.amazonaws.sagemaker#CreateModelCardExportJobRequest$ModelCardExportJobName"
+      }
+    },
+    "aws_sagemaker_monitoring_schedule": {
+      "reason": "The name argument is the create call's CreateMonitoringScheduleRequest.MonitoringScheduleName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape MonitoringScheduleName.",
+      "rules": {
+        "member": "com.amazonaws.sagemaker#CreateMonitoringScheduleRequest$MonitoringScheduleName"
+      }
+    },
+    "aws_sagemaker_pipeline": {
+      "reason": "The name argument is the create call's CreatePipelineRequest.PipelineName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape PipelineName.",
+      "rules": {
+        "member": "com.amazonaws.sagemaker#CreatePipelineRequest$PipelineName"
+      }
+    },
+    "aws_sagemaker_project": {
+      "reason": "The name argument is the create call's CreateProjectInput.ProjectName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ProjectEntityName.",
+      "rules": {
+        "member": "com.amazonaws.sagemaker#CreateProjectInput$ProjectName"
+      }
+    },
+    "aws_sagemaker_space": {
+      "reason": "The name argument is the create call's CreateSpaceRequest.SpaceName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape SpaceName.",
+      "rules": {
+        "member": "com.amazonaws.sagemaker#CreateSpaceRequest$SpaceName"
+      }
+    },
+    "aws_sagemaker_training_job": {
+      "reason": "The name argument is the create call's CreateTrainingJobRequest.TrainingJobName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape TrainingJobName.",
+      "rules": {
+        "member": "com.amazonaws.sagemaker#CreateTrainingJobRequest$TrainingJobName"
+      }
+    },
+    "aws_scheduler_schedule": {
+      "reason": "The name argument is the create call's CreateScheduleInput.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape Name.",
+      "rules": {
+        "member": "com.amazonaws.scheduler#CreateScheduleInput$Name"
+      }
+    },
+    "aws_scheduler_schedule_group": {
+      "reason": "The name argument is the create call's CreateScheduleGroupInput.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ScheduleGroupName.",
+      "rules": {
+        "member": "com.amazonaws.scheduler#CreateScheduleGroupInput$Name"
+      }
+    },
+    "aws_service_discovery_http_namespace": {
+      "reason": "The name argument is the create call's CreateHttpNamespaceRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape NamespaceNameHttp.",
+      "rules": {
+        "member": "com.amazonaws.servicediscovery#CreateHttpNamespaceRequest$Name"
+      }
+    },
+    "aws_service_discovery_private_dns_namespace": {
+      "reason": "The name argument is the create call's CreatePrivateDnsNamespaceRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape NamespaceNamePrivate.",
+      "rules": {
+        "member": "com.amazonaws.servicediscovery#CreatePrivateDnsNamespaceRequest$Name"
+      }
+    },
+    "aws_service_discovery_public_dns_namespace": {
+      "reason": "The name argument is the create call's CreatePublicDnsNamespaceRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape NamespaceNamePublic.",
+      "rules": {
+        "member": "com.amazonaws.servicediscovery#CreatePublicDnsNamespaceRequest$Name"
+      }
+    },
+    "aws_sfn_alias": {
+      "reason": "The name argument is the create call's CreateStateMachineAliasInput.name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape CharacterRestrictedName.",
+      "rules": {
+        "member": "com.amazonaws.sfn#CreateStateMachineAliasInput$name"
+      }
+    },
+    "aws_ssoadmin_application": {
+      "reason": "The name argument is the create call's CreateApplicationRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ApplicationNameType.",
+      "rules": {
+        "member": "com.amazonaws.ssoadmin#CreateApplicationRequest$Name"
+      }
+    },
+    "aws_ssoadmin_trusted_token_issuer": {
+      "reason": "The name argument is the create call's CreateTrustedTokenIssuerRequest.Name, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape TrustedTokenIssuerName.",
+      "rules": {
+        "member": "com.amazonaws.ssoadmin#CreateTrustedTokenIssuerRequest$Name"
+      }
+    },
+    "aws_storagegateway_nfs_file_share": {
+      "reason": "The name argument is the create call's CreateNFSFileShareInput.FileShareName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape FileShareName.",
+      "rules": {
+        "member": "com.amazonaws.storagegateway#CreateNFSFileShareInput$FileShareName"
+      }
+    },
+    "aws_storagegateway_smb_file_share": {
+      "reason": "The name argument is the create call's CreateSMBFileShareInput.FileShareName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape FileShareName.",
+      "rules": {
+        "member": "com.amazonaws.storagegateway#CreateSMBFileShareInput$FileShareName"
+      }
+    },
+    "aws_workspaces_pool": {
+      "reason": "The name argument is the create call's CreateWorkspacesPoolRequest.PoolName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape WorkspacesPoolName.",
+      "rules": {
+        "member": "com.amazonaws.workspaces#CreateWorkspacesPoolRequest$PoolName"
+      }
+    },
+    "aws_athena_prepared_statement": {
+      "reason": "The name argument is the create call's CreatePreparedStatementInput.StatementName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape StatementName.",
+      "rules": {
+        "member": "com.amazonaws.athena#CreatePreparedStatementInput$StatementName"
+      }
+    },
+    "aws_kinesis_stream_consumer": {
+      "reason": "The name argument is the create call's RegisterStreamConsumerInput.ConsumerName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ConsumerName.",
+      "rules": {
+        "member": "com.amazonaws.kinesis#RegisterStreamConsumerInput$ConsumerName"
+      }
+    },
+    "aws_lightsail_container_service": {
+      "reason": "The name argument is the create call's CreateContainerServiceRequest.serviceName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ContainerServiceName.",
+      "rules": {
+        "member": "com.amazonaws.lightsail#CreateContainerServiceRequest$serviceName"
+      }
+    },
+    "aws_sagemaker_data_quality_job_definition": {
+      "reason": "The name argument is the create call's CreateDataQualityJobDefinitionRequest.JobDefinitionName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape MonitoringJobDefinitionName.",
+      "rules": {
+        "member": "com.amazonaws.sagemaker#CreateDataQualityJobDefinitionRequest$JobDefinitionName"
+      }
+    },
+    "aws_cloudtrail": {
+      "reason": "The model's trail Name is a plain String; CreateTrail states the rule in words, which the pattern encodes: letters, numbers, periods, underscores and dashes, starting and ending with a letter or number, with no two separators in a row. The rule that a name must not be in IP address format is not checked.",
+      "rules": {
+        "quote": "Contain only ASCII letters (a-z, A-Z), numbers (0-9), periods (.), underscores (_), or dashes (-) Start with a letter or number, and end with a letter or number Be between 3 and 128 characters Have no adjacent periods, underscores or dashes. Names like my-_namespace and my--namespace are not valid.",
+        "member": "com.amazonaws.cloudtrail#CreateTrailRequest$Name",
+        "min_length": 3,
+        "max_length": 128,
+        "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9]|[._-][a-zA-Z0-9])*$"
+      }
     }
   }
 }

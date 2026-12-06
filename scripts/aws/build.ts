@@ -11,9 +11,11 @@ import type { NameRules, ResourceEntry, Scope } from "../../src/types.ts";
 import {
   docText,
   findMember,
+  findMemberShape,
   findShape,
   type Mapping,
   type Model,
+  type Shape,
   sdkId,
   shapeRules,
   unportable,
@@ -26,13 +28,20 @@ export interface SchemaType {
 }
 
 export interface CurationRules {
-  /** AWS's words the rule rests on, as they stand on `page` or in `member`'s documentation. */
-  quote: string;
+  /**
+   * AWS's words the rule rests on, as they stand on `page` or in `member`'s documentation.
+   * A `member` citation may leave it out when the member's documentation states no rule:
+   * the rule is then the length and pattern traits of the member's target shape, and nothing
+   * else can be curated.
+   */
+  quote?: string;
   /** A key of `pages` in sources.json, when the words are on an AWS docs page. */
   page?: string;
   /**
    * A member of a pinned API model whose documentation states the rule, such as
    * `com.amazonaws.sqs#CreateQueueRequest$QueueName`: the create call's input field.
+   * What the curation does not state is read from the length and pattern traits of the
+   * member's target shape (or of the member itself), then from the shape tflint-ruleset-aws maps.
    */
   member?: string;
   min_length?: number;
@@ -133,6 +142,70 @@ function lengthText(min: number | null, max: number | null): string {
   return "";
 }
 
+/**
+ * AWS's rules for a name from a string shape's length and pattern traits, run through
+ * the portability checks. A pattern is dropped, and the report says why, when it cannot
+ * backtrack safely, is not the same in JavaScript and RE2, or rejects every ordinary name.
+ * `origin` names the shape in the words when the rule is read from a member's target shape
+ * rather than from the shape tflint-ruleset-aws maps.
+ */
+function shapeNameRules(
+  tf: string,
+  shape: Shape,
+  report: Report,
+  origin?: string,
+): NameRules | null {
+  const parsed = shapeRules(shape);
+  if (!parsed) return null;
+  const raw = shape.traits?.["smithy.api#pattern"] as string | undefined;
+  const from = origin ? ` (AWS API model shape \`${origin}\`)` : " (AWS API model)";
+  let pattern = parsed.pattern;
+  let words = "";
+  if (parsed.dropped) {
+    const line = `${tf}: \`${raw}\` (${parsed.dropped})`;
+    if (!report.unportable.includes(line)) report.unportable.push(line);
+    words = `The AWS API model's pattern \`${raw}\` uses ${parsed.dropped}, so it is not checked.`;
+  } else if (pattern !== null) {
+    const re = new RegExp(pattern);
+    if (!ORDINARY_NAMES.some((n) => re.test(n))) {
+      // A rule no plain name meets is about something else (an ARN, a path); a
+      // verified finding must not rest on it.
+      const line = `${tf}: \`${pattern}\``;
+      if (!report.rejectsOrdinary.includes(line)) report.rejectsOrdinary.push(line);
+      words = `The AWS API model's pattern \`${pattern}\` rejects plain names, so it is not checked.`;
+      pattern = null;
+    } else {
+      words = `Must match the regular expression \`${pattern}\`${from}.`;
+    }
+  }
+  // The words always name the shape a member's rule was read from.
+  if (origin && !words.includes(`shape \`${origin}\``))
+    words = `${words}${words ? " " : ""}Read from the AWS API model shape \`${origin}\`.`;
+  if (parsed.min === null && parsed.max === null && words === "") return null;
+  return {
+    min_length: parsed.min,
+    max_length: parsed.max,
+    length_text: lengthText(parsed.min, parsed.max),
+    pattern,
+    allowed_characters: words,
+    scope: "other",
+    scope_text: "",
+  };
+}
+
+/**
+ * The model files, of those that no mapping imports, that no curated `member` cites:
+ * a model nothing reads has no reason to be pinned.
+ */
+export function uncitedModels(
+  paths: string[],
+  models: Record<string, Model>,
+  curation: Record<string, CurationEntry>,
+): string[] {
+  const members = Object.values(curation).flatMap((e) => (e.rules?.member ? [e.rules.member] : []));
+  return paths.filter((p) => !members.some((m) => findMember({ [p]: models[p]! }, m) !== null));
+}
+
 export function build(inputs: Inputs): BuildResult {
   const errors: string[] = [];
   const report: Report = {
@@ -200,36 +273,7 @@ export function build(inputs: Inputs): BuildResult {
     if (shapeName && !found) {
       report.noShape.push(`${tf}.${nameAttribute} (${shapeName} in ${mapping!.model})`);
     } else if (found) {
-      const parsed = shapeRules(found.shape);
-      const raw = found.shape.traits?.["smithy.api#pattern"] as string | undefined;
-      let pattern = parsed?.pattern ?? null;
-      let words = "";
-      if (parsed?.dropped) {
-        report.unportable.push(`${tf}: \`${raw}\` (${parsed.dropped})`);
-        words = `The AWS API model's pattern \`${raw}\` uses ${parsed.dropped}, so it is not checked.`;
-      } else if (pattern !== null) {
-        const re = new RegExp(pattern);
-        if (!ORDINARY_NAMES.some((n) => re.test(n))) {
-          // A rule no plain name meets is about something else (an ARN, a path); a
-          // verified finding must not rest on it.
-          report.rejectsOrdinary.push(`${tf}: \`${pattern}\``);
-          words = `The AWS API model's pattern \`${pattern}\` rejects plain names, so it is not checked.`;
-          pattern = null;
-        } else {
-          words = `Must match the regular expression \`${pattern}\` (AWS API model).`;
-        }
-      }
-      if (parsed && (parsed.min !== null || parsed.max !== null || words !== "")) {
-        modelRules = {
-          min_length: parsed.min,
-          max_length: parsed.max,
-          length_text: lengthText(parsed.min, parsed.max),
-          pattern,
-          allowed_characters: words,
-          scope: "other",
-          scope_text: "",
-        };
-      }
+      modelRules = shapeNameRules(tf, found.shape, report);
     }
 
     let rules: NameRules | null = null;
@@ -241,17 +285,50 @@ export function build(inputs: Inputs): BuildResult {
         errors.push(`${tf}: curated rules must cite exactly one of page or member`);
       if (c.page !== undefined && !inputs.pages.includes(c.page))
         errors.push(`${tf}: curation cites page "${c.page}", which sources.json does not list`);
+      const words = c.quote ?? "";
+      // The rule a member's own target shape states, for a member whose documentation does not.
+      let memberRules: NameRules | null = null;
+      // Set when the rule is read from a shape other than the one tflint-ruleset-aws maps.
+      let memberOrigin: string | undefined;
       if (c.member !== undefined) {
         const member = findMember(inputs.models, c.member);
         if (!member) errors.push(`${tf}: curated member ${c.member} is not in the models read`);
-        else if (!docText(member.documentation).includes(docText(c.quote)))
-          errors.push(
-            `${tf}: the curated quote is not in ${c.member}'s documentation: "${c.quote}"`,
-          );
+        else if (c.quote !== undefined && !docText(member.documentation).includes(docText(words)))
+          errors.push(`${tf}: the curated quote is not in ${c.member}'s documentation: "${words}"`);
         else if (member.service)
           vendorType = `${member.service}:${c.member.split("#")[1]!.replace("$", ".")}`;
+        const target = findMemberShape(inputs.models, c.member);
+        if (target) {
+          if (c.quote === undefined || target.id !== found?.id) memberOrigin = target.id;
+          memberRules = shapeNameRules(tf, target.shape, report, memberOrigin);
+        }
       }
-      const stated = numbersIn(c.quote);
+      if (c.quote === undefined) {
+        const curatedFields = [
+          c.min_length,
+          c.max_length,
+          c.pattern,
+          c.scope,
+          c.affixes_case_insensitive,
+        ];
+        if (c.member === undefined) errors.push(`${tf}: curated rules citing a page must quote it`);
+        else if (
+          curatedFields.some((v) => v !== undefined) ||
+          c.forbidden_prefixes ||
+          c.forbidden_suffixes
+        )
+          errors.push(
+            `${tf}: curated rules without a quote can only be what the member's shape states`,
+          );
+        else if (
+          !memberRules ||
+          (memberRules.min_length === null &&
+            memberRules.max_length === null &&
+            memberRules.pattern === null)
+        )
+          errors.push(`${tf}: ${c.member} has no length or pattern a rule can rest on`);
+      }
+      const stated = numbersIn(words);
       for (const [field, value] of [
         ["min_length", c.min_length],
         ["max_length", c.max_length],
@@ -262,23 +339,31 @@ export function build(inputs: Inputs): BuildResult {
       if (c.pattern !== undefined && unportableOrBroken(c.pattern))
         errors.push(`${tf}: the curated pattern does not compile or is not portable`);
       for (const affix of [...(c.forbidden_prefixes ?? []), ...(c.forbidden_suffixes ?? [])]) {
-        if (!c.quote.includes(affix))
+        if (!words.includes(affix))
           errors.push(`${tf}: the quote does not state the reserved affix "${affix}"`);
       }
-      if (c.affixes_case_insensitive && !/case[- ]insensitive/i.test(c.quote))
+      if (c.affixes_case_insensitive && !/case[- ]insensitive/i.test(words))
         errors.push(`${tf}: the quote does not say names are case-insensitive`);
-      // What the curation does not state, the model still does.
+      // What the curation does not state, the model still does: first the member's own
+      // shape, then the shape tflint-ruleset-aws maps.
+      const shape = memberRules ?? modelRules;
       const lengthCurated = c.min_length !== undefined || c.max_length !== undefined;
-      const quote = docText(c.quote);
+      const quote = docText(words);
       rules = {
-        min_length: lengthCurated ? (c.min_length ?? null) : (modelRules?.min_length ?? null),
-        max_length: lengthCurated ? (c.max_length ?? null) : (modelRules?.max_length ?? null),
-        length_text: lengthCurated ? quote : (modelRules?.length_text ?? quote),
-        pattern: c.pattern ?? modelRules?.pattern ?? null,
-        allowed_characters:
-          c.pattern === undefined && modelRules?.allowed_characters
-            ? `${quote} ${modelRules.allowed_characters}`
-            : quote,
+        min_length: lengthCurated ? (c.min_length ?? null) : (shape?.min_length ?? null),
+        max_length: lengthCurated ? (c.max_length ?? null) : (shape?.max_length ?? null),
+        length_text: lengthCurated ? quote : (shape?.length_text ?? quote),
+        pattern: c.pattern ?? shape?.pattern ?? null,
+        allowed_characters: [
+          quote,
+          c.pattern === undefined ? shape?.allowed_characters : undefined,
+          // A curated pattern leaves the length to the shape; say where it came from.
+          memberRules && memberOrigin && !lengthCurated && c.pattern !== undefined
+            ? `Length read from the AWS API model shape \`${memberOrigin}\`.`
+            : undefined,
+        ]
+          .filter(Boolean)
+          .join(" "),
         scope: c.scope ?? "other",
         scope_text: c.scope ? quote : "",
       };

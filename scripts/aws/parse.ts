@@ -222,3 +222,39 @@ export function findMember(
   }
   return null;
 }
+
+/**
+ * The string shape a structure member is sent as, with the length and pattern
+ * the member itself states laid over the target's (Smithy lets a member
+ * override its target's traits). Many create-call members carry no rule in
+ * their documentation; their rule is a trait of this shape. Null when the
+ * member, its target or the target's model is not among the models read, or
+ * when the target is not a string.
+ */
+export function findMemberShape(
+  models: Record<string, Model>,
+  id: string,
+): { id: string; shape: Shape } | null {
+  const [shapeId, member] = id.split("$");
+  if (!shapeId || !member) return null;
+  for (const model of Object.values(models)) {
+    const struct = model.shapes[shapeId] as
+      | (Shape & {
+          members?: Record<string, { target?: string; traits?: Record<string, unknown> }>;
+        })
+      | undefined;
+    const m = struct?.members?.[member];
+    if (!m) continue;
+    const targetId = m.target;
+    if (!targetId) return null;
+    // A member targets a shape of its own model; model ids carry the namespace.
+    const target = model.shapes[targetId];
+    if (target?.type !== "string") return null;
+    const traits: Record<string, unknown> = { ...target.traits };
+    for (const key of ["smithy.api#length", "smithy.api#pattern"]) {
+      if (m.traits?.[key] !== undefined) traits[key] = m.traits[key];
+    }
+    return { id: targetId, shape: { type: "string", traits } };
+  }
+  return null;
+}

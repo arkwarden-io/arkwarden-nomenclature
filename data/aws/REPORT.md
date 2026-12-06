@@ -9,16 +9,15 @@ AWS publishes no abbreviations, so no entry has one.
 | Resource types with a name | 1121 |
 | … named by an argument | 837 |
 | … named only by the `Name` tag | 284 |
-| … with AWS naming rules | 286 |
-| … with a maximum length | 260 |
-| … with a character pattern | 157 |
-| … curated by hand | 44 |
+| … with AWS naming rules | 424 |
+| … with a maximum length | 389 |
+| … with a character pattern | 218 |
+| … curated by hand | 182 |
 
-## Name argument not mapped to an API model field (501)
+## Name argument not mapped to an API model field (364)
 
-tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not read. `curation.json` can add them, quoting the create call's documentation.
+tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not read. `curation.json` can add them, quoting the create call's documentation or citing the create call's member whose target shape states the length and pattern.
 
-- aws_accessanalyzer_archive_rule.rule_name
 - aws_agentregistry_registry.name
 - aws_api_gateway_api_key.name
 - aws_api_gateway_authorizer.name
@@ -28,35 +27,18 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_api_gateway_stage.stage_name
 - aws_api_gateway_usage_plan.name
 - aws_api_gateway_vpc_link.name
-- aws_appautoscaling_policy.name
-- aws_appautoscaling_scheduled_action.name
-- aws_appconfig_extension.name
 - aws_appflow_connector_profile.name
 - aws_appflow_flow.name
 - aws_appintegrations_data_integration.name
 - aws_appintegrations_event_integration.name
-- aws_apprunner_observability_configuration.observability_configuration_name
-- aws_apprunner_vpc_connector.vpc_connector_name
-- aws_apprunner_vpc_ingress_connection.name
-- aws_appstream_stack.name
-- aws_appsync_api.name
-- aws_appsync_channel_namespace.name
 - aws_appsync_graphql_api.name
 - aws_arcregionswitch_plan.name
-- aws_athena_capacity_reservation.name
-- aws_athena_data_catalog.name
-- aws_athena_prepared_statement.name
 - aws_auditmanager_assessment.name
 - aws_auditmanager_assessment_report.name
 - aws_auditmanager_control.name
 - aws_auditmanager_framework.name
-- aws_autoscaling_lifecycle_hook.name
-- aws_autoscaling_policy.name
 - aws_autoscalingplans_scaling_plan.name
-- aws_backup_framework.name
-- aws_backup_logically_air_gapped_vault.name
 - aws_backup_plan.name
-- aws_backup_report_plan.name
 - aws_backup_restore_testing_plan.name
 - aws_backup_restore_testing_selection.name
 - aws_batch_compute_environment.name
@@ -111,15 +93,10 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_chimesdkvoice_voice_profile_domain.name
 - aws_cleanrooms_collaboration.name
 - aws_cleanrooms_configured_table.name
-- aws_cloudformation_type.type_name
-- aws_cloudfront_anycast_ip_list.name
 - aws_cloudfront_cache_policy.name
-- aws_cloudfront_connection_function.name
 - aws_cloudfront_connection_group.name
-- aws_cloudfront_distribution_tenant.name
 - aws_cloudfront_field_level_encryption_profile.name
 - aws_cloudfront_key_group.name
-- aws_cloudfront_key_value_store.name
 - aws_cloudfront_origin_access_control.name
 - aws_cloudfront_origin_request_policy.name
 - aws_cloudfront_public_key.name
@@ -127,16 +104,7 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_cloudfront_response_headers_policy.name
 - aws_cloudfront_trust_store.name
 - aws_cloudsearch_domain.name
-- aws_cloudtrail.name
-- aws_cloudtrail_event_data_store.name
-- aws_cloudwatch_alarm_mute_rule.name
-- aws_cloudwatch_composite_alarm.alarm_name
-- aws_cloudwatch_contributor_insight_rule.rule_name
 - aws_cloudwatch_event_endpoint.name
-- aws_cloudwatch_log_anomaly_detector.detector_name
-- aws_cloudwatch_log_delivery_destination.name
-- aws_cloudwatch_log_delivery_source.name
-- aws_cloudwatch_query_definition.name
 - aws_cloudwatchomni_access_grant.name
 - aws_cloudwatchomni_access_profile.name
 - aws_cloudwatchomni_alert.name
@@ -146,8 +114,6 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_cloudwatchomni_organization_domain.name
 - aws_cloudwatchomni_space.name
 - aws_cloudwatchomni_view.name
-- aws_codebuild_fleet.name
-- aws_codebuild_project.name
 - aws_codecatalyst_source_repository.name
 - aws_codeconnections_connection.name
 - aws_codeconnections_host.name
@@ -155,21 +121,12 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_codestarnotifications_notification_rule.name
 - aws_comprehend_document_classifier.name
 - aws_comprehend_entity_recognizer.name
-- aws_config_organization_custom_policy_rule.name
-- aws_connect_contact_flow_module.name
-- aws_connect_queue.name
-- aws_connect_quick_connect.name
-- aws_connect_routing_profile.name
-- aws_connect_security_profile.name
-- aws_connect_user.name
 - aws_connect_user_hierarchy_group.name
-- aws_connect_vocabulary.name
 - aws_continuum_integration.name
 - aws_controltower_baseline.baseline_identifier
 - aws_controltower_control.control_identifier
 - aws_customerprofiles_domain.domain_name
 - aws_dataexchange_data_set.name
-- aws_datapipeline_pipeline.name
 - aws_datazone_asset_type.name
 - aws_datazone_domain.name
 - aws_datazone_environment.name
@@ -178,8 +135,6 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_datazone_glossary.name
 - aws_datazone_glossary_term.name
 - aws_datazone_project.name
-- aws_devicefarm_instance_profile.name
-- aws_devicefarm_test_grid_project.name
 - aws_devopsagent_agent_space.name
 - aws_directory_service_directory_setting.name
 - aws_dms_data_provider.name
@@ -191,7 +146,6 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_docdbelastic_cluster.name
 - aws_dx_hosted_transit_virtual_interface.name
 - aws_dx_transit_virtual_interface.name
-- aws_dynamodb_global_secondary_index.index_name
 - aws_ec2_availability_zone_group.group_name
 - aws_ecr_account_setting.name
 - aws_ecs_capacity_provider.name
@@ -206,8 +160,6 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_elastictranscoder_preset.name
 - aws_emr_instance_fleet.name
 - aws_emr_instance_group.name
-- aws_emr_security_configuration.name
-- aws_emr_studio.name
 - aws_emrcontainers_job_template.name
 - aws_emrcontainers_virtual_cluster.name
 - aws_emrserverless_application.name
@@ -223,26 +175,12 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_finspace_kx_scaling_group.name
 - aws_finspace_kx_user.name
 - aws_finspace_kx_volume.name
-- aws_fsx_openzfs_volume.name
 - aws_fsx_s3_access_point_attachment.name
-- aws_gamelift_game_server_group.game_server_group_name
-- aws_gamelift_script.name
-- aws_globalaccelerator_cross_account_attachment.name
-- aws_globalaccelerator_custom_routing_accelerator.name
-- aws_glue_catalog.name
 - aws_glue_catalog_database.name
-- aws_glue_catalog_table.name
 - aws_glue_classifier.name
 - aws_glue_connection.name
-- aws_glue_crawler.name
-- aws_glue_data_quality_ruleset.name
 - aws_glue_dev_endpoint.name
-- aws_glue_job.name
-- aws_glue_ml_transform.name
-- aws_glue_security_configuration.name
-- aws_glue_trigger.name
 - aws_glue_user_defined_function.name
-- aws_glue_workflow.name
 - aws_grafana_workspace.name
 - aws_grafana_workspace_api_key.key_name
 - aws_grafana_workspace_service_account.name
@@ -252,19 +190,10 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_guardduty_organization_configuration_feature.name
 - aws_iam_group_membership.name
 - aws_iam_policy_attachment.name
-- aws_iam_virtual_mfa_device.virtual_mfa_device_name
 - aws_identitystore_user.user_name
-- aws_imagebuilder_container_recipe.name
-- aws_imagebuilder_lifecycle_policy.name
-- aws_imagebuilder_workflow.name
 - aws_inspector2_filter.name
 - aws_internetmonitor_monitor.monitor_name
 - aws_invoicing_invoice_unit.name
-- aws_iot_authorizer.name
-- aws_iot_billing_group.name
-- aws_iot_domain_configuration.name
-- aws_iot_provisioning_template.name
-- aws_iot_thing_group.name
 - aws_ivs_channel.name
 - aws_ivs_playback_key_pair.name
 - aws_ivs_recording_configuration.name
@@ -278,17 +207,12 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_kendra_thesaurus.name
 - aws_keyspaces_keyspace.name
 - aws_keyspaces_table.table_name
-- aws_kinesis_stream_consumer.name
 - aws_kinesis_video_stream.name
-- aws_kms_custom_key_store.custom_key_store_name
-- aws_lakeformation_lf_tag_expression.name
-- aws_lambda_alias.name
 - aws_lambda_capacity_provider.name
 - aws_lambdacore_network_connector.name
 - aws_lambdamicrovms_image.name
 - aws_lambdaweb_function.function_name
 - aws_lambdaweb_function_endpoint.endpoint_name
-- aws_lb_trust_store.name
 - aws_lex_bot.name
 - aws_lex_bot_alias.name
 - aws_lex_intent.name
@@ -299,11 +223,7 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_lexv2models_slot.name
 - aws_lexv2models_slot_type.name
 - aws_licensemanager_grant.name
-- aws_lightsail_bucket.name
 - aws_lightsail_certificate.name
-- aws_lightsail_container_service.name
-- aws_lightsail_disk.name
-- aws_lightsail_distribution.name
 - aws_lightsail_domain_entry.name
 - aws_lightsail_lb.name
 - aws_lightsail_lb_certificate.name
@@ -334,17 +254,13 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_memorydb_snapshot.name
 - aws_memorydb_subnet_group.name
 - aws_msk_channel.channel_name
-- aws_msk_replicator.replicator_name
-- aws_msk_serverless_cluster.cluster_name
 - aws_msk_topic.name
 - aws_mskconnect_connector.name
 - aws_mskconnect_custom_plugin.name
 - aws_mskconnect_worker_configuration.name
 - aws_mwaa_environment.name
 - aws_neptune_cluster_endpoint.cluster_endpoint_identifier
-- aws_neptune_global_cluster.global_cluster_identifier
 - aws_neptunegraph_graph.graph_name
-- aws_networkfirewall_tls_inspection_configuration.name
 - aws_networkflowmonitor_monitor.monitor_name
 - aws_networkmonitor_monitor.monitor_name
 - aws_networksecuritymanager_deployment.name
@@ -358,9 +274,6 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_observabilityadmin_telemetry_pipeline.name
 - aws_observabilityadmin_telemetry_rule.rule_name
 - aws_odb_cloud_vm_cluster.cluster_name
-- aws_opensearch_application.name
-- aws_opensearch_domain.domain_name
-- aws_opensearch_package.package_name
 - aws_opensearchserverless_access_policy.name
 - aws_opensearchserverless_collection.name
 - aws_opensearchserverless_collection_group.name
@@ -377,26 +290,11 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_pipes_pipe.name
 - aws_qldb_ledger.name
 - aws_qldb_stream.stream_name
-- aws_quicksight_analysis.name
-- aws_quicksight_custom_permissions.custom_permissions_name
-- aws_quicksight_dashboard.name
-- aws_quicksight_data_set.name
-- aws_quicksight_folder.name
-- aws_quicksight_template.name
-- aws_quicksight_template_alias.alias_name
-- aws_quicksight_theme.name
-- aws_quicksight_vpc_connection.name
-- aws_ram_permission.name
 - aws_rds_certificate.certificate_identifier
 - aws_rds_export_task.export_task_identifier
-- aws_rds_global_cluster.global_cluster_identifier
-- aws_rds_integration.integration_name
-- aws_redshift_authentication_profile.authentication_profile_name
 - aws_redshift_cluster_snapshot.snapshot_identifier
 - aws_redshift_hsm_client_certificate.hsm_client_certificate_identifier
 - aws_redshift_hsm_configuration.hsm_configuration_identifier
-- aws_redshift_idc_application.redshift_idc_application_name
-- aws_redshift_integration.integration_name
 - aws_redshift_partner.partner_name
 - aws_redshift_scheduled_action.name
 - aws_redshiftdata_statement.statement_name
@@ -414,18 +312,9 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_resourceexplorer2_view.name
 - aws_rolesanywhere_profile.name
 - aws_rolesanywhere_trust_anchor.name
-- aws_route53_cidr_collection.name
 - aws_route53_cidr_location.name
-- aws_route53_key_signing_key.name
-- aws_route53_resolver_endpoint.name
-- aws_route53_resolver_firewall_domain_list.name
-- aws_route53_resolver_firewall_rule.name
-- aws_route53_resolver_firewall_rule_group.name
 - aws_route53_resolver_firewall_rule_group_association.name
-- aws_route53_resolver_query_log_config.name
-- aws_route53_resolver_rule.name
 - aws_route53_resolver_rule_association.name
-- aws_route53_traffic_policy.name
 - aws_route53_traffic_policy_instance.name
 - aws_route53domains_domain.domain_name
 - aws_route53domains_registered_domain.domain_name
@@ -447,23 +336,6 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_s3tables_table_policy.name
 - aws_s3vectors_index.index_name
 - aws_s3vectors_vector_bucket.vector_bucket_name
-- aws_sagemaker_algorithm.algorithm_name
-- aws_sagemaker_data_quality_job_definition.name
-- aws_sagemaker_hub.hub_name
-- aws_sagemaker_hyper_parameter_tuning_job.name
-- aws_sagemaker_inference_component.name
-- aws_sagemaker_labeling_job.labeling_job_name
-- aws_sagemaker_mlflow_app.name
-- aws_sagemaker_mlflow_tracking_server.tracking_server_name
-- aws_sagemaker_model_card.model_card_name
-- aws_sagemaker_model_card_export_job.model_card_export_job_name
-- aws_sagemaker_monitoring_schedule.name
-- aws_sagemaker_pipeline.pipeline_name
-- aws_sagemaker_project.project_name
-- aws_sagemaker_space.space_name
-- aws_sagemaker_training_job.training_job_name
-- aws_scheduler_schedule.name
-- aws_scheduler_schedule_group.name
 - aws_schemas_registry.name
 - aws_schemas_schema.name
 - aws_securityhub_action_target.name
@@ -473,9 +345,6 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_securitylake_custom_log_source.source_name
 - aws_securitylake_subscriber.subscriber_name
 - aws_serverlessapplicationrepository_cloudformation_stack.name
-- aws_service_discovery_http_namespace.name
-- aws_service_discovery_private_dns_namespace.name
-- aws_service_discovery_public_dns_namespace.name
 - aws_service_discovery_service.name
 - aws_servicecatalogappregistry_application.name
 - aws_servicecatalogappregistry_attribute_group.name
@@ -485,15 +354,10 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_sesv2_dedicated_ip_pool.pool_name
 - aws_sesv2_multi_region_endpoint.endpoint_name
 - aws_sesv2_tenant.tenant_name
-- aws_sfn_alias.name
 - aws_ssmcontacts_contact_channel.name
 - aws_ssmcontacts_rotation.name
 - aws_ssmincidents_response_plan.name
 - aws_ssmquicksetup_configuration_manager.name
-- aws_ssoadmin_application.name
-- aws_ssoadmin_trusted_token_issuer.name
-- aws_storagegateway_nfs_file_share.file_share_name
-- aws_storagegateway_smb_file_share.file_share_name
 - aws_synthetics_canary.name
 - aws_synthetics_group.name
 - aws_timestreaminfluxdb_db_backup.name
@@ -516,11 +380,10 @@ tflint-ruleset-aws maps no model shape to the argument, so AWS's rules are not r
 - aws_workmail_domain.domain_name
 - aws_workmail_group.name
 - aws_workmail_user.name
-- aws_workspaces_pool.pool_name
 - aws_workspacesweb_identity_provider.identity_provider_name
 - aws_xray_indexing_rule.name
 
-## Model field with no rule (50)
+## Model field with no rule (49)
 
 The model shape states no length or pattern (often a plain `String`). The create call's documentation may state the rule in words; `curation.json` can quote it.
 
@@ -565,7 +428,6 @@ The model shape states no length or pattern (often a plain `String`). The create
 - aws_rds_cluster_parameter_group.name (com.amazonaws.rds#String)
 - aws_s3_bucket_inventory.name (com.amazonaws.s3#InventoryId)
 - aws_s3_bucket_metric.name (com.amazonaws.s3#MetricsId)
-- aws_sagemaker_app_image_config.app_image_config_name (com.amazonaws.sagemaker#CreateAppImageConfigRequest)
 - aws_ses_active_receipt_rule_set.rule_set_name (com.amazonaws.ses#ReceiptRuleSetName)
 - aws_ses_configuration_set.name (com.amazonaws.ses#ConfigurationSetName)
 - aws_ses_event_destination.name (com.amazonaws.ses#EventDestinationName)
@@ -575,46 +437,100 @@ The model shape states no length or pattern (often a plain `String`). The create
 - aws_ses_template.name (com.amazonaws.ses#TemplateName)
 - aws_workspaces_ip_group.name (com.amazonaws.workspaces#IpGroupName)
 
-## Patterns not kept (61)
+## Patterns not kept (115)
 
 The model's pattern uses syntax the checker or Go's RE2 reads differently, so only the length is checked.
 
 - aws_amplify_app: `^(?s).+$` (an inline flag)
 - aws_amplify_backend_environment: `^(?s).+$` (an inline flag)
 - aws_amplify_branch: `^(?s).+$` (an inline flag)
+- aws_appautoscaling_policy: `^\p{Print}+$` (a Unicode class)
+- aws_appautoscaling_scheduled_action: `^(?!((^[ ]+.*)|(.*([\u0000-\u001f]|[\u007f-\u009f]|[:/|])+.*)|(.*[ ]+$))).+$` (a Unicode escape)
 - aws_appstream_user: `^[\p{L}\p{M}\p{S}\p{N}\p{P}]+$` (a Unicode class)
+- aws_athena_data_catalog: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*$` (a Unicode escape)
+- aws_autoscaling_group: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$` (a Unicode escape)
+- aws_autoscaling_policy: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$` (a Unicode escape)
 - aws_codestarconnections_host: `.*` (no anchor at the start of every alternative, which makes a failing match slow and the rule unclear)
 - aws_cognito_identity_provider: `^[\p{L}\p{M}\p{S}\p{N}\p{P}\p{Z}]+$` (a Unicode class)
 - aws_cognito_user_group: `^[\p{L}\p{M}\p{S}\p{N}\p{P}]+$` (a Unicode class)
 - aws_config_config_rule: `\S` (no anchor at the start of every alternative, which makes a failing match slow and the rule unclear)
+- aws_connect_contact_flow_module: `\S` (no anchor at the start of every alternative, which makes a failing match slow and the rule unclear)
+- aws_datapipeline_pipeline: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$` (a Unicode escape)
+- aws_db_proxy: `^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_db_proxy_endpoint: `^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_devicefarm_test_grid_project: `\S` (no anchor at the start of every alternative, which makes a failing match slow and the rule unclear)
 - aws_directory_service_directory: `^([a-zA-Z0-9]+[\\.-])+([a-zA-Z0-9])+$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_ecr_repository: `^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_ecrpublic_repository: `^[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_emr_security_configuration: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$` (a Unicode escape)
+- aws_emr_studio: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$` (a Unicode escape)
 - aws_fms_policy: `^([\p{L}\p{Z}\p{N}_.:/=+\-@]*)$` (a Unicode class)
 - aws_fsx_ontap_storage_virtual_machine: `^[^\u0000\u0085\u2028\u2029\r\n]{1,47}$` (a Unicode escape)
 - aws_fsx_ontap_volume: `^[^\u0000\u0085\u2028\u2029\r\n]{1,203}$` (a Unicode escape)
+- aws_fsx_openzfs_volume: `^[^\u0000\u0085\u2028\u2029\r\n]{1,203}$` (a Unicode escape)
+- aws_glue_catalog: `^(?!(.*[.\/\\]|aws:)).*$` (a lookaround)
+- aws_glue_catalog_table: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*$` (a Unicode escape)
+- aws_glue_crawler: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*$` (a Unicode escape)
+- aws_glue_data_quality_ruleset: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*$` (a Unicode escape)
+- aws_glue_job: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*$` (a Unicode escape)
+- aws_glue_ml_transform: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*$` (a Unicode escape)
+- aws_glue_security_configuration: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*$` (a Unicode escape)
+- aws_glue_trigger: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*$` (a Unicode escape)
+- aws_glue_workflow: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*$` (a Unicode escape)
+- aws_lakeformation_lf_tag_expression: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*$` (a Unicode escape)
+- aws_lambda_alias: `^(?!^[0-9]+$)([a-zA-Z0-9-_]+)$` (a lookaround)
 - aws_lambda_layer_version: `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]+)|[a-zA-Z0-9-_]+$` (no anchor at the start of every alternative, which makes a failing match slow and the rule unclear)
+- aws_lb_trust_store: `^([a-zA-Z0-9]+-)*[a-zA-Z0-9]+$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_lightsail_container_service: `^[a-z0-9]{1,2}|[a-z0-9][a-z0-9-]+[a-z0-9]$` (no anchor at the start of every alternative, which makes a failing match slow and the rule unclear)
 - aws_prometheus_rule_group_namespace: `[0-9A-Za-z][-.0-9A-Z_a-z]*` (no anchor at the start of every alternative, which makes a failing match slow and the rule unclear)
 - aws_quicksight_group: `^[\u0020-\u00FF]+$` (a Unicode escape)
+- aws_quicksight_template_alias: `^[\w\-]+|(\$LATEST)|(\$PUBLISHED)$` (no anchor at the start of every alternative, which makes a failing match slow and the rule unclear)
 - aws_quicksight_user: `^[\u0020-\u00FF]+$` (a Unicode escape)
+- aws_rds_integration: `^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_redshift_idc_application: `^[a-z][a-z0-9]*(-[a-z0-9]+)*$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_redshift_integration: `^[a-zA-Z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_resourcegroups_group: `^[a-zA-Z0-9_\.-]{1,300}|[a-zA-Z0-9_\.-]{1,150}/[a-z0-9]{26}$` (no anchor at the start of every alternative, which makes a failing match slow and the rule unclear)
+- aws_route53_resolver_endpoint: `^(?!^[0-9]+$)([a-zA-Z0-9\-_' ']+)$` (a lookaround)
+- aws_route53_resolver_firewall_domain_list: `^(?!^[0-9]+$)([a-zA-Z0-9\-_' ']+)$` (a lookaround)
+- aws_route53_resolver_firewall_rule: `^(?!^[0-9]+$)([a-zA-Z0-9\-_' ']+)$` (a lookaround)
+- aws_route53_resolver_firewall_rule_group: `^(?!^[0-9]+$)([a-zA-Z0-9\-_' ']+)$` (a lookaround)
+- aws_route53_resolver_query_log_config: `^(?!^[0-9]+$)([a-zA-Z0-9\-_' ']+)$` (a lookaround)
+- aws_route53_resolver_rule: `^(?!^[0-9]+$)([a-zA-Z0-9\-_' ']+)$` (a lookaround)
+- aws_sagemaker_algorithm: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_sagemaker_app: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_sagemaker_app_image_config: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_sagemaker_code_repository: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_sagemaker_data_quality_job_definition: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_sagemaker_device_fleet: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_sagemaker_domain: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_sagemaker_endpoint: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_sagemaker_endpoint_configuration: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_sagemaker_feature_group: `^[a-zA-Z0-9]([_-]*[a-zA-Z0-9]){0,63}$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_sagemaker_flow_definition: `^[a-z0-9](-*[a-z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_sagemaker_hub: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_sagemaker_human_task_ui: `^[a-z0-9](-*[a-z0-9])*$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_sagemaker_hyper_parameter_tuning_job: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,31}$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_sagemaker_labeling_job: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_sagemaker_mlflow_app: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,255}$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_sagemaker_mlflow_tracking_server: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,255}$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_sagemaker_model_card: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_sagemaker_model_card_export_job: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_sagemaker_model_package_group: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_sagemaker_monitoring_schedule: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_sagemaker_notebook_instance: `^[a-zA-Z0-9](-*[a-zA-Z0-9])*$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_sagemaker_notebook_instance_lifecycle_configuration: `^[a-zA-Z0-9](-*[a-zA-Z0-9])*$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_sagemaker_pipeline: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,255}$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_sagemaker_project: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,31}$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_sagemaker_space: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_sagemaker_studio_lifecycle_config: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_sagemaker_training_job: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_sagemaker_user_profile: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_sagemaker_workteam: `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` (a repetition inside a repetition, which can backtrack without limit)
 - aws_securityhub_insight: `\S` (no anchor at the start of every alternative, which makes a failing match slow and the rule unclear)
+- aws_service_discovery_http_namespace: `^(?!arn:)[!-~]{1,1024}$` (a lookaround)
+- aws_service_discovery_private_dns_namespace: `^(?!arn:)[!-~]{1,253}$` (a lookaround)
+- aws_service_discovery_public_dns_namespace: `^([a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?$` (a repetition inside a repetition, which can backtrack without limit)
+- aws_sfn_alias: `^(?=.*[a-zA-Z_\-\.])[a-zA-Z0-9_\-\.]+$` (a lookaround)
 - aws_ssm_activation: `^([\p{L}\p{Z}\p{N}_.:/=+\-@]*)$` (a Unicode class)
 - aws_waf_byte_match_set: `\S` (no anchor at the start of every alternative, which makes a failing match slow and the rule unclear)
 - aws_waf_geo_match_set: `\S` (no anchor at the start of every alternative, which makes a failing match slow and the rule unclear)
@@ -641,9 +557,11 @@ The model's pattern uses syntax the checker or Go's RE2 reads differently, so on
 - aws_wafregional_web_acl: `\S` (no anchor at the start of every alternative, which makes a failing match slow and the rule unclear)
 - aws_wafregional_xss_match_set: `\S` (no anchor at the start of every alternative, which makes a failing match slow and the rule unclear)
 
-## Patterns that reject plain names
+## Patterns that reject plain names (1)
 
-None.
+The model's pattern accepts no ordinary name (it describes an ARN or a path), so it is not checked.
+
+- aws_cloudformation_type: `^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}(::MODULE){0,1}$`
 
 ## Mapped shape not in the model
 

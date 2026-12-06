@@ -24,7 +24,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import type { RuleSet } from "../src/types.ts";
-import { build, type CurationEntry, type SchemaType } from "./aws/build.ts";
+import { build, type CurationEntry, type SchemaType, uncitedModels } from "./aws/build.ts";
 import { stringifyData } from "./aws/json.ts";
 import { type Mapping, type Model, parseMappings } from "./aws/parse.ts";
 import { renderReport } from "./aws/report.ts";
@@ -161,23 +161,35 @@ async function main(): Promise<void> {
     }
   }
 
-  // sources.json lists the model files read, so the drift check watches them.
+  // sources.json lists the model files read, so the drift check watches them: every
+  // model a mapping imports, and any other model a curated member cites.
   const used = [
     ...new Set(Object.values(mappings).flatMap((list) => list.map((m) => m.model))),
   ].sort();
   const listed = [...(sources.inputs.models.paths ?? [])].sort();
-  if (JSON.stringify(used) !== JSON.stringify(listed)) {
+  const unlisted = used.filter((p) => !listed.includes(p));
+  if (unlisted.length > 0) {
     throw new Error(
-      `data/aws/sources.json inputs.models.paths must list the models read:\n${JSON.stringify(used, null, 2)}`,
+      `data/aws/sources.json inputs.models.paths must list every model a mapping imports; missing:\n${JSON.stringify(unlisted, null, 2)}`,
     );
   }
   const modelsDir = checkout(
     sources.inputs.models,
-    used.map((p) => `/${p}`),
-    used,
+    listed.map((p) => `/${p}`),
+    listed,
   );
   const models: Record<string, Model> = {};
-  for (const p of used) models[p] = readJson<Model>(join(modelsDir, p));
+  for (const p of listed) models[p] = readJson<Model>(join(modelsDir, p));
+  const uncited = uncitedModels(
+    listed.filter((p) => !used.includes(p)),
+    models,
+    curation.resources,
+  );
+  if (uncited.length > 0) {
+    throw new Error(
+      `data/aws/sources.json inputs.models.paths lists models that no mapping imports and no curated member cites:\n${JSON.stringify(uncited, null, 2)}`,
+    );
+  }
 
   const { resources, report } = build({
     schema: settableTypes(providerSchema(sources.provider, values.schema), sources.provider.source),

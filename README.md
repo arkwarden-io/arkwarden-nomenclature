@@ -23,7 +23,7 @@ published separately so that anyone can use or correct it.
 | --- | --- | --- |
 | Azure | `hashicorp/azurerm` 5.16.0 | Available: 917 resource types, 352 with Microsoft's naming rules, 187 with an abbreviation ([report](data/azure/REPORT.md)) |
 | Google Cloud | `hashicorp/google` 8.12.0 | Available: 694 resource types, 313 with Google's naming rules, 16 with an abbreviation ([report](data/google/REPORT.md)) |
-| AWS | `hashicorp/aws` 6.75.0 | Available: 1,121 resource types, 255 with AWS's naming rules, 287 named by their `Name` tag; AWS publishes no abbreviations ([report](data/aws/REPORT.md)) |
+| AWS | `hashicorp/aws` 6.75.0 | Available: 1,121 resource types, 424 with AWS's naming rules, 284 named by their `Name` tag; AWS publishes no abbreviations ([report](data/aws/REPORT.md)) |
 
 ## Where the data comes from
 
@@ -90,6 +90,10 @@ AWS publishes no naming table and no abbreviations. Its rules are in its API mod
   quotes the create call's documentation in the same pinned model (SQS queues, SNS topics, load
   balancers, RDS, ElastiCache, security groups) or the S3 bucket naming page. The generator checks
   every quote against the model, and the weekly drift run checks the page.
+- **Where tflint-ruleset-aws maps no shape**, curation can cite the create call's input member
+  (`com.amazonaws.codebuild#CreateProjectInput$name`) with no quote. The rule is then the `length`
+  and `pattern` of that member's target shape (`ProjectName`), which the entry's words name; the
+  same checks on the pattern apply. Models that only such a citation reads are pinned too.
 - **Many AWS resources have no name argument**: their console name is the `Name` tag
   (`aws_instance`, `aws_vpc`, `aws_subnet`). Their entry has `name_attribute: "tags.Name"` and no
   rules. A tag changes in place, so renaming one never replaces the resource.

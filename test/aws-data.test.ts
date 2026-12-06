@@ -71,6 +71,36 @@ describe("data/aws", () => {
     expect(entry.rules).toMatchObject({ min_length: min, max_length: max });
   });
 
+  // Names whose rule is a length and pattern trait of the create call's target shape.
+  it.each([
+    ["aws_codebuild_project", "name", 2, 150],
+    ["aws_glue_job", "name", 1, 255],
+    ["aws_opensearch_domain", "domain_name", 3, 28],
+    ["aws_scheduler_schedule", "name", 1, 64],
+    ["aws_cloudtrail", "name", 3, 128],
+    ["aws_cloudtrail_event_data_store", "name", 3, 128],
+  ])("has the rule of the target shape for %s", (type, attribute, min, max) => {
+    const entry = awsResource(type)!;
+    expect(entry.name_attribute).toBe(attribute);
+    expect(entry.rules).toMatchObject({ min_length: min, max_length: max });
+  });
+
+  it.each([
+    ["aws_codebuild_project", "my-project_1", true],
+    ["aws_codebuild_project", "-project", false],
+    ["aws_opensearch_domain", "logs-prod", true],
+    ["aws_opensearch_domain", "Logs", false],
+    ["aws_scheduler_schedule", "nightly.backup_1", true],
+    ["aws_scheduler_schedule", "nightly backup", false],
+    ["aws_cloudtrail", "org-trail.2026", true],
+    ["aws_cloudtrail", "org--trail", false],
+    ["aws_cloudtrail", "trail-", false],
+    ["aws_glue_job", "etl job 1", true],
+    ["aws_glue_job", "", false],
+  ])("%s %j valid: %s (target shape)", (type, name, valid) => {
+    expect(checkName(awsResource(type)!, name)?.length === 0).toBe(valid);
+  });
+
   it.each([
     ["aws_ecs_service", "web-api_2", true],
     ["aws_ecs_service", "web api", false],
