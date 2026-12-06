@@ -57,6 +57,21 @@
               "scope": {
                 "enum": ["global", "project", "region", "parent", "other"]
               },
+              "forbidden_prefixes": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "forbidden_suffixes": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "affixes_case_insensitive": {
+                "const": true
+              },
               "member": {
                 "type": "string",
                 "pattern": "^com\\.amazonaws\\.[a-z0-9]+#[A-Za-z0-9]+\\$[A-Za-z0-9]+$"

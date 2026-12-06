@@ -52,6 +52,53 @@ describe("checkName", () => {
   });
 });
 
+describe("checkName reserved affixes", () => {
+  const bucket: ResourceEntry = {
+    ...storage,
+    rules: {
+      ...storage.rules!,
+      pattern: "^[a-z0-9-]+$",
+      forbidden_prefixes: ["xn--", "sthree-"],
+      forbidden_suffixes: ["-s3alias"],
+    },
+  };
+
+  it("reports a reserved prefix and a reserved suffix, naming them", () => {
+    expect(checkName(bucket, "xn--logs")).toEqual([
+      { code: "reserved", message: '"xn--logs" starts with "xn--", a prefix the vendor reserves.' },
+    ]);
+    expect(checkName(bucket, "logs-s3alias")).toEqual([
+      {
+        code: "reserved",
+        message: '"logs-s3alias" ends with "-s3alias", a suffix the vendor reserves.',
+      },
+    ]);
+  });
+
+  it("accepts a name that only contains the affix elsewhere", () => {
+    expect(checkName(bucket, "my-xn--logs-s3alias-x")).toEqual([]);
+  });
+
+  it("compares exactly unless the vendor says names are case-insensitive", () => {
+    const mixed: ResourceEntry = { ...bucket, rules: { ...bucket.rules!, pattern: null } };
+    expect(checkName(mixed, "XN--logs")).toEqual([]);
+    const insensitive: ResourceEntry = {
+      ...bucket,
+      rules: { ...bucket.rules!, pattern: null, affixes_case_insensitive: true },
+    };
+    expect(checkName(insensitive, "XN--logs")!.map((v) => v.code)).toEqual(["reserved"]);
+    expect(checkName(insensitive, "Logs-S3Alias")!.map((v) => v.code)).toEqual(["reserved"]);
+  });
+
+  it("reports every reserved affix and combines with the other rules", () => {
+    expect(checkName(bucket, "sthree-X-s3alias")!.map((v) => v.code)).toEqual([
+      "characters",
+      "reserved",
+      "reserved",
+    ]);
+  });
+});
+
 describe("abbreviationFor", () => {
   const lb: ResourceEntry = {
     vendor_type: "Microsoft.Network/loadBalancers",

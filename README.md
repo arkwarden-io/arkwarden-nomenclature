@@ -93,6 +93,9 @@ AWS publishes no naming table and no abbreviations. Its rules are in its API mod
 - **Many AWS resources have no name argument**: their console name is the `Name` tag
   (`aws_instance`, `aws_vpc`, `aws_subnet`). Their entry has `name_attribute: "tags.Name"` and no
   rules. A tag changes in place, so renaming one never replaces the resource.
+- **Reserved prefixes and suffixes** (`xn--` and `-s3alias` on S3 buckets, `sg-` on security groups,
+  `internal-` on load balancers) are set in curation as `forbidden_prefixes` and `forbidden_suffixes`;
+  each must appear in the quoted words.
 - **No abbreviations**: every `aws` entry has `abbreviation: null`. Use your own `pattern`.
 
 Open items are in [`data/aws/REPORT.md`](data/aws/REPORT.md).
@@ -133,6 +136,22 @@ account of kind `OpenAI`. `abbreviation_variants` are tried in order before `abb
 Their `path` goes through nested blocks (`capabilities.name`), and a variant holds when any value
 on that path matches.
 
+Some vendors reserve a name prefix or suffix (an S3 bucket cannot start with `xn--`, a security group
+cannot start with `sg-`). Patterns in the data stay portable, with no lookahead, so `rules` lists these
+separately:
+
+```json
+"rules": {
+  "forbidden_prefixes": ["sg-"],
+  "affixes_case_insensitive": true
+}
+```
+
+`forbidden_prefixes` and `forbidden_suffixes` are optional arrays: a name that starts or ends with
+one is rejected by the vendor. They are compared exactly, unless the vendor says names are
+case-insensitive; then `affixes_case_insensitive` is `true` and case is ignored. Both are absent when
+the vendor states none.
+
 ## Using it from TypeScript
 
 ```bash
@@ -151,7 +170,8 @@ abbreviationFor(azureResource("azurerm_cognitive_account")!, { kind: "OpenAI" })
 ```
 
 `checkName` returns `null` when there are no rules to check against, and an empty array when every
-published rule holds.
+published rule holds. A violation's `code` is `too_short`, `too_long`, `characters` or `reserved` (the name
+starts or ends with a prefix or suffix the vendor reserves; the message names it).
 
 Google Cloud and AWS work the same way, with `googleResource` from `@arkwarden/nomenclature/google`
 and `awsResource` from `@arkwarden/nomenclature/aws`.

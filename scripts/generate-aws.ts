@@ -25,6 +25,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import type { RuleSet } from "../src/types.ts";
 import { build, type CurationEntry, type SchemaType } from "./aws/build.ts";
+import { stringifyData } from "./aws/json.ts";
 import { type Mapping, type Model, parseMappings } from "./aws/parse.ts";
 import { renderReport } from "./aws/report.ts";
 
@@ -204,7 +205,7 @@ async function main(): Promise<void> {
     ],
     resources,
   };
-  writeFileSync(join(dataDir, "rules.json"), `${JSON.stringify(ruleSet, null, 2)}\n`);
+  writeFileSync(join(dataDir, "rules.json"), `${stringifyData(ruleSet)}\n`);
   writeFileSync(join(dataDir, "REPORT.md"), renderReport(ruleSet, report));
   const count = Object.keys(resources).length;
   console.log(`wrote data/aws/rules.json (${count} resource types) and data/aws/REPORT.md`);

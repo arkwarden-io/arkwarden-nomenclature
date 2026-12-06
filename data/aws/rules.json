@@ -92,9 +92,10 @@
         "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
         "allowed_characters": "This name must be unique per region per account, can have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, must not begin or end with a hyphen, and must not begin with \"internal-\".",
         "scope": "region",
-        "scope_text": "This name must be unique per region per account, can have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, must not begin or end with a hyphen, and must not begin with \"internal-\"."
+        "scope_text": "This name must be unique per region per account, can have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, must not begin or end with a hyphen, and must not begin with \"internal-\".",
+        "forbidden_prefixes": ["internal-"]
       },
-      "curation": "aws_alb is the provider's other name for aws_lb, with the same rule from CreateLoadBalancer. The reserved internal- prefix is not checked."
+      "curation": "aws_alb is the provider's other name for aws_lb, with the same rule from CreateLoadBalancer, including the reserved internal- prefix."
     },
     "aws_alb_listener": {
       "vendor_type": null,
@@ -4784,9 +4785,10 @@
         "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
         "allowed_characters": "This name must be unique per region per account, can have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, must not begin or end with a hyphen, and must not begin with \"internal-\".",
         "scope": "region",
-        "scope_text": "This name must be unique per region per account, can have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, must not begin or end with a hyphen, and must not begin with \"internal-\"."
+        "scope_text": "This name must be unique per region per account, can have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, must not begin or end with a hyphen, and must not begin with \"internal-\".",
+        "forbidden_prefixes": ["internal-"]
       },
-      "curation": "The model's LoadBalancerName shape states no rule; CreateLoadBalancer states it in words. The pattern encodes the characters and the hyphen rule; the reserved internal- prefix needs a lookahead, which the checker does not use, so it is not checked."
+      "curation": "The model's LoadBalancerName shape states no rule; CreateLoadBalancer states it in words. The pattern encodes the characters and the hyphen rule; the reserved internal- prefix needs a lookahead, so it is forbidden_prefixes instead."
     },
     "aws_lb_cookie_stickiness_policy": {
       "vendor_type": "Elastic Load Balancing:PolicyName",
@@ -6597,13 +6599,15 @@
       "rules": {
         "min_length": 3,
         "max_length": 63,
-        "length_text": "Bucket names must be between 3 (min) and 63 (max) characters long. Bucket names can consist only of lowercase letters, numbers, periods (.), and hyphens (-). Bucket names must begin and end with a letter or number.",
+        "length_text": "Bucket names must be between 3 (min) and 63 (max) characters long. Bucket names can consist only of lowercase letters, numbers, periods (.), and hyphens (-). Bucket names must begin and end with a letter or number. Bucket names must not start with the prefix xn--. Bucket names must not start with the prefix sthree-. Bucket names must not start with the prefix amzn-s3-demo-. Bucket names must not end with the suffix -s3alias. Bucket names must not end with the suffix --ol-s3. Bucket names must not end with the suffix .mrap. Bucket names must not end with the suffix --x-s3. Bucket names must not end with the suffix --table-s3.",
         "pattern": "^[a-z0-9][a-z0-9.-]*[a-z0-9]$",
-        "allowed_characters": "Bucket names must be between 3 (min) and 63 (max) characters long. Bucket names can consist only of lowercase letters, numbers, periods (.), and hyphens (-). Bucket names must begin and end with a letter or number.",
+        "allowed_characters": "Bucket names must be between 3 (min) and 63 (max) characters long. Bucket names can consist only of lowercase letters, numbers, periods (.), and hyphens (-). Bucket names must begin and end with a letter or number. Bucket names must not start with the prefix xn--. Bucket names must not start with the prefix sthree-. Bucket names must not start with the prefix amzn-s3-demo-. Bucket names must not end with the suffix -s3alias. Bucket names must not end with the suffix --ol-s3. Bucket names must not end with the suffix .mrap. Bucket names must not end with the suffix --x-s3. Bucket names must not end with the suffix --table-s3.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "forbidden_prefixes": ["xn--", "sthree-", "amzn-s3-demo-"],
+        "forbidden_suffixes": ["-s3alias", "--ol-s3", ".mrap", "--x-s3", "--table-s3"]
       },
-      "curation": "The S3 model's BucketName shape states no rule; the user guide does. The pattern encodes the length-free character and first/last rules; the prefixes, suffixes and IP-address form the page also forbids are not checked."
+      "curation": "The S3 model's BucketName shape states no rule; the user guide does. The pattern encodes the length-free character and first/last rules; the reserved prefixes and suffixes the page lists are forbidden_prefixes and forbidden_suffixes, because a pattern without lookahead cannot express them. The IP-address form and the -an suffix (allowed only in an account regional namespace) are not checked."
     },
     "aws_s3_bucket_analytics_configuration": {
       "vendor_type": null,
@@ -7196,9 +7200,11 @@
         "pattern": "^[a-zA-Z0-9 ._:/()#,@\\[\\]+=&;{}!$*-]+$",
         "allowed_characters": "Names are case-insensitive and must be unique within the VPC. Constraints: Up to 255 characters in length. Can't start with sg-. Valid characters: a-z, A-Z, 0-9, spaces, and ._-:/()#,@[]+=&;{}!$",
         "scope": "parent",
-        "scope_text": "Names are case-insensitive and must be unique within the VPC. Constraints: Up to 255 characters in length. Can't start with sg-. Valid characters: a-z, A-Z, 0-9, spaces, and ._-:/()#,@[]+=&;{}!$"
+        "scope_text": "Names are case-insensitive and must be unique within the VPC. Constraints: Up to 255 characters in length. Can't start with sg-. Valid characters: a-z, A-Z, 0-9, spaces, and ._-:/()#,@[]+=&;{}!$",
+        "forbidden_prefixes": ["sg-"],
+        "affixes_case_insensitive": true
       },
-      "curation": "The model's GroupName is a plain String; CreateSecurityGroup states the rule in words, which the pattern encodes. The reserved sg- prefix needs a lookahead, which the checker does not use, so it is not checked."
+      "curation": "The model's GroupName is a plain String; CreateSecurityGroup states the rule in words, which the pattern encodes. The reserved sg- prefix needs a lookahead, so it is forbidden_prefixes instead, compared ignoring case because AWS says names are case-insensitive."
     },
     "aws_securityhub_account_v2": {
       "vendor_type": null,

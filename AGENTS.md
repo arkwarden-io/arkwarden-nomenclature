@@ -52,6 +52,10 @@ and fails when the committed files differ.
 - **Patterns must not backtrack without limit.** Refactor runs them on pull-request text. The AWS
   generator refuses unanchored patterns and nested repetition; `test/patterns.test.ts` times every
   pattern of every cloud against hostile names.
+- **A reserved prefix or suffix is data, not a pattern.** When the vendor forbids a name start or end
+  (`sg-`, `internal-`, S3's `xn--`), set `forbidden_prefixes` or `forbidden_suffixes` in the curation
+  with the vendor's words in the quote (the generator checks each affix is in the quote). They are compared
+  exactly; set `affixes_case_insensitive` only when the vendor says names are case-insensitive.
 - **Patterns must run in RE2** (Go reads the same JSON): no lookarounds, back-references or `\p{…}`.
 - **Unknown is not valid.** `rules: null` and `checkName` returning `null` mean "cannot check".
   Never default a missing rule to a permissive one.
