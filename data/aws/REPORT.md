@@ -6,12 +6,12 @@ AWS publishes no abbreviations, so no entry has one.
 
 | Coverage | Types |
 | --- | ---: |
-| Resource types with a name | 1121 |
-| … named by an argument | 837 |
+| Resource types with a name | 1119 |
+| … named by an argument | 835 |
 | … named only by the `Name` tag | 284 |
-| … with AWS naming rules | 424 |
-| … with a maximum length | 389 |
-| … with a character pattern | 218 |
+| … with AWS naming rules | 422 |
+| … with a maximum length | 387 |
+| … with a character pattern | 217 |
 | … curated by hand | 182 |
 
 ## Name argument not mapped to an API model field (364)
@@ -567,7 +567,7 @@ The model's pattern accepts no ordinary name (it describes an ARN or a path), so
 
 None.
 
-## Name-like arguments that name another resource (256)
+## Name-like arguments that name another resource (258)
 
 The type's only name-like arguments name the resource it attaches to (`aws_lambda_permission.function_name`), so the type is named by its `Name` tag or not at all.
 
@@ -627,6 +627,7 @@ The type's only name-like arguments name the resource it attaches to (`aws_lambd
 - aws_codepipeline_custom_action_type (provider_name)
 - aws_cognito_identity_pool_provider_principal_tag (identity_provider_name)
 - aws_cognito_user_in_group (group_name)
+- aws_config_configuration_recorder_status (name)
 - aws_config_remediation_configuration (config_rule_name)
 - aws_customer_gateway (device_name)
 - aws_customerprofiles_profile (business_name, domain_name, first_name, last_name, middle_name)
@@ -784,6 +785,7 @@ The type's only name-like arguments name the resource it attaches to (`aws_lambd
 - aws_s3_object_copy (bucket)
 - aws_s3control_bucket_lifecycle_configuration (bucket)
 - aws_s3control_bucket_policy (bucket)
+- aws_s3control_object_lambda_access_point_policy (name)
 - aws_s3files_file_system (bucket)
 - aws_sagemaker_device (device_fleet_name)
 - aws_sagemaker_hub_content_reference (hub_content_name, hub_name)

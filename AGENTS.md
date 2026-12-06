@@ -53,6 +53,9 @@ and fails when the committed files differ.
   shapes. AWS publishes no abbreviations: never add one. A resource with no name argument is named
   by `tags.Name`, with no rules. An argument such as `function_name` is the type's own name only when
   the type's name ends with its stem; on `aws_lambda_permission` it names the function.
+  `name` is the type's own unless the type attaches to or reports on another resource (`_policy`,
+  `_association`, `_status`...) and tflint-ruleset-aws sends `name` as a shape about something else
+  (`aws_ssm_association.name` is a `DocumentARN`; the type's own is `association_name`).
 - **Patterns must not backtrack without limit.** Refactor runs them on pull-request text. The AWS
   generator refuses unanchored patterns, nested repetition and two overlapping repetitions side by
   side (`^.*\S.*$`), after writing `\s`, `\S` and `.` as explicit classes and splitting the one

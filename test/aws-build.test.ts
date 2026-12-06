@@ -147,8 +147,41 @@ describe("ownNameAttribute", () => {
     ["aws_rds_instance_state", ["identifier"], null],
     ["aws_account_region", ["region_name"], null],
     ["aws_thing", ["thing_name", "thing_identifier"], null],
+    ["aws_cognito_resource_server", ["identifier", "name"], "name"],
+    ["aws_servicecatalog_provisioned_product", ["name", "product_name"], "name"],
+    ["aws_iam_role_policy", ["name", "role"], "name"],
   ])("%s %j → %s", (type, attributes, own) => {
     expect(ownNameAttribute(type, attributes).own).toBe(own);
+  });
+
+  it.each([
+    // `name` names the document, the recorder or the access point, not the type itself.
+    ["aws_ssm_association", ["name", "association_name"], "DocumentARN", "association_name"],
+    ["aws_ssm_association", ["name"], "DocumentARN", null],
+    ["aws_config_configuration_recorder_status", ["name"], "RecorderName", null],
+    [
+      "aws_s3control_object_lambda_access_point_policy",
+      ["name"],
+      "ObjectLambdaAccessPointName",
+      null,
+    ],
+    // It is the type's own when the shape is about the type, plain, or unknown.
+    ["aws_iam_role_policy", ["name"], "policyNameType", "name"],
+    ["aws_fms_policy", ["name"], "ResourceName", "name"],
+    ["aws_ram_permission", ["name"], undefined, "name"],
+    ["aws_sagemaker_image_version", ["image_name"], "ImageName", "image_name"],
+  ])("%s %j with the shape %s → %s", (type, attributes, shape, own) => {
+    expect(ownNameAttribute(type, attributes, shape).own).toBe(own);
+  });
+
+  it("lists the other arguments as the names of other resources", () => {
+    expect(
+      ownNameAttribute(
+        "aws_ssm_association",
+        ["name", "association_name", "region"],
+        "DocumentARN",
+      ),
+    ).toEqual({ own: "association_name", others: ["name"] });
   });
 });
 

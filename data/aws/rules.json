@@ -2366,20 +2366,6 @@
         "scope_text": ""
       }
     },
-    "aws_config_configuration_recorder_status": {
-      "vendor_type": "Config Service:RecorderName",
-      "name_attribute": "name",
-      "abbreviation": null,
-      "rules": {
-        "min_length": 1,
-        "max_length": 256,
-        "length_text": "1-256",
-        "pattern": null,
-        "allowed_characters": "",
-        "scope": "other",
-        "scope_text": ""
-      }
-    },
     "aws_config_conformance_pack": {
       "vendor_type": "Config Service:ConformancePackName",
       "name_attribute": "name",
@@ -7978,20 +7964,6 @@
         "scope_text": ""
       }
     },
-    "aws_s3control_object_lambda_access_point_policy": {
-      "vendor_type": "S3 Control:ObjectLambdaAccessPointName",
-      "name_attribute": "name",
-      "abbreviation": null,
-      "rules": {
-        "min_length": 3,
-        "max_length": 45,
-        "length_text": "3-45",
-        "pattern": "^[a-z0-9]([a-z0-9\\-]*[a-z0-9])?$",
-        "allowed_characters": "Must match the regular expression `^[a-z0-9]([a-z0-9\\-]*[a-z0-9])?$` (AWS API model).",
-        "scope": "other",
-        "scope_text": ""
-      }
-    },
     "aws_s3control_storage_lens_configuration": {
       "vendor_type": null,
       "name_attribute": "tags.Name",
@@ -9097,15 +9069,15 @@
       }
     },
     "aws_ssm_association": {
-      "vendor_type": "SSM:DocumentARN",
-      "name_attribute": "name",
+      "vendor_type": "SSM:AssociationName",
+      "name_attribute": "association_name",
       "abbreviation": null,
       "rules": {
         "min_length": null,
         "max_length": null,
         "length_text": "",
-        "pattern": "^[a-zA-Z0-9_\\-.:/]{3,128}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_\\-.:/]{3,128}$` (AWS API model).",
+        "pattern": "^[a-zA-Z0-9_\\-.]{3,128}$",
+        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_\\-.]{3,128}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
