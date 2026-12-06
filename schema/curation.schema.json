@@ -35,6 +35,11 @@
           },
           "min_length": { "type": "integer", "minimum": 1 },
           "max_length": { "type": "integer", "minimum": 1 },
+          "allowed_characters": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Microsoft's characters cell with its stray first character removed; the generator refuses text that is not the cell's own words."
+          },
           "exclude_rules": { "const": true }
         }
       }

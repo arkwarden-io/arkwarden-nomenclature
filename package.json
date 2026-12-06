@@ -70,6 +70,7 @@
     "generate:azure": "node scripts/generate-azure.ts",
     "generate:aws": "node scripts/generate-aws.ts",
     "generate:google": "node scripts/generate-google.ts",
+    "generate:readme": "node scripts/generate-readme.ts",
     "lint": "biome check .",
     "lint:ci": "biome ci .",
     "lint:fix": "biome check --write .",

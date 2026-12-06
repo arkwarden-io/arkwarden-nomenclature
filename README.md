@@ -19,11 +19,13 @@ checks names against it.
 ArkWarden Refactor uses it to report names that break the vendor's rules or your convention. It is
 published separately so that anyone can use or correct it.
 
+<!-- coverage:start -->
 | Cloud | Provider | Status |
 | --- | --- | --- |
-| Azure | `hashicorp/azurerm` 5.16.0 | Available: 917 resource types, 352 with Microsoft's naming rules, 187 with an abbreviation ([report](data/azure/REPORT.md)) |
+| Azure | `hashicorp/azurerm` 5.16.0 | Available: 917 resource types, 353 with Microsoft's naming rules, 188 with an abbreviation ([report](data/azure/REPORT.md)) |
 | Google Cloud | `hashicorp/google` 8.12.0 | Available: 694 resource types, 313 with Google's naming rules, 16 with an abbreviation ([report](data/google/REPORT.md)) |
-| AWS | `hashicorp/aws` 6.75.0 | Available: 1,121 resource types, 424 with AWS's naming rules, 284 named by their `Name` tag; AWS publishes no abbreviations ([report](data/aws/REPORT.md)) |
+| AWS | `hashicorp/aws` 6.75.0 | Available: 1,119 resource types, 416 with AWS's naming rules, 284 named by their `Name` tag; AWS publishes no abbreviations ([report](data/aws/REPORT.md)) |
+<!-- coverage:end -->
 
 ## Where the data comes from
 

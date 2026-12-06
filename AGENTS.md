@@ -15,7 +15,8 @@ That mirrors CI. Coverage thresholds in `vitest.config.ts` are a ratchet: raise 
 ## The data is generated, never hand-edited
 
 `data/azure/rules.json` and `data/azure/REPORT.md` come from `pnpm generate:azure`. Change the inputs
-instead:
+instead (the coverage table in `README.md` comes from `pnpm generate:readme`, run after any
+regeneration; a test fails when it differs):
 
 - `data/azure/sources.json` pins every input to a full commit SHA and the provider to an exact version.
 - `data/azure/curation.json` holds the choices a person made. Each entry needs a `reason`, and every

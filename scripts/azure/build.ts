@@ -45,6 +45,12 @@ export interface CurationEntry {
   /** Must be a number Microsoft's length cell for this type states. */
   min_length?: number;
   max_length?: number;
+  /**
+   * Microsoft's characters cell with the one stray character its page has in front of it
+   * (a `|n` typed for a line break) taken off. The generator refuses anything else: the text
+   * must be the cell's own words minus at most the first character.
+   */
+  allowed_characters?: string;
   /** The Terraform `name` is not the Azure resource name, so Microsoft's rules do not apply to it. */
   exclude_rules?: true;
 }
@@ -227,17 +233,31 @@ export function build(inputs: Inputs): BuildResult {
         }
       }
 
+      const characters = plainText(row.charactersText);
+      const corrected = curation?.allowed_characters;
+      if (
+        corrected !== undefined &&
+        !(characters.endsWith(corrected) && characters.length - corrected.length <= 1)
+      ) {
+        errors.push(
+          `${tf}: curated allowed_characters must be Microsoft's text ("${characters}") without at most its first character`,
+        );
+      }
       rules = {
         min_length: min,
         max_length: max,
         length_text: plainText(row.lengthText),
         pattern,
-        allowed_characters: plainText(row.charactersText),
+        allowed_characters: corrected ?? characters,
         scope: normaliseScope(row.scopeText),
         scope_text: plainText(row.scopeText),
       };
-    } else if (curation?.min_length !== undefined || curation?.max_length !== undefined) {
-      errors.push(`${tf}: curated length, but Microsoft publishes no rules row for ${vendorType}`);
+    } else if (
+      curation?.min_length !== undefined ||
+      curation?.max_length !== undefined ||
+      curation?.allowed_characters !== undefined
+    ) {
+      errors.push(`${tf}: curated rules, but Microsoft publishes no rules row for ${vendorType}`);
     }
 
     const entry: ResourceEntry = {

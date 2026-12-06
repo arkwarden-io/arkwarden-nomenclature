@@ -158,8 +158,8 @@ under that licence:
 
     https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html
 
-Changes: three sentences were quoted and the rule they state was written as a
-length and a regular expression.
+Changes: eleven sentences were quoted and the rule they state was written as a
+length, a regular expression and the reserved prefixes and suffixes.
 
 --------------------------------------------------------------------------------
 tflint-ruleset-aws (MPL-2.0)
