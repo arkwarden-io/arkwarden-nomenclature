@@ -1,6 +1,6 @@
 # arkwarden-nomenclature
 
-Node **24**, pnpm **11**, TypeScript **7.0.2**, Biome, Vitest. One package, `@arkwarden/nomenclature`,
+Node **24** for development (the built package runs on Node 20 and later; Vitest needs 22.12), pnpm **11**, TypeScript **7.0.2**, Biome, Vitest. One package, `@arkwarden/nomenclature`,
 Apache-2.0, published to npm. The product is the data in `data/<cloud>/rules.json`; the TypeScript
 in `src/` only loads and checks it.
 
@@ -15,7 +15,8 @@ That mirrors CI. Coverage thresholds in `vitest.config.ts` are a ratchet: raise 
 ## The data is generated, never hand-edited
 
 `data/azure/rules.json` and `data/azure/REPORT.md` come from `pnpm generate:azure`. Change the inputs
-instead:
+instead (the coverage table in `README.md` comes from `pnpm generate:readme`, run after any
+regeneration; a test fails when it differs):
 
 - `data/azure/sources.json` pins every input to a full commit SHA and the provider to an exact version.
 - `data/azure/curation.json` holds the choices a person made. Each entry needs a `reason`, and every
@@ -53,9 +54,16 @@ and fails when the committed files differ.
   shapes. AWS publishes no abbreviations: never add one. A resource with no name argument is named
   by `tags.Name`, with no rules. An argument such as `function_name` is the type's own name only when
   the type's name ends with its stem; on `aws_lambda_permission` it names the function.
+  `name` is the type's own unless the type attaches to or reports on another resource (`_policy`,
+  `_association`, `_status`...) and tflint-ruleset-aws sends `name` as a shape about something else
+  (`aws_ssm_association.name` is a `DocumentARN`; the type's own is `association_name`).
 - **Patterns must not backtrack without limit.** Refactor runs them on pull-request text. The AWS
-  generator refuses unanchored patterns and nested repetition; `test/patterns.test.ts` times every
-  pattern of every cloud against hostile names.
+  generator refuses unanchored patterns, nested repetition and two overlapping repetitions side by
+  side (`^.*\S.*$`), after writing `\s`, `\S` and `.` as explicit classes and splitting the one
+  common ambiguous shape; `test/patterns.test.ts` checks every pattern of every cloud for the
+  side-by-side shape and times it against hostile names ending in each kind of invalid character.
+  `checkName` runs the length rules first and skips the pattern for a name over the maximum or
+  over 4096 characters.
 - **A reserved prefix or suffix is data, not a pattern.** When the vendor forbids a name start or end
   (`sg-`, `internal-`, S3's `xn--`), set `forbidden_prefixes` or `forbidden_suffixes` in the curation
   with the vendor's words in the quote (the generator checks each affix is in the quote). They are compared

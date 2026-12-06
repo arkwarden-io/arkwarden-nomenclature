@@ -4,6 +4,8 @@
 // AWS API model shape each Terraform argument is, and the AWS API models
 // themselves (Smithy JSON), whose `length` and `pattern` traits are AWS's rules.
 
+import { UNBOUNDED_LENGTH } from "../../src/check.ts";
+
 /** One `mapping "aws_x" { … }` block: argument → shape name in the imported model. */
 export interface Mapping {
   /** The model file, relative to the api-models-aws repository root. */
@@ -63,7 +65,8 @@ export function sdkId(model: Model): string | null {
  * Why a pattern cannot be used as written, or null when it can. The checker runs
  * patterns in JavaScript without the Unicode flag and Import runs them in Go
  * (RE2), so only the syntax both read the same way is kept: no Unicode classes,
- * `\u` escapes, inline flags, lookarounds, back-references or POSIX classes.
+ * `\u` escapes, inline flags, lookarounds, back-references or POSIX classes, and
+ * no `\s`, `\S` or `.`, which the two read differently (see {@link explicitClasses}).
  */
 export function unportable(pattern: string): string | null {
   if (/\\p\{|\\P\{/.test(pattern)) return "a Unicode class";
@@ -72,6 +75,11 @@ export function unportable(pattern: string): string | null {
   if (/\(\?[a-zA-Z]/.test(pattern)) return "an inline flag";
   if (/\\[1-9]/.test(pattern)) return "a back-reference";
   if (/\[:/.test(pattern)) return "a POSIX class";
+  if (
+    explicitClasses(pattern) !== pattern ||
+    /\[(?:[^\]\\]|\\[^S])*\\S/.test(pattern.replaceAll("[\\s\\S]", "").replaceAll("[\\S\\s]", ""))
+  )
+    return "`\\s`, `\\S` or `.`, which JavaScript and RE2 read differently";
   if (!pattern.startsWith("^") || topLevelAlternation(pattern))
     return "no anchor at the start of every alternative, which makes a failing match slow and the rule unclear";
   if (nestedRepetition(pattern))
@@ -81,6 +89,8 @@ export function unportable(pattern: string): string | null {
   } catch {
     return "a syntax error";
   }
+  if (adjacentRepetition(pattern))
+    return "two overlapping repetitions side by side, which take quadratic time to fail";
   return null;
 }
 /** Whether `|` appears outside every group: `^a|b$` anchors each side once, not the whole name. */
@@ -159,6 +169,237 @@ export function nestedRepetition(pattern: string): boolean {
   return false;
 }
 
+/** One element of a pattern's sequence: a character, escape, class, `.` or group, with its quantifier. */
+interface Atom {
+  source: string;
+  /** The smallest number of times it must match. */
+  min: number;
+  /** Whether it carries a quantifier at all. */
+  quantified: boolean;
+  /** Whether it can repeat without bound (`*`, `+`, `{n,}`). */
+  unbounded: boolean;
+  /** Every UTF-16 unit it can match (a group: all its parts' units together). */
+  set: Set<number>;
+  /** The alternatives of a group, each a sequence. */
+  inner?: Atom[][] | undefined;
+}
+
+const unitSets = new Map<string, Set<number>>();
+
+/** The UTF-16 units one class, escape or `.` matches, read by the engine itself. */
+function unitsOf(source: string): Set<number> {
+  const known = unitSets.get(source);
+  if (known) return known;
+  const re = new RegExp(`^(?:${source})$`);
+  const set = new Set<number>();
+  for (let c = 0; c < 0x10000; c++) if (re.test(String.fromCharCode(c))) set.add(c);
+  unitSets.set(source, set);
+  return set;
+}
+
+/** The index just past the class that opens at `i`. */
+function classEnd(pattern: string, i: number): number {
+  let j = i + 1;
+  if (pattern[j] === "^") j++;
+  if (pattern[j] === "]") j++;
+  while (j < pattern.length && pattern[j] !== "]") j += pattern[j] === "\\" ? 2 : 1;
+  return j + 1;
+}
+
+/** The index just past the group that opens at `i`. */
+function groupEnd(pattern: string, i: number): number {
+  let depth = 0;
+  for (let j = i; j < pattern.length; j++) {
+    const c = pattern[j];
+    if (c === "\\") j++;
+    else if (c === "[") j = classEnd(pattern, j) - 1;
+    else if (c === "(") depth++;
+    else if (c === ")" && --depth === 0) return j + 1;
+  }
+  return pattern.length;
+}
+
+/** The alternatives of a group's body, split on the `|` outside nested groups and classes. */
+function alternatives(body: string): string[] {
+  const out: string[] = [];
+  let from = 0;
+  for (let i = 0; i < body.length; i++) {
+    const c = body[i];
+    if (c === "\\") i++;
+    else if (c === "[") i = classEnd(body, i) - 1;
+    else if (c === "(") i = groupEnd(body, i) - 1;
+    else if (c === "|") {
+      out.push(body.slice(from, i));
+      from = i + 1;
+    }
+  }
+  out.push(body.slice(from));
+  return out;
+}
+
+/** The sequence of atoms of a pattern body, without `^` and `$`. */
+function atomsOf(body: string): Atom[] {
+  const out: Atom[] = [];
+  let i = 0;
+  while (i < body.length) {
+    const c = body[i]!;
+    let end: number;
+    let inner: Atom[][] | undefined;
+    if (c === "^" || c === "$") {
+      i++;
+      continue;
+    }
+    if (c === "\\") end = /^\\x[0-9a-fA-F]{2}/.test(body.slice(i)) ? i + 4 : i + 2;
+    else if (c === "[") end = classEnd(body, i);
+    else if (c === "(") {
+      end = groupEnd(body, i);
+      const open = /^\((?:\?:)?/.exec(body.slice(i))![0];
+      inner = alternatives(body.slice(i + open.length, end - 1)).map(atomsOf);
+    } else end = i + 1;
+    const source = body.slice(i, end);
+    let min = 1;
+    let unbounded = false;
+    let quantified = false;
+    const rest = body.slice(end);
+    const q = /^(?:([*+?])|\{(\d+)(?:(,)(\d*))?\})[?+]?/.exec(rest);
+    if (q) {
+      quantified = true;
+      end += q[0].length;
+      if (q[1] === "*") [min, unbounded] = [0, true];
+      else if (q[1] === "+") unbounded = true;
+      else if (q[1] === "?") min = 0;
+      else {
+        min = Number(q[2]);
+        unbounded = q[3] !== undefined && q[4] === "";
+      }
+    }
+    const set = inner
+      ? new Set(inner.flatMap((alt) => alt.flatMap((a) => [...a.set])))
+      : unitsOf(source);
+    out.push({ source: body.slice(i, end), min, quantified, unbounded, set, inner });
+    i = end;
+  }
+  return out;
+}
+
+const overlap = (a: Set<number>, b: Set<number>): Set<number> =>
+  new Set([...a].filter((u) => b.has(u)));
+
+/**
+ * Whether two unbounded repeats in one sequence can split a run of text between
+ * them in many ways: `X*X*`, `X+Y*` with `Y` inside `X`, or `X*Y X*` with `Y` inside
+ * `X` (`^.*\S.*$`). A failing match then tries every split, which takes quadratic
+ * time or worse. Only what lies between the two matters: an optional part never
+ * separates them, and a required part separates them unless it can match a unit
+ * both repeats match.
+ */
+function ambiguousSequence(atoms: Atom[]): boolean {
+  for (let i = 0; i < atoms.length; i++) {
+    const a = atoms[i]!;
+    if (a.inner?.some(ambiguousSequence)) return true;
+    if (!a.unbounded) continue;
+    for (let j = i + 1; j < atoms.length; j++) {
+      const b = atoms[j]!;
+      if (b.unbounded) {
+        const shared = overlap(a.set, b.set);
+        if (
+          shared.size > 0 &&
+          atoms.slice(i + 1, j).every((m) => m.min === 0 || overlap(m.set, shared).size > 0)
+        )
+          return true;
+      }
+      // A required part that cannot match what `a` matches ends the search.
+      if (b.min > 0 && overlap(b.set, a.set).size === 0) break;
+    }
+  }
+  return false;
+}
+
+/** Whether a pattern repeats two overlapping parts next to each other (see {@link ambiguousSequence}). */
+export function adjacentRepetition(pattern: string): boolean {
+  return alternatives(pattern).some((alt) => ambiguousSequence(atomsOf(alt)));
+}
+
+/** The class of every unit, which JavaScript and RE2 read alike. */
+const ANYTHING = /^\[(?:\\s\\S|\\S\\s)\]$/;
+
+/** Whitespace as RE2 reads `\s`; JavaScript's `\s` also takes U+000B, U+00A0, U+2028 and more. */
+const SPACE = " \\t\\n\\r\\f";
+
+/**
+ * The pattern with `\s`, `\S` and `.` written as the explicit classes RE2 means by them
+ * (`[ \t\n\r\f]`, `[^ \t\n\r\f]`, `[^\n]`). JavaScript and Go read those three differently
+ * (U+000B, U+2028 and U+2029 above all), so the committed pattern says what Go does and
+ * the checker agrees with it. `\S` inside a class cannot be spelled out and stays for
+ * {@link unportable} to refuse.
+ */
+export function explicitClasses(pattern: string): string {
+  let out = "";
+  for (let i = 0; i < pattern.length; i++) {
+    const c = pattern[i]!;
+    if (c === "\\") {
+      const next = pattern[i + 1];
+      out += next === "s" ? `[${SPACE}]` : next === "S" ? `[^${SPACE}]` : `\\${next ?? ""}`;
+      i++;
+    } else if (c === "[") {
+      const end = classEnd(pattern, i);
+      const whole = pattern.slice(i, end);
+      // `[\s\S]` is every unit in both engines: the usual way to say "anything, newlines too".
+      out += ANYTHING.test(whole)
+        ? whole
+        : whole.replace(/\\\\|\\s/g, (m) => (m === "\\s" ? SPACE : m));
+      i = end - 1;
+    } else out += c === "." ? "[^\\n]" : c;
+  }
+  return out;
+}
+
+/** A unit as it is written in a class: the escapes RE2 and JavaScript share, else `\xNN`. */
+const spelled = (u: number): string =>
+  u === 0x20
+    ? " "
+    : u === 0x09
+      ? "\\t"
+      : u === 0x0a
+        ? "\\n"
+        : u === 0x0d
+          ? "\\r"
+          : u === 0x0c
+            ? "\\f"
+            : `\\x${u.toString(16).padStart(2, "0")}`;
+
+/**
+ * `^A*B A*$` with `B` inside `A` takes quadratic time to fail, and says the same as
+ * `^[A without B]*B A*$`, which reads the text once. Rewrites that one shape (what
+ * AWS writes for "has a character that is not a space") when the units left over are few
+ * and below U+0100; any other pattern comes back as it was.
+ */
+export function disambiguate(pattern: string): string {
+  // Only a pattern of plain classes and groups: a lookaround or flag is for `unportable` to refuse.
+  const m = /^\^(.+)\$$/.exec(pattern);
+  if (!m || /\(\?[^:]/.test(pattern)) return pattern;
+  let atoms: Atom[];
+  try {
+    atoms = atomsOf(m[1]!);
+  } catch {
+    return pattern;
+  }
+  const [first, middle, last] = atoms;
+  if (atoms.length !== 3 || !first || !middle || !last) return pattern;
+  if (first.inner || middle.inner || middle.quantified || first.source !== last.source)
+    return pattern;
+  if (first.min !== 0 || !first.unbounded || !first.source.endsWith("*")) return pattern;
+  if ([...middle.set].some((u) => !first.set.has(u))) return pattern;
+  const body = first.source.slice(0, -1);
+  // The space first, as people write whitespace.
+  const rest = [...first.set]
+    .filter((u) => !middle.set.has(u))
+    .sort((a, b) => (a === 0x20 ? -1 : b === 0x20 ? 1 : a - b));
+  if (rest.length === 0) return `^${body}+$`;
+  if (rest.length > 16 || rest.some((u) => u > 0xff)) return pattern;
+  return `^[${rest.map(spelled).join("")}]*${middle.source}${first.source}$`;
+}
+
 /** AWS's length and pattern for a string shape, with what was dropped and why. */
 export interface ShapeRules {
   min: number | null;
@@ -166,21 +407,34 @@ export interface ShapeRules {
   pattern: string | null;
   /** Why the model's pattern was not kept, when it was not. */
   dropped: string | null;
+  /** True when `pattern` is the model's pattern written another way (see {@link explicitClasses}). */
+  rewritten: boolean;
 }
 
 export function shapeRules(shape: Shape): ShapeRules | null {
   const length = shape.traits?.["smithy.api#length"] as { min?: number; max?: number } | undefined;
   const raw = shape.traits?.["smithy.api#pattern"] as string | undefined;
   if (!length && raw === undefined) return null;
-  const why = raw === undefined ? null : unportable(raw);
+  // Written as RE2 reads it, and with its one common ambiguity removed, before it is judged.
+  const written = raw === undefined ? undefined : disambiguate(explicitClasses(raw));
+  const why = written === undefined ? null : unportable(written);
   return {
     // A minimum of 0 states no minimum a name can break.
     min: length?.min ? length.min : null,
-    max: length?.max ?? null,
-    pattern: raw !== undefined && why === null ? raw : null,
+    // A bound of the API's integer type (Redshift's 2147483647) is no rule about names.
+    max: length?.max !== undefined && length.max < UNBOUNDED_LENGTH ? length.max : null,
+    pattern: written !== undefined && why === null ? written : null,
     dropped: why,
+    rewritten: written !== undefined && why === null && written !== raw,
   };
 }
+
+/**
+ * Markdown emphasis in documentation (`*word*`, `**word**`): a pair of asterisks that
+ * wrap text, with space or punctuation outside them. A lone `*` is a character the
+ * documentation quotes (`{}!$*`, `an asterisk (*)`) and stays.
+ */
+const EMPHASIS = /(^|[\s(])(\*{1,2})(?=\S)([^*]*?\S)\2(?=$|[\s).,;:])/g;
 
 /** Documentation as plain words: AWS writes it as HTML. */
 export const docText = (html: string): string =>
@@ -194,7 +448,8 @@ export const docText = (html: string): string =>
     .replace(/&#39;|&apos;/g, "'")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
-    .replace(/[`*]/g, "")
+    .replace(/`/g, "")
+    .replace(EMPHASIS, "$1$3")
     .replace(/\s+/g, " ")
     .trim();
 

@@ -166,6 +166,30 @@ describe("build", () => {
     expect(resources.azurerm_storage_account?.rules).toBeNull();
   });
 
+  it("takes a curated characters text that is Microsoft's own minus a stray first character", () => {
+    const { resources } = build(
+      inputs({
+        nameRules: [
+          {
+            armType: "Microsoft.Storage/storageAccounts",
+            scopeText: "global",
+            lengthText: "3-24",
+            charactersText: "nLowercase letters and numbers.",
+          },
+        ],
+        curation: {
+          azurerm_storage_account: {
+            reason: "a stray n in the page",
+            allowed_characters: "Lowercase letters and numbers.",
+          },
+        },
+      }),
+    );
+    expect(resources.azurerm_storage_account?.rules?.allowed_characters).toBe(
+      "Lowercase letters and numbers.",
+    );
+  });
+
   it.each([
     [
       { azurerm_nope: { reason: "stale entry", abbreviation_row: "Storage account" } },
@@ -180,6 +204,11 @@ describe("build", () => {
       /not a number Microsoft states/,
     ],
     [{ azurerm_thing: { reason: "no rules row", max_length: 10 } }, /no rules row/],
+    [{ azurerm_thing: { reason: "no rules row", allowed_characters: "Letters." } }, /no rules row/],
+    [
+      { azurerm_storage_account: { reason: "reworded text", allowed_characters: "Only letters." } },
+      /without at most its first character/,
+    ],
     [
       {
         azurerm_storage_account: {

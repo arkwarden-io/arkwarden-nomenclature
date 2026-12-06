@@ -109,31 +109,54 @@ const numbersIn = (text: string): number[] => (text.match(/\d+/g) ?? []).map(Num
  * `function_name` or `bucket` whose stem the type's name ends with
  * (`aws_lambda_function`). The same argument on another type
  * (`aws_lambda_permission.function_name`) names the resource it attaches to.
+ *
+ * `name` has no stem to compare, so it is the type's own unless the type attaches to,
+ * or reports on, another resource and `nameShape`, the model shape tflint-ruleset-aws
+ * sends `name` as, is not about this type: `aws_ssm_association.name` is a
+ * `DocumentARN`, `aws_config_configuration_recorder_status.name` a `RecorderName`. A type
+ * that has an argument of its own stem (`association_name`) names itself by that.
  */
 export function ownNameAttribute(
   type: string,
   attributes: string[],
+  nameShape?: string,
 ): { own: string | null; others: string[] } {
-  if (attributes.includes("name")) return { own: "name", others: [] };
   const candidates = attributes.filter(
     (a) => /(?:^|_)(?:name|identifier)$|^bucket$/.test(a) && a !== "region_name",
   );
+  const stem = (a: string): string => a.replace(/_?(?:name|identifier)$/, "");
+  const stemmed = candidates.filter((a) => {
+    const s = stem(a);
+    return a !== "name" && (s === "" || new RegExp(`_${s}(?:_version|_definition)?$`).test(type));
+  });
+  const result = (own: string | null): { own: string | null; others: string[] } => ({
+    own,
+    others: candidates.filter((a) => a !== own),
+  });
+  const own = stemmed.length === 1 ? stemmed[0]! : null;
+  if (attributes.includes("name")) {
+    if (!ATTACHES.test(type) || namesTheType(type, nameShape)) return result("name");
+    // `name` names the resource this type attaches to; an argument of its own stem names the type.
+    return result(own);
+  }
   // A type that attaches to, or changes the state of, another resource names that resource.
   if (ATTACHES.test(type)) return { own: null, others: candidates };
-  const stem = (a: string): string => a.replace(/_?(?:name|identifier)$/, "");
-  const own = candidates.filter((a) => {
-    const s = stem(a);
-    return s === "" || new RegExp(`_${s}(?:_version|_definition)?$`).test(type);
-  });
-  return {
-    own: own.length === 1 ? own[0]! : null,
-    others: candidates.filter((a) => !own.includes(a) || own.length > 1),
-  };
+  return result(own);
 }
 
-/** Type suffixes of resources that attach to another resource rather than create one. */
+/** Type suffixes of resources that attach to another resource, or report on one, rather than create one. */
 const ATTACHES =
-  /_(?:policy|peering|state|attachment|association|permission|in_group|membership|assignment)$/;
+  /_(?:policy|peering|state|status|attachment|association|permission|in_group|membership|assignment)$/;
+
+/**
+ * Whether the shape an attaching type's `name` is sent as is about the type itself: it
+ * has the type's last word (`PolicyName` for `aws_iam_role_policy`), is a plain
+ * resource name, or is not known (a curated or unmapped type keeps its `name`).
+ */
+function namesTheType(type: string, shape: string | undefined): boolean {
+  if (shape === undefined || /^(?:Resource)?Name$|^(?:__)?[Ss]tring\d*$/.test(shape)) return true;
+  return shape.toLowerCase().includes(type.slice(type.lastIndexOf("_") + 1));
+}
 
 function lengthText(min: number | null, max: number | null): string {
   if (min !== null && max !== null) return `${min}-${max}`;
@@ -158,6 +181,10 @@ function shapeNameRules(
   const parsed = shapeRules(shape);
   if (!parsed) return null;
   const raw = shape.traits?.["smithy.api#pattern"] as string | undefined;
+  // The model's own pattern, when it is written here as explicit classes or without a quadratic split.
+  const rewritten = parsed.rewritten
+    ? ` The model writes it \`${raw}\`; this matches the same names and reads the same in JavaScript and Go.`
+    : "";
   const from = origin ? ` (AWS API model shape \`${origin}\`)` : " (AWS API model)";
   let pattern = parsed.pattern;
   let words = "";
@@ -175,7 +202,7 @@ function shapeNameRules(
       words = `The AWS API model's pattern \`${pattern}\` rejects plain names, so it is not checked.`;
       pattern = null;
     } else {
-      words = `Must match the regular expression \`${pattern}\`${from}.`;
+      words = `Must match the regular expression \`${pattern}\`${from}.${rewritten}`;
     }
   }
   // The words always name the shape a member's rule was read from.
@@ -235,7 +262,9 @@ export function build(inputs: Inputs): BuildResult {
         errors.push(`${tf}: curated name_attribute ${curation.name_attribute} is not an argument`);
       nameAttribute = curation.name_attribute;
     } else {
-      const { own, others } = ownNameAttribute(tf, attributes);
+      const nameShape = inputs.mappings[tf]?.find((m) => m.attributes.name !== undefined)
+        ?.attributes.name;
+      const { own, others } = ownNameAttribute(tf, attributes, nameShape);
       if (others.length > 0 && !own) report.parentName.push(`${tf} (${others.join(", ")})`);
       nameAttribute = own ?? (attributes.includes("tags") ? NAME_TAG : null);
     }

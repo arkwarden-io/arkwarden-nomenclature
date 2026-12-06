@@ -141,8 +141,9 @@ whose NOTICE reads:
     Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 
 Changes: each pattern was kept only where JavaScript and RE2 read it the same
-way and it cannot backtrack without limit; documentation was reduced to plain
-words.
+way and it cannot backtrack without limit (whitespace and any-character escapes
+written out as explicit classes, and one ambiguous shape reordered); documentation
+was reduced to plain words.
 
 --------------------------------------------------------------------------------
 Amazon S3 User Guide (CC BY-SA 4.0)
@@ -157,8 +158,8 @@ under that licence:
 
     https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html
 
-Changes: three sentences were quoted and the rule they state was written as a
-length and a regular expression.
+Changes: eleven sentences were quoted and the rule they state was written as a
+length, a regular expression and the reserved prefixes and suffixes.
 
 --------------------------------------------------------------------------------
 tflint-ruleset-aws (MPL-2.0)

@@ -1,6 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 import { describe, expect, it } from "vitest";
-import { abbreviationFor, checkName, conditionHolds } from "./check.ts";
+import {
+  abbreviationFor,
+  checkName,
+  conditionHolds,
+  MAX_PATTERN_INPUT,
+  UNBOUNDED_LENGTH,
+} from "./check.ts";
 import type { ResourceEntry } from "./types.ts";
 
 const storage: ResourceEntry = {
@@ -25,10 +31,11 @@ describe("checkName", () => {
 
   it("reports every broken rule", () => {
     expect(checkName(storage, "St")!.map((v) => v.code)).toEqual(["too_short", "characters"]);
+    // A name over the maximum is not run through the pattern.
     expect(checkName(storage, "st-app-production-westeurope-001")!.map((v) => v.code)).toEqual([
       "too_long",
-      "characters",
     ]);
+    expect(checkName(storage, "St-")!.map((v) => v.code)).toEqual(["characters"]);
   });
 
   it("counts characters, not UTF-16 code units", () => {
@@ -46,9 +53,108 @@ describe("checkName", () => {
   it("checks only the parts of the rules that are known", () => {
     const entry: ResourceEntry = {
       ...storage,
-      rules: { ...storage.rules!, min_length: null, max_length: null, pattern: null },
+      rules: { ...storage.rules!, min_length: 1, max_length: null, pattern: null },
     };
     expect(checkName(entry, "ANY thing")).toEqual([]);
+    expect(checkName(entry, "")!.map((v) => v.code)).toEqual(["too_short"]);
+  });
+
+  it("returns null when the rules state nothing a name can be checked against", () => {
+    // Words only: the entry carries a scope or a description, no length, pattern or affix.
+    const words: ResourceEntry = {
+      ...storage,
+      rules: {
+        ...storage.rules!,
+        min_length: null,
+        max_length: null,
+        pattern: null,
+        allowed_characters: "Letters, then anything.",
+      },
+    };
+    expect(checkName(words, "ANY thing")).toBeNull();
+    expect(
+      checkName({ ...words, rules: { ...words.rules!, forbidden_prefixes: [] } }, "x"),
+    ).toBeNull();
+  });
+
+  it("reads a maximum at the 32-bit limit as no maximum", () => {
+    const only: ResourceEntry = {
+      ...storage,
+      rules: {
+        ...storage.rules!,
+        min_length: null,
+        max_length: UNBOUNDED_LENGTH,
+        pattern: null,
+      },
+    };
+    expect(checkName(only, "anything")).toBeNull();
+    expect(
+      checkName({ ...only, rules: { ...only.rules!, max_length: UNBOUNDED_LENGTH + 1 } }, "x"),
+    ).toBeNull();
+    // Beside a rule that does count, it adds nothing and takes nothing away.
+    const withPattern: ResourceEntry = { ...only, rules: { ...only.rules!, pattern: "^[a-z]+$" } };
+    expect(checkName(withPattern, "abc")).toEqual([]);
+    expect(checkName(withPattern, "ABC")!.map((v) => v.code)).toEqual(["characters"]);
+    // One below it is a rule.
+    const below: ResourceEntry = {
+      ...only,
+      rules: { ...only.rules!, max_length: UNBOUNDED_LENGTH - 1 },
+    };
+    expect(checkName(below, "anything")).toEqual([]);
+  });
+
+  it("counts a reserved affix alone as a rule", () => {
+    const entry: ResourceEntry = {
+      ...storage,
+      rules: {
+        ...storage.rules!,
+        min_length: null,
+        max_length: null,
+        pattern: null,
+        forbidden_suffixes: ["-x"],
+      },
+    };
+    expect(checkName(entry, "a-x")!.map((v) => v.code)).toEqual(["reserved"]);
+    expect(checkName(entry, "a")).toEqual([]);
+  });
+});
+
+describe("checkName on hostile input", () => {
+  const quadratic: ResourceEntry = {
+    ...storage,
+    rules: {
+      ...storage.rules!,
+      min_length: null,
+      max_length: null,
+      pattern: "^.*a.*$",
+    },
+  };
+
+  it("does not run the pattern on a name over the maximum", () => {
+    const entry: ResourceEntry = { ...quadratic, rules: { ...quadratic.rules!, max_length: 10 } };
+    const start = performance.now();
+    const found = checkName(entry, `${"b".repeat(60000)}\n`);
+    expect(performance.now() - start).toBeLessThan(250);
+    expect(found!.map((v) => v.code)).toEqual(["too_long"]);
+  });
+
+  it("does not run the pattern on a name over the cap, and says it could not tell", () => {
+    const start = performance.now();
+    expect(checkName(quadratic, `${"b".repeat(MAX_PATTERN_INPUT + 1)}\n`)).toBeNull();
+    expect(performance.now() - start).toBeLessThan(250);
+    expect(checkName(quadratic, "b".repeat(MAX_PATTERN_INPUT))!.map((v) => v.code)).toEqual([
+      "characters",
+    ]);
+  });
+
+  it("still reports what it can see of a name over the cap", () => {
+    const entry: ResourceEntry = {
+      ...quadratic,
+      rules: { ...quadratic.rules!, forbidden_suffixes: ["!"] },
+    };
+    expect(checkName(entry, `${"b".repeat(MAX_PATTERN_INPUT + 1)}!`)!.map((v) => v.code)).toEqual([
+      "reserved",
+    ]);
   });
 });
 
