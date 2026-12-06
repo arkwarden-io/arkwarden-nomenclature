@@ -429,6 +429,13 @@ export function shapeRules(shape: Shape): ShapeRules | null {
   };
 }
 
+/**
+ * Markdown emphasis in documentation (`*word*`, `**word**`): a pair of asterisks that
+ * wrap text, with space or punctuation outside them. A lone `*` is a character the
+ * documentation quotes (`{}!$*`, `an asterisk (*)`) and stays.
+ */
+const EMPHASIS = /(^|[\s(])(\*{1,2})(?=\S)([^*]*?\S)\2(?=$|[\s).,;:])/g;
+
 /** Documentation as plain words: AWS writes it as HTML. */
 export const docText = (html: string): string =>
   html
@@ -441,7 +448,8 @@ export const docText = (html: string): string =>
     .replace(/&#39;|&apos;/g, "'")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
-    .replace(/[`*]/g, "")
+    .replace(/`/g, "")
+    .replace(EMPHASIS, "$1$3")
     .replace(/\s+/g, " ")
     .trim();
 

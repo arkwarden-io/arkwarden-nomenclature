@@ -134,6 +134,26 @@ describe("model lookups", () => {
   });
 });
 
+describe("docText asterisks", () => {
+  it("keeps an asterisk the documentation quotes", () => {
+    expect(docText("<p>Valid characters: a-z, and ._-:/()#,@[]+=&;{}!$*</p>")).toBe(
+      "Valid characters: a-z, and ._-:/()#,@[]+=&;{}!$*",
+    );
+    expect(docText("<p>Use an asterisk (*) to make a wildcard, as in *.example.com.</p>")).toBe(
+      "Use an asterisk (*) to make a wildcard, as in *.example.com.",
+    );
+    expect(docText("<p>Matches <code>[a-z]*</code> and <code>[0-9]*</code></p>")).toBe(
+      "Matches [a-z]* and [0-9]*",
+    );
+  });
+
+  it("drops markdown emphasis and code marks", () => {
+    expect(docText("Names are **case-insensitive** and *must* be `unique`, (*really*).")).toBe(
+      "Names are case-insensitive and must be unique, (really).",
+    );
+  });
+});
+
 describe("unportable", () => {
   it.each([
     ["^[\\p{L}]+$", "a Unicode class"],
