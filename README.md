@@ -227,3 +227,7 @@ the Azure Verified Modules naming utility (MIT), aztft (MPL-2.0), the Google Clo
 (CC BY 4.0), Google's API discovery documents as published in google-api-go-client (BSD-3-Clause)
 terraform-provider-google (MPL-2.0), AWS's API models (Apache-2.0), the Amazon S3 User Guide
 (CC BY-SA 4.0, for the quoted bucket rule) and tflint-ruleset-aws (MPL-2.0), attributed in [NOTICE](NOTICE).
+
+## Trade marks
+
+ArkWarden™ is a trade mark of ArkWarden Ltd. Terraform is a trademark of HashiCorp, Inc. AWS is a trademark of Amazon.com, Inc. or its affiliates. Azure is a trademark of Microsoft Corporation. Google Cloud is a trademark of Google LLC. Other names are trademarks of their owners. ArkWarden is not affiliated with, endorsed by or sponsored by any of them; their names are used only to say what the software works with.
