@@ -175,7 +175,7 @@
     "aws_db_parameter_group": {
       "reason": "The model's DBParameterGroupName is a plain String; CreateDBParameterGroup states the rule in words, which the pattern encodes: a letter first, then letters, numbers or single hyphens, never a hyphen last.",
       "rules": {
-        "quote": "Must be 1 to 255 letters, numbers, or hyphens. First character must be a letter Can't end with a hyphen or contain two consecutive hyphens",
+        "quote": "Must be 1 to 255 letters, numbers, or hyphens. First character must be a letter. Can't end with a hyphen or contain two consecutive hyphens",
         "member": "com.amazonaws.rds#CreateDBParameterGroupMessage$DBParameterGroupName",
         "min_length": 1,
         "max_length": 255,
@@ -185,7 +185,7 @@
     "aws_db_option_group": {
       "reason": "The model's OptionGroupName is a plain String; CreateOptionGroup states the rule in words, which the pattern encodes: a letter first, then letters, numbers or single hyphens, never a hyphen last.",
       "rules": {
-        "quote": "Must be 1 to 255 letters, numbers, or hyphens First character must be a letter Can't end with a hyphen or contain two consecutive hyphens",
+        "quote": "Must be 1 to 255 letters, numbers, or hyphens. First character must be a letter. Can't end with a hyphen or contain two consecutive hyphens",
         "member": "com.amazonaws.rds#CreateOptionGroupMessage$OptionGroupName",
         "min_length": 1,
         "max_length": 255,
@@ -195,7 +195,7 @@
     "aws_db_snapshot": {
       "reason": "The model's DBSnapshotIdentifier is a plain String; CreateDBSnapshot states the rule in words, which the pattern encodes.",
       "rules": {
-        "quote": "Must contain from 1 to 255 letters, numbers, or hyphens First character must be a letter Can't end with a hyphen or contain two consecutive hyphens",
+        "quote": "Must contain from 1 to 255 letters, numbers, or hyphens. First character must be a letter. Can't end with a hyphen or contain two consecutive hyphens",
         "member": "com.amazonaws.rds#CreateDBSnapshotMessage$DBSnapshotIdentifier",
         "min_length": 1,
         "max_length": 255,
@@ -292,7 +292,7 @@
     "aws_neptune_parameter_group": {
       "reason": "The model's DBParameterGroupName is a plain String; Neptune's CreateDBParameterGroup states the rule in words, which the pattern encodes.",
       "rules": {
-        "quote": "Must be 1 to 255 letters, numbers, or hyphens. First character must be a letter Cannot end with a hyphen or contain two consecutive hyphens",
+        "quote": "Must be 1 to 255 letters, numbers, or hyphens. First character must be a letter. Cannot end with a hyphen or contain two consecutive hyphens",
         "member": "com.amazonaws.neptune#CreateDBParameterGroupMessage$DBParameterGroupName",
         "min_length": 1,
         "max_length": 255,
@@ -1256,7 +1256,7 @@
     "aws_cloudtrail": {
       "reason": "The model's trail Name is a plain String; CreateTrail states the rule in words, which the pattern encodes: letters, numbers, periods, underscores and dashes, starting and ending with a letter or number, with no two separators in a row. The rule that a name must not be in IP address format is not checked.",
       "rules": {
-        "quote": "Contain only ASCII letters (a-z, A-Z), numbers (0-9), periods (.), underscores (_), or dashes (-) Start with a letter or number, and end with a letter or number Be between 3 and 128 characters Have no adjacent periods, underscores or dashes. Names like my-_namespace and my--namespace are not valid.",
+        "quote": "Contain only ASCII letters (a-z, A-Z), numbers (0-9), periods (.), underscores (_), or dashes (-). Start with a letter or number, and end with a letter or number. Be between 3 and 128 characters. Have no adjacent periods, underscores or dashes. Names like my-_namespace and my--namespace are not valid.",
         "member": "com.amazonaws.cloudtrail#CreateTrailRequest$Name",
         "min_length": 3,
         "max_length": 128,

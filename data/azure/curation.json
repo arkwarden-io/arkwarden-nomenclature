@@ -3,7 +3,7 @@
   "resources": {
     "azurerm_container_app": {
       "reason": "Microsoft's table row for containerApps has a stray n in front of the characters (`|nLowercase letters`, a typed line break); the words are otherwise Microsoft's.",
-      "allowed_characters": "Lowercase letters, numbers, and hyphens Start with a letter and end with alphanumeric."
+      "allowed_characters": "Lowercase letters, numbers, and hyphens. Start with a letter and end with alphanumeric."
     },
     "azurerm_resource_group": {
       "reason": "aztft writes the type with its subscription scope (Microsoft.Resources/subscriptions/resourceGroups); Microsoft's pages list it as Microsoft.Resources/resourceGroups.",
