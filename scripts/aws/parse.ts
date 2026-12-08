@@ -436,12 +436,18 @@ export function shapeRules(shape: Shape): ShapeRules | null {
  */
 const EMPHASIS = /(^|[\s(])(\*{1,2})(?=\S)([^*]*?\S)\2(?=$|[\s).,;:])/g;
 
-/** Documentation as plain words: AWS writes it as HTML. */
+const BREAK = "\u0000";
+
+/**
+ * Documentation as plain words: AWS writes it as HTML. Inline tags sit inside sentences
+ * (`hyphens (<code>-</code>)`); any other tag (`<p>`, `<li>`, `<br>`) separates them, and the
+ * text before it gets a full stop unless it already ends in `. ! ? : ;`, so one list item
+ * never runs into the next.
+ */
 export const docText = (html: string): string =>
   html
-    // Inline tags sit inside sentences (`hyphens (<code>-</code>)`); others separate them.
     .replace(/<\/?(?:code|i|b|em|strong|a|span|sup|sub|var)\b[^>]*>/g, "")
-    .replace(/<[^>]+>/g, " ")
+    .replace(/<[^>]+>/g, ` ${BREAK} `)
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
@@ -451,7 +457,12 @@ export const docText = (html: string): string =>
     .replace(/`/g, "")
     .replace(EMPHASIS, "$1$3")
     .replace(/\s+/g, " ")
-    .trim();
+    .split(BREAK)
+    .map((fragment) => fragment.trim())
+    .filter((fragment) => fragment !== "")
+    .reduce((text, fragment) => (text === "" ? fragment : `${endSentence(text)} ${fragment}`), "");
+
+const endSentence = (text: string): string => (/[.!?:;]$/.test(text) ? text : `${text}.`);
 
 /**
  * A structure member by its Smithy ID (`com.amazonaws.sqs#CreateQueueRequest$QueueName`),

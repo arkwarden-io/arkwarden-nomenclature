@@ -115,16 +115,27 @@ export function parseNameRules(markdown: string): NameRuleRow[] {
   return rows;
 }
 
-/** Turns the page's inline Markdown into plain text a finding can quote. */
+const BREAK = "\u0000";
+
+/**
+ * Turns the page's inline Markdown into plain text a finding can quote. A line break in a
+ * table cell (`<br>`, `<br><br>`) separates sentences: the fragment before it gets a full
+ * stop unless it already ends in `. ! ? : ;`, so the text never runs one sentence into the next.
+ */
 export function plainText(markdown: string): string {
   return markdown
-    .replace(/<br\s*\/?>(\s*<br\s*\/?>)*/gi, " ")
+    .replace(/<br\s*\/?>(\s*<br\s*\/?>)*/gi, BREAK)
     .replace(/\*\*([^*]+)\*\*/g, "$1")
     .replace(/`([^`]+)`/g, "$1")
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .replace(/\s+/g, " ")
-    .trim();
+    .split(BREAK)
+    .map((fragment) => fragment.trim())
+    .filter((fragment) => fragment !== "")
+    .reduce((text, fragment) => (text === "" ? fragment : `${endSentence(text)} ${fragment}`), "");
 }
+
+const endSentence = (text: string): string => (/[.!?:;]$/.test(text) ? text : `${text}.`);
 
 /** Reads "3-24" and "1-80" style lengths; anything richer is left to curation. */
 export function parseLength(text: string): { min: number; max: number } | null {

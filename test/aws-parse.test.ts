@@ -130,7 +130,17 @@ describe("model lookups", () => {
       docText(
         "<p>hyphens (<code>-</code>) &amp; <b>dots</b></p><p>Next&nbsp;one &quot;x&quot; &#39;y&#39; &lt;z&gt;</p>",
       ),
-    ).toBe("hyphens (-) & dots Next one \"x\" 'y' <z>");
+    ).toBe("hyphens (-) & dots. Next one \"x\" 'y' <z>");
+  });
+
+  it("turns a block break into a sentence break", () => {
+    expect(
+      docText(
+        "<ul><li><p>Must be 1 to 255 letters</p></li><li><p>First character must be a letter.</p></li><li>Starts with:<br/>a-z</li></ul>",
+      ),
+    ).toBe("Must be 1 to 255 letters. First character must be a letter. Starts with: a-z");
+    // Inline tags never break; breaks at the edges add nothing.
+    expect(docText("<p>Use <code>a</code> or <i>b</i></p>")).toBe("Use a or b");
   });
 });
 

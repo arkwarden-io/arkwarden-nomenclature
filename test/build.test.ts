@@ -139,7 +139,7 @@ describe("build", () => {
     expect(resources.azurerm_linux_virtual_machine?.rules).toMatchObject({
       min_length: null,
       max_length: null,
-      length_text: "1-15 (Windows) 1-64 (Linux)",
+      length_text: "1-15 (Windows). 1-64 (Linux)",
     });
     expect(report.unparsedLength).toHaveLength(1);
   });

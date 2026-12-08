@@ -20,11 +20,11 @@ None.
 
 Microsoft states the length in words. The entry keeps `length_text` and no minimum or maximum, unless `curation.json` sets them.
 
-- azurerm_dns_zone: "1-63 characters 2 to 34 labels Each label is a set of characters separated by a period. For example, contoso.com has two labels."
+- azurerm_dns_zone: "1-63 characters. 2 to 34 labels. Each label is a set of characters separated by a period. For example, contoso.com has two labels."
 - azurerm_gallery_application_version: "32-bit integer"
-- azurerm_kubernetes_cluster_node_pool: "1-12 for Linux 1-6 for Windows"
+- azurerm_kubernetes_cluster_node_pool: "1-12 for Linux. 1-6 for Windows"
 - azurerm_maps_account: "1-98 (for resource group name and account name)"
-- azurerm_private_dns_zone: "1-63 characters 2 to 34 labels Each label is a set of characters separated by a period. For example, contoso.com has two labels."
+- azurerm_private_dns_zone: "1-63 characters. 2 to 34 labels. Each label is a set of characters separated by a period. For example, contoso.com has two labels."
 - azurerm_shared_image_version: "32-bit integer"
 
 ## AVM disagrees with Microsoft on the length

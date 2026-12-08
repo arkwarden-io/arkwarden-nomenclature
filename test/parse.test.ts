@@ -100,7 +100,24 @@ describe("text helpers", () => {
   it("flattens inline Markdown", () => {
     expect(
       plainText("Alphanumerics<br><br>Start with **a letter**. See `x` [docs](https://x)"),
-    ).toBe("Alphanumerics Start with a letter. See x docs");
+    ).toBe("Alphanumerics. Start with a letter. See x docs");
+  });
+
+  it("turns a line break into a sentence break", () => {
+    expect(plainText("Alphanumerics, underscores, and hyphens<br><br>Start with a letter.")).toBe(
+      "Alphanumerics, underscores, and hyphens. Start with a letter.",
+    );
+    expect(plainText("Lowercase letters and numbers<br>Start with a lowercase letter")).toBe(
+      "Lowercase letters and numbers. Start with a lowercase letter",
+    );
+    // A fragment that already ends a sentence or introduces a list keeps its own mark.
+    for (const mark of [".", "!", "?", ":", ";"]) {
+      expect(plainText(`One${mark}<br />Two`)).toBe(`One${mark} Two`);
+    }
+    expect(plainText("1-15 (Windows)<br>1-64 (Linux)")).toBe("1-15 (Windows). 1-64 (Linux)");
+    // Breaks at the edges and empty fragments add nothing.
+    expect(plainText("<br>Only one<br><br>")).toBe("Only one");
+    expect(plainText("**A**<br>[B](https://x)<br>C.")).toBe("A. B. C.");
   });
 
   it("reads only plain ranges as lengths", () => {
