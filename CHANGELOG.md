@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.6](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/nomenclature-v0.1.5...nomenclature-v0.1.6) (2026-12-08)
+
+
+### Bug Fixes
+
+* keep the sentence break where vendor rule text has a line break ([#21](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/21)) ([976879c](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/976879c1b1eb42c5379229bac539a8381c3f99d9acdeb22077a19c3301dedc85))
+
+
+### Documentation
+
+* add a trade marks section to the README ([#19](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/19)) ([8c566f0](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/8c566f00fdae7b0881ad8e9d5717c23b3f700d975ea65f8888181dc0bbad3a16))
+
 ## [0.1.5](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/nomenclature-v0.1.4...nomenclature-v0.1.5) (2026-12-06)
 
 
