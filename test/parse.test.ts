@@ -67,6 +67,13 @@ describe("parseAbbreviations", () => {
   it("refuses a page with no rows", () => {
     expect(() => parseAbbreviations("# Nothing here")).toThrow(/no abbreviation rows/);
   });
+
+  it("refuses a table row with a different number of cells instead of skipping it", () => {
+    const wide = "| Storage account | `Microsoft.Storage/storageAccounts` | `st` | Notes |";
+    expect(() => parseAbbreviations(`${md}\n${wide}`)).toThrow(/three cells/);
+    const narrow = "| Storage account | `st` |";
+    expect(() => parseAbbreviations(`${md}\n${narrow}`)).toThrow(/three cells/);
+  });
 });
 
 describe("parseNameRules", () => {
@@ -90,6 +97,16 @@ describe("parseNameRules", () => {
 
   it("refuses a row that does not split into four cells", () => {
     expect(() => parseNameRules("## Microsoft.X\n> | a | b | c |")).toThrow(/four cells/);
+  });
+
+  it("refuses a table row outside a quoted table instead of skipping it", () => {
+    const stray = "| queues | storage account | 3-63 | Lowercase letters. |";
+    expect(() => parseNameRules(`${md}\n${stray}`)).toThrow(/outside a quoted table/);
+  });
+
+  it("still skips notes and prose, which are not table rows", () => {
+    const notes = "> [!NOTE]\n> Names are case-insensitive.\n\nSome prose | with a pipe.";
+    expect(parseNameRules(`${md}\n${notes}`)).toHaveLength(2);
   });
 
   it("refuses a row before any namespace", () => {

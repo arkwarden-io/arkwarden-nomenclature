@@ -67,7 +67,8 @@ export function parseAbbreviations(markdown: string): AbbreviationRow[] {
   const rows: AbbreviationRow[] = [];
   for (const line of markdown.split("\n")) {
     const c = cells(line);
-    if (c.length !== 3 || isSeparator(c)) continue;
+    if (c.length === 0 || isSeparator(c)) continue;
+    if (c.length !== 3) throw new Error(`abbreviation row without three cells: ${line.trim()}`);
     const [label, namespace, abbreviation] = c as [string, string, string];
     if (label === "Resource") continue;
     // `<*descriptive*>` and `<*DNS domain name*>`: Microsoft recommends a name, not
@@ -99,7 +100,11 @@ export function parseNameRules(markdown: string): NameRuleRow[] {
       namespace = heading[1]!;
       continue;
     }
-    if (!line.startsWith(">")) continue;
+    if (!line.startsWith(">")) {
+      if (cells(line).length > 0)
+        throw new Error(`name rule table row outside a quoted table: ${line.trim()}`);
+      continue;
+    }
     const c = cells(line);
     if (c.length === 0 || isSeparator(c) || c[0] === "Entity") continue;
     if (c.length !== 4) throw new Error(`name rule row without four cells: ${line.trim()}`);
