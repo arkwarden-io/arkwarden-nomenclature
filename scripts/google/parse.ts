@@ -9,6 +9,7 @@
 // name Google accepts.
 
 import type { NameRules, Scope } from "../../src/types.ts";
+import { dialectProblem } from "../aws/parse.ts";
 
 /** Collapses whitespace, unwraps Markdown links and splits words Google's generator runs together. */
 export function plain(text: string): string {
@@ -164,7 +165,7 @@ function patternFromWords(rules: string[]): string | null {
       text,
     );
   const lastAlnum =
-    /(?:last (?:character )?(?:must be )?an? (?:lower ?-?case )?letter or (?:a )?(?:number|digit)|(?:cannot|must not|can ?not|may not) end with an? (?:hyphen|dash)|start and end with an? (?:alphanumeric|letter or (?:a )?number))/i.test(
+    /(?:last (?:character )?(?:must be )?an? (?:lower ?-?case )?letter or (?:a )?(?:number|digit)|(?:cannot|must not|can ?not|may not) end with an? (?:hyphen|dash)|(?:start|begin) and end with an? (?:alphanumeric|letter or (?:a )?number)|(?:must|should) end with an? (?:lower ?-?case )?(?:letter or (?:a )?(?:number|digit)|(?:number|digit) or (?:a )?letter|alphanumeric))/i.test(
       text,
     );
   const firstAlnum =
@@ -200,8 +201,9 @@ function explicitPattern(text: string): string | null {
     let p = m[1]!.trim();
     if (!p.includes("[") || p.includes("/") || p.includes("{project")) continue;
     // The checker runs patterns without the Unicode flag and Go runs them as RE2:
-    // Unicode classes, lookarounds and back-references are left to the words.
-    if (/\\p\{|\(\?[=!<]|\\[1-9]|\[:/.test(p)) continue;
+    // whatever the two read differently (Unicode classes, lookarounds, back-references,
+    // `\s`, `\S`, `.`) is left to the words.
+    if (dialectProblem(p) !== null) continue;
     p = p.replace(/^\^/, "").replace(/\$$/, "");
     // "valid characters are `[a-z0-9_]`" names a class, not a whole name.
     if (/^\[[^\]]+\]$/.test(p)) p = `${p}+`;

@@ -119,6 +119,8 @@ describe("parseRuleText", () => {
     ["a regex without a class", "Must match the regular expression `a-z+`, with hyphens."],
     ["a regex no name matches", "Values must match the regular expression `^a-z{0,30}[a-z\\d]$`."],
     ["a regex that does not compile", "Must match the regular expression `[a-z`."],
+    ["a regex with \\s", "Must match the regular expression `^[a-z]+\\s?$`."],
+    ["a regex with a bare dot", "Must match the regular expression `^[a-z]+.[a-z]+$`."],
   ])("ignores %s", (_, text) => {
     expect(rulesOf(text)?.pattern ?? null).toBeNull();
   });

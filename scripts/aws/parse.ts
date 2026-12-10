@@ -69,17 +69,8 @@ export function sdkId(model: Model): string | null {
  * no `\s`, `\S` or `.`, which the two read differently (see {@link explicitClasses}).
  */
 export function unportable(pattern: string): string | null {
-  if (/\\p\{|\\P\{/.test(pattern)) return "a Unicode class";
-  if (/\\u[0-9a-fA-F]{4}|\\x\{/.test(pattern)) return "a Unicode escape";
-  if (/\(\?[=!<]/.test(pattern)) return "a lookaround";
-  if (/\(\?[a-zA-Z]/.test(pattern)) return "an inline flag";
-  if (/\\[1-9]/.test(pattern)) return "a back-reference";
-  if (/\[:/.test(pattern)) return "a POSIX class";
-  if (
-    explicitClasses(pattern) !== pattern ||
-    /\[(?:[^\]\\]|\\[^S])*\\S/.test(pattern.replaceAll("[\\s\\S]", "").replaceAll("[\\S\\s]", ""))
-  )
-    return "`\\s`, `\\S` or `.`, which JavaScript and RE2 read differently";
+  const dialect = dialectProblem(pattern);
+  if (dialect) return dialect;
   if (!pattern.startsWith("^") || topLevelAlternation(pattern))
     return "no anchor at the start of every alternative, which makes a failing match slow and the rule unclear";
   if (nestedRepetition(pattern))
@@ -93,6 +84,29 @@ export function unportable(pattern: string): string | null {
     return "two overlapping repetitions side by side, which take quadratic time to fail";
   return null;
 }
+
+/**
+ * Why a pattern reads differently in JavaScript (without the Unicode flag) and in RE2, or
+ * null when it reads the same: no Unicode classes, `\u` escapes, inline flags, lookarounds,
+ * back-references or POSIX classes, and no `\s`, `\S` or `.` (the whole-class forms
+ * `[\s\S]` and `[\S\s]`, which mean every character in both, are kept). Every cloud's
+ * generator and the portability test use it.
+ */
+export function dialectProblem(pattern: string): string | null {
+  if (/\\p\{|\\P\{/.test(pattern)) return "a Unicode class";
+  if (/\\u[0-9a-fA-F]{4}|\\x\{/.test(pattern)) return "a Unicode escape";
+  if (/\(\?[=!<]/.test(pattern)) return "a lookaround";
+  if (/\(\?[a-zA-Z]/.test(pattern)) return "an inline flag";
+  if (/\\[1-9]/.test(pattern)) return "a back-reference";
+  if (/\[:/.test(pattern)) return "a POSIX class";
+  if (
+    explicitClasses(pattern) !== pattern ||
+    /\[(?:[^\]\\]|\\[^S])*\\S/.test(pattern.replaceAll("[\\s\\S]", "").replaceAll("[\\S\\s]", ""))
+  )
+    return "`\\s`, `\\S` or `.`, which JavaScript and RE2 read differently";
+  return null;
+}
+
 /** Whether `|` appears outside every group: `^a|b$` anchors each side once, not the whole name. */
 export function topLevelAlternation(pattern: string): boolean {
   let depth = 0;

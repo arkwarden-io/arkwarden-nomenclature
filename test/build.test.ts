@@ -302,4 +302,24 @@ describe("build", () => {
       expect(() => build(vault("^[a-z0-9-]+$"))).toThrow(/consecutive hyphens/);
     });
   });
+
+  it("keeps no AVM pattern that JavaScript and RE2 read differently", () => {
+    const { resources, report } = build(
+      inputs({
+        avm: {
+          storage_account: {
+            resource_type: "Microsoft.Storage/storageAccounts",
+            validation_complete: true,
+            regex: "^[a-z]+\\s?$",
+            min_length: 3,
+            max_length: 24,
+          },
+        },
+      }),
+    );
+    expect(resources.azurerm_storage_account?.rules?.pattern).toBeNull();
+    expect(report.avmPatternConflict).toEqual([
+      expect.stringContaining("azurerm_storage_account: the AVM pattern has"),
+    ]);
+  });
 });

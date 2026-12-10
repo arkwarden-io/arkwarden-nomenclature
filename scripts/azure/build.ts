@@ -8,6 +8,7 @@
 // where a type has several, and is always anchored to them.
 
 import type { AbbreviationVariant, Condition, NameRules, ResourceEntry } from "../../src/types.ts";
+import { dialectProblem } from "../aws/parse.ts";
 import {
   type AbbreviationRow,
   lengthNumbers,
@@ -15,8 +16,8 @@ import {
   normaliseScope,
   parseLength,
   plainText,
-} from "./parse.ts";
   withoutConsecutiveHyphens,
+} from "./parse.ts";
 
 /** What the generator keeps of `terraform providers schema -json` for one resource type. */
 export interface SchemaType {
@@ -214,9 +215,12 @@ export function build(inputs: Inputs): BuildResult {
       const patterns = [...new Set(avm.map((e) => e.regex).filter((r): r is string => !!r))];
       let pattern: string | null = null;
       if (patterns.length === 1) {
+        const unportable = dialectProblem(patterns[0]!);
         try {
           new RegExp(patterns[0]!);
-          pattern = patterns[0]!;
+          if (unportable) {
+            report.avmPatternConflict.push(`${tf}: the AVM pattern has ${unportable}`);
+          } else pattern = patterns[0]!;
         } catch {
           report.avmPatternConflict.push(`${tf}: the AVM pattern does not compile`);
         }
@@ -235,10 +239,6 @@ export function build(inputs: Inputs): BuildResult {
       }
 
       const characters = plainText(row.charactersText);
-      const corrected = curation?.allowed_characters;
-      if (
-        corrected !== undefined &&
-        !(characters.endsWith(corrected) && characters.length - corrected.length <= 1)
       if (pattern && /consecutive hyphens/i.test(characters)) {
         const narrowed = withoutConsecutiveHyphens(pattern);
         if (narrowed) pattern = narrowed;
@@ -247,6 +247,10 @@ export function build(inputs: Inputs): BuildResult {
             `${tf}: Microsoft bars consecutive hyphens but the AVM pattern ${pattern} has a shape this generator cannot narrow`,
           );
       }
+      const corrected = curation?.allowed_characters;
+      if (
+        corrected !== undefined &&
+        !(characters.endsWith(corrected) && characters.length - corrected.length <= 1)
       ) {
         errors.push(
           `${tf}: curated allowed_characters must be Microsoft's text ("${characters}") without at most its first character`,

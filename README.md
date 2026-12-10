@@ -77,7 +77,7 @@ checked against the live page every week. Open items are in [`data/google/REPORT
 
 Every pattern in the data runs in JavaScript without flags and in Go's RE2: no lookarounds,
 back-references, Unicode classes, or `\s`, `\S` and `.` (which the two read differently; the data
-spells them out as classes). A test runs every pattern against long names built to make a
+spells them out as classes, apart from the whole-class `[\s\S]`, which means every character in both). A test runs every pattern against long names built to make a
 backtracking engine slow, because Refactor runs them on names from pull requests. The checker also
 runs the length rules first and never hands a pattern a name over its maximum or over 4096 characters.
 

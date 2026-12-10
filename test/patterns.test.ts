@@ -5,7 +5,7 @@
 // package is RE2.
 
 import { describe, expect, it } from "vitest";
-import { adjacentRepetition, nestedRepetition } from "../scripts/aws/parse.ts";
+import { adjacentRepetition, dialectProblem, nestedRepetition } from "../scripts/aws/parse.ts";
 import { aws } from "../src/aws.ts";
 import { azure } from "../src/azure.ts";
 import { checkName, UNBOUNDED_LENGTH } from "../src/check.ts";
@@ -18,9 +18,12 @@ const ruleSets: [string, RuleSet][] = [
   ["aws", aws],
 ];
 
-/** Syntax JavaScript (without the Unicode flag) and RE2 read differently, or RE2 lacks. */
-const portable = (pattern: string): boolean =>
-  !/\(\?[=!<]|\(\?[a-zA-Z]|\\[1-9]|\\p\{|\\u[0-9a-fA-F]{4}|\[:/.test(pattern);
+/**
+ * Syntax JavaScript (without the Unicode flag) and RE2 read differently, or RE2 lacks:
+ * lookarounds, back-references, Unicode classes and escapes, inline flags, POSIX classes,
+ * and `\s`, `\S` and `.` outside the whole `[\s\S]` class.
+ */
+const portable = (pattern: string): boolean => dialectProblem(pattern) === null;
 
 /**
  * Characters no class takes (and `.` does not take a newline), each placed after the run
