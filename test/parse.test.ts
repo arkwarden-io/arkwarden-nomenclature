@@ -8,6 +8,7 @@ import {
   parseLength,
   parseNameRules,
   plainText,
+  withoutConsecutiveHyphens,
 } from "../scripts/azure/parse.ts";
 
 describe("cells", () => {
@@ -143,5 +144,26 @@ describe("text helpers", () => {
     ["resource group & region (See note below)", "other"],
   ])("normalises the scope %j", (text, scope) => {
     expect(normaliseScope(text)).toBe(scope);
+  });
+});
+
+describe("withoutConsecutiveHyphens", () => {
+  it("rewrites the AVM shape so a hyphen is always followed by a letter or digit", () => {
+    expect(withoutConsecutiveHyphens("^(?:[a-z0-9]|[a-z0-9][a-z0-9\\-]*[a-z0-9])$")).toBe(
+      "^(?:[a-z0-9]|[a-z0-9](?:[a-z0-9]|-[a-z0-9])*)$",
+    );
+    // A last class that lets the name end in a hyphen is closed too.
+    const rewritten = new RegExp(
+      withoutConsecutiveHyphens("^(?:[a-z0-9]|[a-z0-9][a-z0-9\\-]*[a-z0-9\\-])$")!,
+    );
+    expect(rewritten.test("logs-archive")).toBe(true);
+    expect(rewritten.test("logs--archive")).toBe(false);
+    expect(rewritten.test("logs-")).toBe(false);
+  });
+
+  it("gives up on any other shape instead of guessing", () => {
+    expect(withoutConsecutiveHyphens("^[a-z0-9]+$")).toBeNull();
+    expect(withoutConsecutiveHyphens("^(?:[a-z]|[a-z][a-z0-9]*[a-z0-9])$")).toBeNull();
+    expect(withoutConsecutiveHyphens("^(?:[a-z]|[a-z][\\-]*[a-z])$")).toBeNull();
   });
 });

@@ -16,6 +16,7 @@ import {
   parseLength,
   plainText,
 } from "./parse.ts";
+  withoutConsecutiveHyphens,
 
 /** What the generator keeps of `terraform providers schema -json` for one resource type. */
 export interface SchemaType {
@@ -238,6 +239,14 @@ export function build(inputs: Inputs): BuildResult {
       if (
         corrected !== undefined &&
         !(characters.endsWith(corrected) && characters.length - corrected.length <= 1)
+      if (pattern && /consecutive hyphens/i.test(characters)) {
+        const narrowed = withoutConsecutiveHyphens(pattern);
+        if (narrowed) pattern = narrowed;
+        else
+          errors.push(
+            `${tf}: Microsoft bars consecutive hyphens but the AVM pattern ${pattern} has a shape this generator cannot narrow`,
+          );
+      }
       ) {
         errors.push(
           `${tf}: curated allowed_characters must be Microsoft's text ("${characters}") without at most its first character`,

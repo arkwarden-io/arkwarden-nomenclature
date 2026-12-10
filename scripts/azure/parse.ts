@@ -163,3 +163,22 @@ export function normaliseScope(text: string): Scope {
   }
   return "parent";
 }
+
+/**
+ * Microsoft's "consecutive hyphens aren't allowed" is not in the AVM utility's regular
+ * expressions. They all have one shape, `^(?:S|S[C]*E)$` (a first class, a middle class
+ * with the hyphen, a last class), and this rewrites it to `^(?:S|S(?:N|-N)*)$`, where N is
+ * the middle class without the hyphen. Every hyphen is then followed by a letter or digit,
+ * so there are no consecutive hyphens and the name cannot end in one, which is what
+ * Microsoft's page says of each of these types. No lookarounds, so RE2 reads it the same.
+ * Null when the pattern has any other shape: the caller must not guess.
+ */
+export function withoutConsecutiveHyphens(pattern: string): string | null {
+  const m = /^\^\(\?:(\[[^\]]+\])\|\1(\[[^\]]+\])\*(\[[^\]]+\])\)\$$/.exec(pattern);
+  if (!m) return null;
+  const [, first, middle] = m as unknown as [string, string, string];
+  if (!middle.includes("\\-")) return null;
+  const word = middle.replace("\\-", "");
+  if (word === "[]") return null;
+  return `^(?:${first}|${first}(?:${word}|-${word})*)$`;
+}

@@ -3921,7 +3921,7 @@
         "min_length": 3,
         "max_length": 24,
         "length_text": "3-24",
-        "pattern": "^(?:[a-zA-Z]|[a-zA-Z][a-zA-Z0-9\\-]*[a-zA-Z0-9])$",
+        "pattern": "^(?:[a-zA-Z]|[a-zA-Z](?:[a-zA-Z0-9]|-[a-zA-Z0-9])*)$",
         "allowed_characters": "Alphanumerics and hyphens. Start with a letter. End with letter or number. Can't contain consecutive hyphens.",
         "scope": "global",
         "scope_text": "global"
@@ -7379,7 +7379,7 @@
         "min_length": 3,
         "max_length": 63,
         "length_text": "3-63",
-        "pattern": "^(?:[a-z0-9]|[a-z0-9][a-z0-9\\-]*[a-z0-9\\-])$",
+        "pattern": "^(?:[a-z0-9]|[a-z0-9](?:[a-z0-9]|-[a-z0-9])*)$",
         "allowed_characters": "Lowercase letters, numbers, and hyphens. Start with lowercase letter or number. Can't use consecutive hyphens.",
         "scope": "parent",
         "scope_text": "storage account"
@@ -7453,7 +7453,7 @@
         "min_length": 3,
         "max_length": 63,
         "length_text": "3-63",
-        "pattern": "^(?:[a-z0-9]|[a-z0-9][a-z0-9\\-]*[a-z0-9])$",
+        "pattern": "^(?:[a-z0-9]|[a-z0-9](?:[a-z0-9]|-[a-z0-9])*)$",
         "allowed_characters": "Lowercase letters, numbers, and hyphens. Can't start or end with hyphen. Can't use consecutive hyphens.",
         "scope": "parent",
         "scope_text": "storage account"

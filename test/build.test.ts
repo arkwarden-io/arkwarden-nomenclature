@@ -257,4 +257,49 @@ describe("build", () => {
     expect(broken.resources.azurerm_storage_account?.rules?.pattern).toBeNull();
     expect(broken.report.avmPatternConflict).toHaveLength(1);
   });
+
+  describe("consecutive hyphens", () => {
+    const vault = (
+      regex: string,
+      characters = "Alphanumerics and hyphens. Can't contain consecutive hyphens.",
+    ) =>
+      inputs({
+        avm: {
+          storage_account: {
+            resource_type: "Microsoft.Storage/storageAccounts",
+            validation_complete: true,
+            regex,
+            min_length: 3,
+            max_length: 24,
+          },
+        },
+        nameRules: [
+          {
+            ...rule("Microsoft.Storage/storageAccounts", "3-24", "global"),
+            charactersText: characters,
+          },
+        ],
+      });
+
+    it("narrows the AVM pattern when Microsoft bars consecutive hyphens", () => {
+      const { resources } = build(vault("^(?:[a-z]|[a-z][a-z0-9\\-]*[a-z0-9])$"));
+      const re = new RegExp(resources.azurerm_storage_account!.rules!.pattern!);
+      expect(re.test("kv-prod")).toBe(true);
+      expect(re.test("kv--prod")).toBe(false);
+      expect(re.test("kv-")).toBe(false);
+    });
+
+    it("leaves the pattern alone when Microsoft says nothing about hyphens", () => {
+      const { resources } = build(
+        vault("^(?:[a-z]|[a-z][a-z0-9\\-]*[a-z0-9])$", "Alphanumerics and hyphens."),
+      );
+      expect(resources.azurerm_storage_account?.rules?.pattern).toBe(
+        "^(?:[a-z]|[a-z][a-z0-9\\-]*[a-z0-9])$",
+      );
+    });
+
+    it("fails when it cannot narrow a pattern Microsoft says must", () => {
+      expect(() => build(vault("^[a-z0-9-]+$"))).toThrow(/consecutive hyphens/);
+    });
+  });
 });
