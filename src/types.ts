@@ -7,6 +7,8 @@
  * - `tenant`, `subscription`, `project`, `resource_group`, `region`: within that container.
  * - `parent`: within the parent resource named in `scope_text`.
  * - `other`: the vendor's wording does not reduce to one of the above; read `scope_text`.
+ *
+ * AWS's API models state no uniqueness, so most AWS entries are `other` with an empty `scope_text`, which means unknown.
  */
 export type Scope =
   | "global"

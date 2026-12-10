@@ -105,6 +105,7 @@ AWS publishes no naming table and no abbreviations. Its rules are in its API mod
 - **Reserved prefixes and suffixes** (`xn--` and `-s3alias` on S3 buckets, `sg-` on security groups,
   `internal-` on load balancers) are set in curation as `forbidden_prefixes` and `forbidden_suffixes`;
   each must appear in the quoted words.
+- **Scope**: AWS's API models state no uniqueness rule, so an `aws` entry has `scope: "other"` with an empty `scope_text`, which means unknown, unless curation quotes a docs page that says where the name is unique (S3 buckets: `global`).
 - **No abbreviations**: every `aws` entry has `abbreviation: null`. Use your own `pattern`.
 
 Open items are in [`data/aws/REPORT.md`](data/aws/REPORT.md).

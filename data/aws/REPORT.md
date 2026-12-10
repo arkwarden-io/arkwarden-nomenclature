@@ -12,7 +12,7 @@ AWS publishes no abbreviations, so no entry has one.
 | … with AWS naming rules | 416 |
 | … with a maximum length | 381 |
 | … with a character pattern | 217 |
-| … curated by hand | 182 |
+| … curated by hand | 183 |
 
 ## Name argument not mapped to an API model field (364)
 
