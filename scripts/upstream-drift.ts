@@ -6,24 +6,17 @@
 // what it quotes. Exits 1 when anything moved, so a scheduled run fails as the
 // reminder to bump data/<cloud>/sources.json. Uses only Node built-ins.
 
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-
-interface Input {
-  repository: string;
-  commit: string;
-  path: string;
-  /** Files under `path` the rule set reads; each is checked instead of `path`. */
-  paths?: string[];
-  /** Pinned to the provider release: the provider check covers it. */
-  follows_provider?: true;
-}
-
-interface Sources {
-  provider: { source: string; version: string };
-  inputs: Record<string, Input>;
-  pages?: Record<string, { url: string }>;
-}
+import {
+  type GetJson,
+  type Input,
+  isCurrent,
+  missingFrom,
+  quotesFor,
+  type Sources,
+  unlistedPages,
+} from "./drift.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 const token = process.env.GITHUB_TOKEN;
@@ -34,64 +27,17 @@ async function getJson<T>(url: string, headers: Record<string, string> = {}): Pr
   return (await res.json()) as T;
 }
 
+const githubJson: GetJson = <T>(url: string): Promise<T> => {
+  const headers: Record<string, string> = { accept: "application/vnd.github+json" };
+  if (token) headers.authorization = `Bearer ${token}`;
+  return getJson<T>(url, headers);
+};
+
 async function latestCommit(input: Input, path: string): Promise<string> {
   const url = `https://api.github.com/repos/${input.repository}/commits?path=${encodeURIComponent(path)}&per_page=1`;
-  const headers: Record<string, string> = { accept: "application/vnd.github+json" };
-  if (token) headers.authorization = `Bearer ${token}`;
-  const [latest] = await getJson<{ sha: string }[]>(url, headers);
+  const [latest] = await githubJson<{ sha: string }[]>(url);
   if (!latest) throw new Error(`${input.repository}: no commit touches ${path}`);
   return latest.sha;
-}
-
-/** True when the pinned commit is the latest one, or newer than it (not an ancestor). */
-async function isCurrent(input: Input, latest: string): Promise<boolean> {
-  if (latest === input.commit) return true;
-  const url = `https://api.github.com/repos/${input.repository}/compare/${input.commit}...${latest}`;
-  const headers: Record<string, string> = { accept: "application/vnd.github+json" };
-  if (token) headers.authorization = `Bearer ${token}`;
-  const { status } = await getJson<{ status: string }>(url, headers);
-  // "ahead": latest has commits the pin lacks. "identical"/"behind": the pin is current.
-  return status !== "ahead" && status !== "diverged";
-}
-
-const words = (text: string): string =>
-  text
-    // Inline tags sit inside words (`fldr-<var>environment</var>`); others separate them.
-    .replace(/<\/?(?:var|code|span|a|b|i|em|strong|sup|sub)\b[^>]*>/g, "")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/[`*]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-
-/** What a rule set quotes from a page: curated rules and the abbreviation table's conventions. */
-function quotesFor(cloud: string, page: string): string[] {
-  const dir = join(root, "data", cloud);
-  const out: string[] = [];
-  const curationPath = join(dir, "curation.json");
-  if (existsSync(curationPath)) {
-    const curation = JSON.parse(readFileSync(curationPath, "utf8")) as {
-      resources: Record<string, { rules?: { page?: string; quote: string } }>;
-    };
-    for (const entry of Object.values(curation.resources)) {
-      if (entry.rules?.page !== page) continue;
-      // A quote may join sentences from separate list items; each must be on the page.
-      out.push(...entry.rules.quote.split(/(?<=\.) (?=[A-Z])/));
-    }
-  }
-  const abbreviationsPath = join(dir, "abbreviations.json");
-  if (existsSync(abbreviationsPath)) {
-    const table = JSON.parse(readFileSync(abbreviationsPath, "utf8")) as {
-      page: string;
-      rows: { convention: string }[];
-    };
-    if (table.page === page)
-      out.push(...table.rows.map((r) => r.convention.replace(/\{[^}]*\}/g, "")));
-  }
-  return out;
 }
 
 async function missingQuotes(url: string, quotes: string[]): Promise<string[]> {
@@ -103,8 +49,7 @@ async function missingQuotes(url: string, quotes: string[]): Promise<string[]> {
     headers: { "user-agent": "arkwarden-nomenclature", "accept-language": "en" },
   });
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  const page = words(await res.text());
-  return quotes.filter((q) => !page.includes(words(q)));
+  return missingFrom(await res.text(), quotes);
 }
 
 async function latestProvider(source: string): Promise<string> {
@@ -127,15 +72,17 @@ for (const cloud of readdirSync(join(root, "data"))) {
     if (input.follows_provider) continue;
     for (const path of input.paths ?? [input.path]) {
       const latest = await latestCommit(input, path);
-      if (!(await isCurrent(input, latest))) {
+      if (!(await isCurrent(input, latest, githubJson))) {
         stale.push(
           `${cloud}: ${name} (${input.repository}/${path}) ${input.commit.slice(0, 12)} → ${latest.slice(0, 12)}`,
         );
       }
     }
   }
+  for (const page of unlistedPages(join(root, "data", cloud), sources))
+    stale.push(`${cloud}: curation cites page "${page}", which sources.json does not list`);
   for (const [key, page] of Object.entries(sources.pages ?? {})) {
-    const missing = await missingQuotes(page.url, quotesFor(cloud, key));
+    const missing = await missingQuotes(page.url, quotesFor(join(root, "data", cloud), key));
     for (const q of missing)
       stale.push(`${cloud}: page ${key} no longer says "${q}" (${page.url})`);
   }
