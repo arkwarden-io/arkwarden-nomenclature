@@ -97,6 +97,56 @@ describe("data/google", () => {
     expect(checkName(network, "vpc-")?.map((v) => v.code)).toEqual(["characters"]);
   });
 
+  it("rejects a name ending in a hyphen wherever Google says the name must end in a letter or number", () => {
+    const ends =
+      /(?:must |should )?end with an? (?:lower ?-?case )?(?:letter|number|digit|alphanumeric)|begin and end with an? alphanumeric|start and end with an? (?:alphanumeric|letter)/i;
+    const checked: string[] = [];
+    for (const [type, entry] of Object.entries(google.resources)) {
+      const rules = entry.rules;
+      if (!rules?.pattern || !ends.test(rules.allowed_characters)) continue;
+      checked.push(type);
+      expect(new RegExp(rules.pattern).test("aaa-"), `${type}: ${rules.pattern}`).toBe(false);
+    }
+    // The twelve types the parser used to miss, and the Cloud Build trigger.
+    expect(checked).toEqual(
+      expect.arrayContaining([
+        "google_redis_instance",
+        "google_memcache_instance",
+        "google_workflows_workflow",
+        "google_parallelstore_instance",
+        "google_redis_cluster",
+        "google_redis_cluster_acl_policy",
+        "google_dataplex_datascan",
+        "google_dataplex_entry_link",
+        "google_dataplex_lake",
+        "google_network_management_connectivity_test",
+        "google_os_config_os_policy_assignment",
+        "google_os_config_patch_deployment",
+        "google_cloudbuild_trigger",
+      ]),
+    );
+  });
+
+  it.each([
+    "google_redis_instance",
+    "google_memcache_instance",
+    "google_workflows_workflow",
+    "google_parallelstore_instance",
+    "google_redis_cluster",
+    "google_redis_cluster_acl_policy",
+    "google_dataplex_datascan",
+    "google_dataplex_entry_link",
+    "google_dataplex_lake",
+    "google_network_management_connectivity_test",
+    "google_os_config_os_policy_assignment",
+    "google_os_config_patch_deployment",
+    "google_cloudbuild_trigger",
+  ])("reports a name ending in a hyphen on %s", (type) => {
+    const entry = googleResource(type)!;
+    expect(checkName(entry, "cache-")?.map((v) => v.code)).toEqual(["characters"]);
+    expect(checkName(entry, "cache-1")).toEqual([]);
+  });
+
   it("leaves a part of another type's resource without its rules or abbreviation", () => {
     for (const type of [
       "google_compute_router_nat",

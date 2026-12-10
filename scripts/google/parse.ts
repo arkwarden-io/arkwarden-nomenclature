@@ -167,7 +167,8 @@ function patternFromWords(rules: string[]): string | null {
     /(?:last (?:character )?(?:must be )?an? (?:lower ?-?case )?letter or (?:a )?(?:number|digit)|(?:cannot|must not|can ?not|may not) end with an? (?:hyphen|dash)|start and end with an? (?:alphanumeric|letter or (?:a )?number))/i.test(
       text,
     );
-  const firstAlnum = /start and end with an? (?:alphanumeric|letter or (?:a )?number)/i.test(text);
+  const firstAlnum =
+    /(?:start|begin) and end with an? (?:alphanumeric|letter or (?:a )?number)/i.test(text);
   const first = firstLetter
     ? text.match(/should not start with a number|first character cannot be a number/i)
       ? `[${set.cls.replace("0-9", "")}]`
