@@ -150,25 +150,38 @@ function charsetFrom(list: string): { cls: string; lower: boolean } | null {
   return { cls: order.filter((p) => parts.has(p)).join(""), lower };
 }
 
-/** A pattern from "contain only …" sentences with the first and last character rules Google adds. */
-function patternFromWords(rules: string[]): string | null {
+/**
+ * A pattern from "contain only …" sentences with the first and last character rules Google
+ * adds. `cls` is a character class Google gave as a regular expression, used in place of
+ * the "contain only" words.
+ */
+function patternFromWords(rules: string[], cls?: string): string | null {
   const text = rules.join(" ");
-  const only = text.match(
-    /(?:must (?:only )?contain only|must only contain|can only contain|contain only|containing only|consist(?:s)? of|can include only|may only contain|restricted to)\s+((?:[a-z0-9() ,`._-]|\bor\b|\band\b)+?)(?=,? with the first|\.|;|, and (?:must|should|cannot|can not)|, and a \d|, the first|$)/i,
-  );
-  if (!only) return null;
-  const set = charsetFrom(only[1]!);
+  let set: { cls: string; lower: boolean } | null = cls ? { cls, lower: false } : null;
+  if (!set) {
+    const only = text.match(
+      /(?:must (?:only )?contain only|must only contain|can only contain|contain only|containing only|consist(?:s)? of|can include only|may only contain|restricted to)\s+((?:[a-z0-9() ,`._-]|\bor\b|\band\b)+?)(?=,? with the first|\.|;|, and (?:must|should|cannot|can not)|, and a \d|, the first|$)/i,
+    );
+    if (!only) return null;
+    set = charsetFrom(only[1]!);
+  }
   if (!set) return null;
   const letter = set.cls.includes("A-Z") && !set.lower ? "a-zA-Z" : "a-z";
   const firstLetter =
     /(?:first character (?:must be )?an? (?:lower ?-?case )?letter(?! or)|(?:start|begin)s? with an? (?:lower ?-?case )?letter(?! or)|(?:should|must) not start with a number|first character cannot be a number)/i.test(
       text,
     );
+  const edgesNotHyphen =
+    /first and last characters? (?:cannot|must not|can ?not|may not) be an? (?:hyphen|dash)/i.test(
+      text,
+    );
   const lastAlnum =
+    edgesNotHyphen ||
     /(?:last (?:character )?(?:must be )?an? (?:lower ?-?case )?letter or (?:a )?(?:number|digit)|(?:cannot|must not|can ?not|may not) end with an? (?:hyphen|dash)|(?:start|begin) and end with an? (?:alphanumeric|letter or (?:a )?number)|(?:must|should) end with an? (?:lower ?-?case )?(?:letter or (?:a )?(?:number|digit)|(?:number|digit) or (?:a )?letter|alphanumeric))/i.test(
       text,
     );
   const firstAlnum =
+    edgesNotHyphen ||
     /(?:(?:start|begin) and end with an? (?:alphanumeric|letter or (?:a )?number)|(?:start|begin)s? with an? alphanumeric|first character (?:has to be|must be|is) (?:an? )?alphanumeric)/i.test(
       text,
     );
@@ -178,7 +191,11 @@ function patternFromWords(rules: string[]): string | null {
     return null;
   const first = firstLetter
     ? text.match(/(?:should|must) not start with a number|first character cannot be a number/i)
-      ? `[${set.cls.replace("0-9", "")}]`
+      ? `[${
+          /first character cannot be a number or (?:a )?(?:hyphen|dash)/i.test(text)
+            ? set.cls.replace("0-9", "").replace(/-$/, "")
+            : set.cls.replace("0-9", "")
+        }]`
       : `[${letter}]`
     : firstAlnum
       ? `[${letter}0-9]`
@@ -285,6 +302,13 @@ export function parseRuleText(text: string): ParsedRules {
   let lengthText = length && length !== "conflict" ? length.text : "";
 
   let pattern = explicitPattern(joined);
+  // "valid characters are `[a-z0-9-]`" gives only the characters: a first or last
+  // character rule Google adds in words still applies.
+  const cls = pattern?.match(/^\^\(\?:\[([^\]]+)\]\+\)\$$/)?.[1];
+  if (cls) {
+    const words = patternFromWords(rules, cls);
+    if (words && words !== `^[${cls}][${cls}]*$`) pattern = words;
+  }
   const upTo = pattern ? null : followedByUpTo(joined);
   if (upTo) {
     pattern = upTo.pattern;
