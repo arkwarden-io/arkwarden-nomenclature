@@ -152,8 +152,20 @@ describe("parseRuleText", () => {
       "^[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
     ],
     [
-      "Must contain only letters, numbers, underscore and hyphen, with the first character a letter or underscore, and a 63 character maximum.",
-      "^[a-zA-Z0-9_-][a-zA-Z0-9_-]*$",
+      "This value must be 1-63 characters long, start with a lowercase letter, contain only lowercase letters, numbers, and hyphens, and cannot end with a hyphen.",
+      "^[a-z]([a-z0-9-]*[a-z0-9])?$",
+    ],
+    [
+      "This value should be 1 to 63 characters long, contain only lowercase letters, numbers, and hyphens, and must not start with a number.",
+      "^[a-z-][a-z0-9-]*$",
+    ],
+    [
+      "Identifiers can include only letters, digits, underscores, hyphens, and periods. First character has to be alphanumeric.",
+      "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+    ],
+    [
+      "Identifiers can include only letters, digits, underscores, hyphens, and periods. Bucket identifiers must start with an alphanumeric character.",
+      "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
     ],
     [
       "This value should be 1-63 characters long, containing only letters, numbers, hyphens, and underscores, and should not start with a number.",
@@ -192,6 +204,9 @@ describe("parseRuleText", () => {
     "Must contain only letters, numbers, tildes and plus signs.",
     "Must contain only Unicode letters and numbers.",
     "Must contain only the characters.",
+    // A first-character rule the parser does not read stays in words: dropping it would
+    // accept names Google rejects.
+    "Must contain only letters, numbers, underscore and hyphen, with the first character a letter or underscore, and a 63 character maximum.",
   ])("leaves %j in words", (text) => {
     expect(rulesOf(text)).toMatchObject({ pattern: null, allowed_characters: text });
   });

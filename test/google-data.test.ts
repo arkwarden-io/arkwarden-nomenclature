@@ -127,6 +127,38 @@ describe("data/google", () => {
     );
   });
 
+  it("rejects a name that does not start with a letter wherever Google says it must", () => {
+    const starts =
+      /(?:start|begin)s? with an? (?:lower ?-?case )?letter|first character (?:must be )?an? (?:lower ?-?case )?letter(?! or)/i;
+    const checked: string[] = [];
+    for (const [type, entry] of Object.entries(google.resources)) {
+      const rules = entry.rules;
+      if (!rules?.pattern || !starts.test(rules.allowed_characters)) continue;
+      checked.push(type);
+      for (const name of ["-a", "1a", "0"])
+        expect(new RegExp(rules.pattern).test(name), `${type} ${name}: ${rules.pattern}`).toBe(
+          false,
+        );
+    }
+    expect(checked).toEqual(
+      expect.arrayContaining([
+        "google_network_security_firewall_endpoint",
+        "google_network_security_firewall_endpoint_association",
+      ]),
+    );
+  });
+
+  it.each([
+    "google_network_security_firewall_endpoint",
+    "google_network_security_firewall_endpoint_association",
+  ])("checks names of %s", (type) => {
+    const entry = googleResource(type)!;
+    expect(checkName(entry, "fw-endpoint-1")).toEqual([]);
+    expect(checkName(entry, "-fw-endpoint")?.map((v) => v.code)).toEqual(["characters"]);
+    expect(checkName(entry, "1-fw-endpoint")?.map((v) => v.code)).toEqual(["characters"]);
+    expect(checkName(entry, "fw-endpoint-")?.map((v) => v.code)).toEqual(["characters"]);
+  });
+
   it.each([
     "google_redis_instance",
     "google_memcache_instance",
