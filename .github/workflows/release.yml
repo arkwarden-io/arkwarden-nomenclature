@@ -116,8 +116,8 @@ jobs:
   publish:
     needs: [release-please, verify, build]
     if: github.ref == 'refs/heads/main' && (needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch')
-    # Protected environment: main only. NPM_TOKEN (first publish only) lives here,
-    # and the npm trusted publisher requires this environment.
+    # Protected environment: main only. The npm trusted publisher requires it, and
+    # publishing uses OIDC alone: no token is read from a secret.
     environment: npm
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -152,21 +152,6 @@ jobs:
           ver="$(node -p "require('./package.json').version")"
           packed="$(tar -xzOf "${tarballs[0]}" package/package.json | node -p 'const m = JSON.parse(require("fs").readFileSync(0, "utf8")); `${m.name}@${m.version}`')"
           [ "$packed" = "${name}@${ver}" ] || { echo "::error::tarball is $packed, the released commit declares ${name}@${ver}"; exit 1; }
-
-      # BOOTSTRAP ONLY: a trusted publisher can only be configured on a package that
-      # exists, so the first publish needs a token. Delete the secret afterwards.
-      - name: Use NPM_TOKEN when it is set
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          set -euo pipefail
-          if [ -n "$NPM_TOKEN" ]; then
-            echo "::add-mask::$NPM_TOKEN"
-            echo "NODE_AUTH_TOKEN=$NPM_TOKEN" >> "$GITHUB_ENV"
-            echo "Publishing with NPM_TOKEN (bootstrap)"
-          else
-            echo "NPM_TOKEN is not set: publishing through OIDC trusted publishing"
-          fi
 
       - name: Publish to npm (with provenance)
         run: |

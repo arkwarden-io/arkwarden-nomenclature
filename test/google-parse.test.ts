@@ -119,6 +119,8 @@ describe("parseRuleText", () => {
     ["a regex without a class", "Must match the regular expression `a-z+`, with hyphens."],
     ["a regex no name matches", "Values must match the regular expression `^a-z{0,30}[a-z\\d]$`."],
     ["a regex that does not compile", "Must match the regular expression `[a-z`."],
+    ["a regex with \\s", "Must match the regular expression `^[a-z]+\\s?$`."],
+    ["a regex with a bare dot", "Must match the regular expression `^[a-z]+.[a-z]+$`."],
   ])("ignores %s", (_, text) => {
     expect(rulesOf(text)?.pattern ?? null).toBeNull();
   });
@@ -159,7 +161,19 @@ describe("parseRuleText", () => {
     ],
     [
       "They must contain only alphanumeric characters and dashes. They must begin and end with an alphanumeric character.",
-      "^[a-zA-Z0-9-][a-zA-Z0-9-]*$",
+      "^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
+    ],
+    [
+      "* Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-40 characters. * Must end with a number or a letter.",
+      "^[a-z]([a-z0-9-]*[a-z0-9])?$",
+    ],
+    [
+      "Must contain only letters, numbers, underscores and hyphens. Must start with a letter. Must end with a number or letter.",
+      "^[a-zA-Z]([a-zA-Z0-9_-]*[a-zA-Z0-9])?$",
+    ],
+    [
+      "Must contain only lowercase letters, numbers and hyphens. It should end with a lowercase letter or digit.",
+      "^[a-z0-9-]([a-z0-9-]*[a-z0-9])?$",
     ],
     [
       "It must consist of lower case alphanumeric characters or dashes. It must start and end with an alphanumeric character.",

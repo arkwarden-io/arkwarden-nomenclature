@@ -8,6 +8,7 @@ import {
   parseLength,
   parseNameRules,
   plainText,
+  withoutConsecutiveHyphens,
 } from "../scripts/azure/parse.ts";
 
 describe("cells", () => {
@@ -66,6 +67,13 @@ describe("parseAbbreviations", () => {
   it("refuses a page with no rows", () => {
     expect(() => parseAbbreviations("# Nothing here")).toThrow(/no abbreviation rows/);
   });
+
+  it("refuses a table row with a different number of cells instead of skipping it", () => {
+    const wide = "| Storage account | `Microsoft.Storage/storageAccounts` | `st` | Notes |";
+    expect(() => parseAbbreviations(`${md}\n${wide}`)).toThrow(/three cells/);
+    const narrow = "| Storage account | `st` |";
+    expect(() => parseAbbreviations(`${md}\n${narrow}`)).toThrow(/three cells/);
+  });
 });
 
 describe("parseNameRules", () => {
@@ -89,6 +97,16 @@ describe("parseNameRules", () => {
 
   it("refuses a row that does not split into four cells", () => {
     expect(() => parseNameRules("## Microsoft.X\n> | a | b | c |")).toThrow(/four cells/);
+  });
+
+  it("refuses a table row outside a quoted table instead of skipping it", () => {
+    const stray = "| queues | storage account | 3-63 | Lowercase letters. |";
+    expect(() => parseNameRules(`${md}\n${stray}`)).toThrow(/outside a quoted table/);
+  });
+
+  it("still skips notes and prose, which are not table rows", () => {
+    const notes = "> [!NOTE]\n> Names are case-insensitive.\n\nSome prose | with a pipe.";
+    expect(parseNameRules(`${md}\n${notes}`)).toHaveLength(2);
   });
 
   it("refuses a row before any namespace", () => {
@@ -143,5 +161,26 @@ describe("text helpers", () => {
     ["resource group & region (See note below)", "other"],
   ])("normalises the scope %j", (text, scope) => {
     expect(normaliseScope(text)).toBe(scope);
+  });
+});
+
+describe("withoutConsecutiveHyphens", () => {
+  it("rewrites the AVM shape so a hyphen is always followed by a letter or digit", () => {
+    expect(withoutConsecutiveHyphens("^(?:[a-z0-9]|[a-z0-9][a-z0-9\\-]*[a-z0-9])$")).toBe(
+      "^(?:[a-z0-9]|[a-z0-9](?:[a-z0-9]|-[a-z0-9])*)$",
+    );
+    // A last class that lets the name end in a hyphen is closed too.
+    const rewritten = new RegExp(
+      withoutConsecutiveHyphens("^(?:[a-z0-9]|[a-z0-9][a-z0-9\\-]*[a-z0-9\\-])$")!,
+    );
+    expect(rewritten.test("logs-archive")).toBe(true);
+    expect(rewritten.test("logs--archive")).toBe(false);
+    expect(rewritten.test("logs-")).toBe(false);
+  });
+
+  it("gives up on any other shape instead of guessing", () => {
+    expect(withoutConsecutiveHyphens("^[a-z0-9]+$")).toBeNull();
+    expect(withoutConsecutiveHyphens("^(?:[a-z]|[a-z][a-z0-9]*[a-z0-9])$")).toBeNull();
+    expect(withoutConsecutiveHyphens("^(?:[a-z]|[a-z][\\-]*[a-z])$")).toBeNull();
   });
 });

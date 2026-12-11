@@ -9,7 +9,22 @@ export type ViolationCode = "too_short" | "too_long" | "characters" | "reserved"
 
 export interface Violation {
   code: ViolationCode;
+  /** Text for a person. It carries part of a name from a pull request, so treat it as untrusted. */
   message: string;
+}
+
+/** The most characters of a name a message repeats. */
+export const MAX_SHOWN_NAME = 64;
+
+/**
+ * A name as a message shows it: cut to {@link MAX_SHOWN_NAME} characters with an ellipsis,
+ * with control characters replaced by U+FFFD and backticks by apostrophes, so a hostile name
+ * cannot flood a comment or break out of the Markdown around it.
+ */
+function shown(name: string): string {
+  const chars = [...name];
+  const cut = chars.length > MAX_SHOWN_NAME ? `${chars.slice(0, MAX_SHOWN_NAME).join("")}…` : name;
+  return cut.replace(/[\p{Cc}\u2028\u2029]/gu, "\uFFFD").replaceAll("`", "'");
 }
 
 /**
@@ -59,13 +74,13 @@ export function checkName(entry: ResourceEntry, name: string): Violation[] | nul
   if (rules.min_length !== null && length < rules.min_length) {
     out.push({
       code: "too_short",
-      message: `"${name}" has ${length} characters; the minimum is ${rules.min_length}.`,
+      message: `"${shown(name)}" has ${length} characters; the minimum is ${rules.min_length}.`,
     });
   }
   if (max !== null && length > max) {
     out.push({
       code: "too_long",
-      message: `"${name}" has ${length} characters; the maximum is ${max}.`,
+      message: `"${shown(name)}" has ${length} characters; the maximum is ${max}.`,
     });
   }
   // A name over the maximum is rejected already; the pattern is not run on it.
@@ -74,7 +89,7 @@ export function checkName(entry: ResourceEntry, name: string): Violation[] | nul
   if (rules.pattern !== null && !tooLong && !unchecked && !new RegExp(rules.pattern).test(name)) {
     out.push({
       code: "characters",
-      message: `"${name}" breaks the character rule: ${rules.allowed_characters}`,
+      message: `"${shown(name)}" breaks the character rule: ${rules.allowed_characters}`,
     });
   }
   const fold = rules.affixes_case_insensitive
@@ -85,7 +100,7 @@ export function checkName(entry: ResourceEntry, name: string): Violation[] | nul
     if (folded.startsWith(fold(prefix))) {
       out.push({
         code: "reserved",
-        message: `"${name}" starts with "${prefix}", a prefix the vendor reserves.`,
+        message: `"${shown(name)}" starts with "${prefix}", a prefix the vendor reserves.`,
       });
     }
   }
@@ -93,7 +108,7 @@ export function checkName(entry: ResourceEntry, name: string): Violation[] | nul
     if (folded.endsWith(fold(suffix))) {
       out.push({
         code: "reserved",
-        message: `"${name}" ends with "${suffix}", a suffix the vendor reserves.`,
+        message: `"${shown(name)}" ends with "${suffix}", a suffix the vendor reserves.`,
       });
     }
   }

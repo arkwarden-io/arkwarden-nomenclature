@@ -1212,7 +1212,7 @@
         "min_length": 1,
         "max_length": 64,
         "length_text": "Trigger names must meet the following requirements: + They must contain only alphanumeric characters and dashes. + They can be 1-64 characters long. + They must begin and end with an alphanumeric character.",
-        "pattern": "^[a-zA-Z0-9-][a-zA-Z0-9-]*$",
+        "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
         "allowed_characters": "Trigger names must meet the following requirements: + They must contain only alphanumeric characters and dashes. + They can be 1-64 characters long. + They must begin and end with an alphanumeric character.",
         "scope": "project",
         "scope_text": "Must be unique within the project."
@@ -3166,7 +3166,7 @@
         "min_length": 1,
         "max_length": 63,
         "length_text": "Must be between 1-63 characters.",
-        "pattern": "^[a-z][a-z0-9-]*$",
+        "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "Must contain only lowercase letters, numbers and hyphens. Must start with a letter. Must end with a number or a letter. Must be between 1-63 characters.",
         "scope": "parent",
         "scope_text": "Must be unique within the customer project / location."
@@ -3200,7 +3200,7 @@
         "min_length": 1,
         "max_length": 63,
         "length_text": "* Must be between 1-63 characters.",
-        "pattern": "^[a-z][a-z0-9-]*$",
+        "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "Entry Link identifier * Must contain only lowercase letters, numbers and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter.",
         "scope": "parent",
         "scope_text": "* Must be unique within the EntryGroup."
@@ -3238,7 +3238,7 @@
         "min_length": 1,
         "max_length": 63,
         "length_text": "* Must be between 1-63 characters.",
-        "pattern": "^[a-z][a-z0-9-]*$",
+        "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The relative resource name of the lake, of the form: projects/{project_number}/locations/{location_id}/lakes/{lake_id}. * Must contain only lowercase letters, numbers and hyphens. * Must start with a letter. * Must end with a number or a letter. * Must be between 1-63 characters.",
         "scope": "parent",
         "scope_text": "* Must be unique within the customer project / location."
@@ -4601,7 +4601,7 @@
         "min_length": 1,
         "max_length": 40,
         "length_text": "* Must be between 1-40 characters.",
-        "pattern": "^[a-z][a-z0-9-]*$",
+        "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The logical name of the Memcached instance in the user project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-40 characters. * Must end with a number or a letter.",
         "scope": "parent",
         "scope_text": "* Must be unique within the user project / location."
@@ -5009,7 +5009,7 @@
         "min_length": 1,
         "max_length": 40,
         "length_text": "* Must be between 1-40 characters.",
-        "pattern": "^[a-z][a-z0-9-]*$",
+        "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The logical name of the Connectivity Test in your project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-40 characters. * Must end with a number or a letter.",
         "scope": "parent",
         "scope_text": "* Must be unique within the customer project"
@@ -5644,7 +5644,7 @@
         "min_length": 1,
         "max_length": 63,
         "length_text": "* Must be between 1-63 characters.",
-        "pattern": "^[a-z][a-z0-9-]*$",
+        "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "Format: `projects/{project_number}/locations/{location}/osPolicyAssignments/{os_policy_assignment_id}` This field is ignored when you create an OS policy assignment. The logical name of the OS policy assignment in the project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter.",
         "scope": "project",
         "scope_text": "* Must be unique within the project."
@@ -5658,7 +5658,7 @@
         "min_length": 1,
         "max_length": 63,
         "length_text": "* Must be between 1-63 characters.",
-        "pattern": "^[a-z][a-z0-9-]*$",
+        "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "When creating a name the following rules apply: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter.",
         "scope": "project",
         "scope_text": "* Must be unique within the project."
@@ -5672,7 +5672,7 @@
         "min_length": 1,
         "max_length": 63,
         "length_text": "* Must be between 1-63 characters.",
-        "pattern": "^[a-z][a-z0-9-]*$",
+        "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "* Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter.",
         "scope": "parent",
         "scope_text": "* Must be unique within the customer project / location"
@@ -5872,7 +5872,7 @@
         "min_length": 1,
         "max_length": 63,
         "length_text": "* Must be between 1-63 characters.",
-        "pattern": "^[a-z][a-z0-9-]*$",
+        "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The logical name of the Redis cluster in the customer project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter.",
         "scope": "parent",
         "scope_text": "* Must be unique within the customer project / location"
@@ -5886,7 +5886,7 @@
         "min_length": 1,
         "max_length": 63,
         "length_text": "* Must be between 1-63 characters.",
-        "pattern": "^[a-z][a-z0-9-]*$",
+        "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The logical name of the ACL policy in the customer project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter.",
         "scope": "parent",
         "scope_text": "* Must be unique within the customer project / location"
@@ -5906,7 +5906,7 @@
         "min_length": 1,
         "max_length": 40,
         "length_text": "* Must be between 1-40 characters.",
-        "pattern": "^[a-z][a-z0-9-]*$",
+        "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The logical name of the Redis instance in the customer project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-40 characters. * Must end with a number or a letter.",
         "scope": "parent",
         "scope_text": "* Must be unique within the customer project / location"
@@ -6685,7 +6685,7 @@
         "min_length": 1,
         "max_length": 64,
         "length_text": "* Must be between 1-64 characters.",
-        "pattern": "^[a-zA-Z][a-zA-Z0-9_-]*$",
+        "pattern": "^[a-zA-Z]([a-zA-Z0-9_-]*[a-zA-Z0-9])?$",
         "allowed_characters": "It has to fulfill the following requirements: * Must contain only letters, numbers, underscores and hyphens. * Must start with a letter. * Must be between 1-64 characters. * Must end with a number or a letter.",
         "scope": "parent",
         "scope_text": "* Must be unique within the customer project and location."

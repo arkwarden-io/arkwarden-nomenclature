@@ -2,13 +2,14 @@
   "$schema": "../../schema/curation-aws.schema.json",
   "resources": {
     "aws_s3_bucket": {
-      "reason": "The S3 model's BucketName shape states no rule; the user guide does. The pattern encodes the length-free character and first/last rules; the reserved prefixes and suffixes the page lists are forbidden_prefixes and forbidden_suffixes, because a pattern without lookahead cannot express them. The IP-address form and the -an suffix (allowed only in an account regional namespace) are not checked.",
+      "reason": "The S3 model's BucketName shape states no rule; the user guide does. The pattern encodes the length-free character and first/last rules; the reserved prefixes and suffixes the page lists are forbidden_prefixes and forbidden_suffixes, because a pattern without lookahead cannot express them. The page's global-namespace sentence gives the scope. The IP-address form and the -an suffix (allowed only in an account regional namespace) are not checked.",
       "rules": {
-        "quote": "Bucket names must be between 3 (min) and 63 (max) characters long. Bucket names can consist only of lowercase letters, numbers, periods (.), and hyphens (-). Bucket names must begin and end with a letter or number. Bucket names must not start with the prefix xn--. Bucket names must not start with the prefix sthree-. Bucket names must not start with the prefix amzn-s3-demo-. Bucket names must not end with the suffix -s3alias. Bucket names must not end with the suffix --ol-s3. Bucket names must not end with the suffix .mrap. Bucket names must not end with the suffix --x-s3. Bucket names must not end with the suffix --table-s3.",
+        "quote": "General purpose buckets exist in a global namespace, which means that each bucket name must be unique across all AWS accounts in all the AWS Regions within a partition. Bucket names must be between 3 (min) and 63 (max) characters long. Bucket names can consist only of lowercase letters, numbers, periods (.), and hyphens (-). Bucket names must begin and end with a letter or number. Bucket names must not start with the prefix xn--. Bucket names must not start with the prefix sthree-. Bucket names must not start with the prefix amzn-s3-demo-. Bucket names must not end with the suffix -s3alias. Bucket names must not end with the suffix --ol-s3. Bucket names must not end with the suffix .mrap. Bucket names must not end with the suffix --x-s3. Bucket names must not end with the suffix --table-s3.",
         "page": "bucket-names",
         "min_length": 3,
         "max_length": 63,
         "pattern": "^[a-z0-9][a-z0-9.-]*[a-z0-9]$",
+        "scope": "global",
         "forbidden_prefixes": ["xn--", "sthree-", "amzn-s3-demo-"],
         "forbidden_suffixes": ["-s3alias", "--ol-s3", ".mrap", "--x-s3", "--table-s3"]
       }
@@ -843,6 +844,15 @@
       "reason": "The name argument is the create call's CreateThingGroupRequest.thingGroupName, whose documentation states no rule; AWS states it as the length and pattern traits of the target shape ThingGroupName.",
       "rules": {
         "member": "com.amazonaws.iot#CreateThingGroupRequest$thingGroupName"
+      }
+    },
+    "aws_kms_alias": {
+      "reason": "The model's AliasNameType shape carries only a length and a character class; CreateAlias states in words that the name must begin with alias/ and must not begin with the reserved alias/aws/. The pattern is the model's own class anchored on the alias/ prefix, and the reserved prefix is forbidden_prefixes because a pattern without lookahead cannot express it. The length is the model's.",
+      "rules": {
+        "quote": "This value must begin with alias/ followed by a name, such as alias/ExampleAlias. Do not include confidential or sensitive information in this field. This field may be displayed in plaintext in CloudTrail logs and other output. The AliasName value must be string of 1-256 characters. It can contain only alphanumeric characters, forward slashes (/), underscores (_), and dashes (-). The alias name cannot begin with alias/aws/.",
+        "member": "com.amazonaws.kms#CreateAliasRequest$AliasName",
+        "pattern": "^alias/[a-zA-Z0-9:/_-]+$",
+        "forbidden_prefixes": ["alias/aws/"]
       }
     },
     "aws_kms_custom_key_store": {

@@ -155,10 +155,22 @@ describe("data/aws", () => {
     ["aws_s3_bucket", "logs--x-s3", false],
     ["aws_s3_bucket", "logs--table-s3", false],
     ["aws_s3_bucket", "logs-xn--s3-demo", true],
+    ["aws_kms_alias", "alias/app-key", true],
+    ["aws_kms_alias", "my-key", false],
+    ["aws_kms_alias", "alias/", false],
+    ["aws_kms_alias", "alias/aws/s3", false],
     ["aws_lambda_function", "a".repeat(65), false],
     ["aws_iam_role", "deploy+ci@prod", true],
   ])("%s %j valid: %s", (type, name, valid) => {
     expect(checkName(awsResource(type)!, name)?.length === 0).toBe(valid);
+  });
+
+  it("says where an S3 bucket name is unique and leaves the scope unknown where AWS says nothing", () => {
+    expect(awsResource("aws_s3_bucket")!.rules).toMatchObject({ scope: "global" });
+    expect(awsResource("aws_s3_bucket")!.rules!.scope_text).toMatch(
+      /unique across all AWS accounts/,
+    );
+    expect(awsResource("aws_sqs_queue")!.rules).toMatchObject({ scope: "other", scope_text: "" });
   });
 
   it("names its sources with their licences", () => {

@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import {
   adjacentRepetition,
+  dialectProblem,
   disambiguate,
   docText,
   explicitClasses,
@@ -194,6 +195,32 @@ describe("unportable", () => {
     expect(unportable("^[\\w+=,.@-]+$")).toBeNull();
     expect(unportable("^[\\s\\S]*$")).toBeNull();
     expect(unportable("^[ \\t\\f\\r]*[^ \\t\\n\\r\\f][^\\n]*$")).toBeNull();
+  });
+});
+
+describe("dialectProblem", () => {
+  it.each([
+    ["^[\\p{L}]+$", "a Unicode class"],
+    ["^a\\u0041$", "a Unicode escape"],
+    ["^(?!a)b$", "a lookaround"],
+    ["^(?i)a$", "an inline flag"],
+    ["^(a)\\1$", "a back-reference"],
+    ["^[[:alpha:]]$", "a POSIX class"],
+    ["^[a-z]+\\s?$", "`\\s`, `\\S` or `.`, which JavaScript and RE2 read differently"],
+    ["^\\S+$", "`\\s`, `\\S` or `.`, which JavaScript and RE2 read differently"],
+    ["^a.b$", "`\\s`, `\\S` or `.`, which JavaScript and RE2 read differently"],
+  ])("refuses %s (%s)", (pattern, why) => {
+    expect(dialectProblem(pattern)).toBe(why);
+  });
+
+  it("keeps escaped dots, dots in a class and the whole [\\s\\S] class", () => {
+    for (const p of ["^[a-z]+\\.[a-z]+$", "^[a-z.]+$", "^[\\s\\S]*$", "^[\\S\\s]+$"])
+      expect(dialectProblem(p), p).toBeNull();
+  });
+
+  it("leaves anchoring and repetition to unportable", () => {
+    expect(dialectProblem("[a-z]+")).toBeNull();
+    expect(unportable("[a-z]+")).not.toBeNull();
   });
 });
 

@@ -67,7 +67,8 @@ export function parseAbbreviations(markdown: string): AbbreviationRow[] {
   const rows: AbbreviationRow[] = [];
   for (const line of markdown.split("\n")) {
     const c = cells(line);
-    if (c.length !== 3 || isSeparator(c)) continue;
+    if (c.length === 0 || isSeparator(c)) continue;
+    if (c.length !== 3) throw new Error(`abbreviation row without three cells: ${line.trim()}`);
     const [label, namespace, abbreviation] = c as [string, string, string];
     if (label === "Resource") continue;
     // `<*descriptive*>` and `<*DNS domain name*>`: Microsoft recommends a name, not
@@ -99,7 +100,11 @@ export function parseNameRules(markdown: string): NameRuleRow[] {
       namespace = heading[1]!;
       continue;
     }
-    if (!line.startsWith(">")) continue;
+    if (!line.startsWith(">")) {
+      if (cells(line).length > 0)
+        throw new Error(`name rule table row outside a quoted table: ${line.trim()}`);
+      continue;
+    }
     const c = cells(line);
     if (c.length === 0 || isSeparator(c) || c[0] === "Entity") continue;
     if (c.length !== 4) throw new Error(`name rule row without four cells: ${line.trim()}`);
@@ -162,4 +167,23 @@ export function normaliseScope(text: string): Scope {
     return "other";
   }
   return "parent";
+}
+
+/**
+ * Microsoft's "consecutive hyphens aren't allowed" is not in the AVM utility's regular
+ * expressions. They all have one shape, `^(?:S|S[C]*E)$` (a first class, a middle class
+ * with the hyphen, a last class), and this rewrites it to `^(?:S|S(?:N|-N)*)$`, where N is
+ * the middle class without the hyphen. Every hyphen is then followed by a letter or digit,
+ * so there are no consecutive hyphens and the name cannot end in one, which is what
+ * Microsoft's page says of each of these types. No lookarounds, so RE2 reads it the same.
+ * Null when the pattern has any other shape: the caller must not guess.
+ */
+export function withoutConsecutiveHyphens(pattern: string): string | null {
+  const m = /^\^\(\?:(\[[^\]]+\])\|\1(\[[^\]]+\])\*(\[[^\]]+\])\)\$$/.exec(pattern);
+  if (!m) return null;
+  const [, first, middle] = m as unknown as [string, string, string];
+  if (!middle.includes("\\-")) return null;
+  const word = middle.replace("\\-", "");
+  if (word === "[]") return null;
+  return `^(?:${first}|${first}(?:${word}|-${word})*)$`;
 }

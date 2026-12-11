@@ -77,7 +77,7 @@ checked against the live page every week. Open items are in [`data/google/REPORT
 
 Every pattern in the data runs in JavaScript without flags and in Go's RE2: no lookarounds,
 back-references, Unicode classes, or `\s`, `\S` and `.` (which the two read differently; the data
-spells them out as classes). A test runs every pattern against long names built to make a
+spells them out as classes, apart from the whole-class `[\s\S]`, which means every character in both). A test runs every pattern against long names built to make a
 backtracking engine slow, because Refactor runs them on names from pull requests. The checker also
 runs the length rules first and never hands a pattern a name over its maximum or over 4096 characters.
 
@@ -105,6 +105,7 @@ AWS publishes no naming table and no abbreviations. Its rules are in its API mod
 - **Reserved prefixes and suffixes** (`xn--` and `-s3alias` on S3 buckets, `sg-` on security groups,
   `internal-` on load balancers) are set in curation as `forbidden_prefixes` and `forbidden_suffixes`;
   each must appear in the quoted words.
+- **Scope**: AWS's API models state no uniqueness rule, so an `aws` entry has `scope: "other"` with an empty `scope_text`, which means unknown, unless curation quotes a docs page that says where the name is unique (S3 buckets: `global`).
 - **No abbreviations**: every `aws` entry has `abbreviation: null`. Use your own `pattern`.
 
 Open items are in [`data/aws/REPORT.md`](data/aws/REPORT.md).

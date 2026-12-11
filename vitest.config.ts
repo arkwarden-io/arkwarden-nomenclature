@@ -12,6 +12,7 @@ export default defineConfig({
         "scripts/azure/**/*.ts",
         "scripts/google/**/*.ts",
         "scripts/aws/**/*.ts",
+        "scripts/drift.ts",
       ],
       exclude: ["**/*.test.ts", "src/types.ts"],
       // A ratchet, not a target: raise it as coverage rises, never lower it to pass.

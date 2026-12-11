@@ -5,6 +5,7 @@ import {
   checkName,
   conditionHolds,
   MAX_PATTERN_INPUT,
+  MAX_SHOWN_NAME,
   UNBOUNDED_LENGTH,
 } from "./check.ts";
 import type { ResourceEntry } from "./types.ts";
@@ -23,6 +24,32 @@ const storage: ResourceEntry = {
     scope_text: "global",
   },
 };
+
+describe("checkName messages", () => {
+  const messages = (name: string): string[] => checkName(storage, name)!.map((v) => v.message);
+
+  it("cuts a long name down instead of repeating all of it", () => {
+    const [message] = messages("a".repeat(5_000_000));
+    expect(message).toBe(
+      `"${"a".repeat(MAX_SHOWN_NAME)}…" has 5000000 characters; the maximum is 24.`,
+    );
+  });
+
+  it("keeps a name of exactly the shown length whole", () => {
+    expect(messages("A".repeat(MAX_SHOWN_NAME))[0]).toContain(`"${"A".repeat(MAX_SHOWN_NAME)}"`);
+  });
+
+  it("replaces control characters and backticks so a name cannot break the Markdown around it", () => {
+    const [message] = messages("St```\n@x\u0000\u2028-");
+    expect(message).toContain("\"St'''\uFFFD@x\uFFFD\uFFFD-\"");
+    expect(message).not.toMatch(/[`\n\p{Cc}\u2028]/u);
+  });
+
+  it("cuts by characters, not UTF-16 units", () => {
+    const [message] = messages("😀".repeat(MAX_SHOWN_NAME + 1));
+    expect(message).toContain(`"${"😀".repeat(MAX_SHOWN_NAME)}…"`);
+  });
+});
 
 describe("checkName", () => {
   it("accepts a valid name", () => {

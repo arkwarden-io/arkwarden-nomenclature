@@ -86,6 +86,39 @@ describe("data/azure", () => {
     expect(checkName(storage, "st-app-prod")?.map((v) => v.code)).toEqual(["characters"]);
   });
 
+  it("rejects consecutive hyphens wherever Microsoft says they are not allowed and a pattern exists", () => {
+    const checked: string[] = [];
+    for (const [type, entry] of Object.entries(azure.resources)) {
+      const rules = entry.rules;
+      if (!rules?.pattern || !/consecutive hyphens/i.test(rules.allowed_characters)) continue;
+      checked.push(type);
+      expect(new RegExp(rules.pattern).test("a--b"), `${type}: ${rules.pattern}`).toBe(false);
+    }
+    expect(checked).toEqual(
+      expect.arrayContaining([
+        "azurerm_key_vault",
+        "azurerm_storage_container",
+        "azurerm_storage_share",
+      ]),
+    );
+  });
+
+  it.each([
+    ["azurerm_key_vault", "kv--prod", "kv-prod"],
+    ["azurerm_storage_container", "logs--archive", "logs-archive"],
+    ["azurerm_storage_share", "logs--archive", "logs-archive"],
+  ])("checks hyphens in %s names", (type, doubled, single) => {
+    const entry = azureResource(type)!;
+    expect(checkName(entry, doubled)?.map((v) => v.code)).toEqual(["characters"]);
+    expect(checkName(entry, single)).toEqual([]);
+  });
+
+  it("rejects a storage container name ending in a hyphen", () => {
+    expect(
+      checkName(azureResource("azurerm_storage_container")!, "logs-")?.map((v) => v.code),
+    ).toEqual(["characters"]);
+  });
+
   it("has nothing for types without a name argument", () => {
     expect(azureResource("azurerm_subnet_network_security_group_association")).toBeUndefined();
     expect(azureResource("toString")).toBeUndefined();
