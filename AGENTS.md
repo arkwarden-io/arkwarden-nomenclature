@@ -37,6 +37,13 @@ member's target shape (or of the member itself), checked as any model pattern is
 can be curated on that entry. `sources.json` `models.paths` lists every model a mapping imports and
 every model a curated member cites; the generator fails on a path nothing reads.
 
+Each `data/<cloud>/.terraform.lock.hcl` holds the hashes of the pinned provider, and the generators
+run `terraform init -lockfile=readonly` with it, so they never install an unlisted binary. Bumping a
+provider means moving `sources.json` and the lock file together, after vetting the release:
+`terraform providers lock -platform=linux_amd64 -platform=darwin_arm64 -platform=darwin_amd64
+-platform=windows_amd64` in a directory that pins the new version. The weekly drift run lists newer
+provider releases as information only.
+
 The `upstream` workflow regenerates on every pull request that touches the data or the generator
 and fails when the committed files differ.
 

@@ -3,8 +3,11 @@
 // Lists the pinned inputs of every rule set that have a newer upstream version:
 // a newer commit touching the pinned file, or a newer provider release. It also
 // checks that the docs pages a rule set quotes (sources.json `pages`) still say
-// what it quotes. Exits 1 when anything moved, so a scheduled run fails as the
-// reminder to bump data/<cloud>/sources.json. Uses only Node built-ins.
+// what it quotes. Exits 1 when an input commit or a quoted page moved, so a
+// scheduled run fails as the reminder to bump data/<cloud>/sources.json. A newer
+// provider release is only reported: the pinned providers and the hashes in each
+// data/<cloud>/.terraform.lock.hcl are moved by hand, after the release is vetted.
+// Uses only Node built-ins.
 
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -60,13 +63,16 @@ async function latestProvider(source: string): Promise<string> {
 }
 
 const stale: string[] = [];
+const providers: string[] = [];
 for (const cloud of readdirSync(join(root, "data"))) {
   const sources = JSON.parse(
     readFileSync(join(root, "data", cloud, "sources.json"), "utf8"),
   ) as Sources;
   const provider = await latestProvider(sources.provider.source);
   if (provider !== sources.provider.version) {
-    stale.push(`${cloud}: ${sources.provider.source} ${sources.provider.version} → ${provider}`);
+    providers.push(
+      `${cloud}: ${sources.provider.source} ${sources.provider.version} → ${provider}`,
+    );
   }
   for (const [name, input] of Object.entries(sources.inputs)) {
     if (input.follows_provider) continue;
@@ -88,6 +94,11 @@ for (const cloud of readdirSync(join(root, "data"))) {
   }
 }
 
+if (providers.length > 0) {
+  console.log(
+    `Newer provider releases (information only; bump the pin and the lock file once vetted):\n  ${providers.join("\n  ")}`,
+  );
+}
 if (stale.length > 0) {
   console.log(
     `Newer upstream inputs (bump data/<cloud>/sources.json, regenerate, review):\n  ${stale.join("\n  ")}`,

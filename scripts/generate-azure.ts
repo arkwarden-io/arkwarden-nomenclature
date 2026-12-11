@@ -12,7 +12,15 @@
 // page, then review the diff of rules.json and REPORT.md.
 
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
@@ -88,10 +96,17 @@ function providerSchema(
       join(dir, "main.tf"),
       `terraform {\n  required_providers {\n    ${name} = {\n      source  = "${provider.source}"\n      version = "= ${provider.version}"\n    }\n  }\n}\n`,
     );
-    execFileSync("terraform", ["init", "-input=false", "-backend=false", "-no-color"], {
-      cwd: dir,
-      stdio: "ignore",
-    });
+    // The committed lock file holds the provider's hashes; with -lockfile=readonly, init
+    // fails rather than install a provider the lock file does not list.
+    copyFileSync(join(dataDir, ".terraform.lock.hcl"), join(dir, ".terraform.lock.hcl"));
+    execFileSync(
+      "terraform",
+      ["init", "-input=false", "-backend=false", "-lockfile=readonly", "-no-color"],
+      {
+        cwd: dir,
+        stdio: "ignore",
+      },
+    );
     const out = execFileSync("terraform", ["providers", "schema", "-json"], {
       cwd: dir,
       maxBuffer: 512 * 1024 * 1024,
