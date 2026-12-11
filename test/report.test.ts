@@ -34,6 +34,7 @@ const empty: Report = {
   avmLengthDisagreement: [],
   avmPatternConflict: [],
   noVendorType: [],
+  unconsumedRows: [],
 };
 
 describe("renderReport", () => {
@@ -50,5 +51,15 @@ describe("renderReport", () => {
     expect(md).toContain("## No Azure resource type (1)");
     expect(md).toContain("- azurerm_thing");
     expect(md).toContain("## Ambiguous abbreviations\n\nNone.");
+    expect(md).toContain("## Rows no Terraform type uses\n\nNone.");
+  });
+
+  it("lists the rows no Terraform type uses", () => {
+    const md = renderReport(ruleSet, {
+      ...empty,
+      unconsumedRows: ["name rules (Microsoft.Example/things)"],
+    });
+    expect(md).toContain("## Rows no Terraform type uses (1)");
+    expect(md).toContain("- name rules (Microsoft.Example/things)");
   });
 });

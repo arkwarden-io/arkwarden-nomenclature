@@ -91,6 +91,29 @@ describe("build", () => {
     ]);
   });
 
+  it("reports the rows no Terraform type uses", () => {
+    const { report } = build(
+      inputs({
+        abbreviations: [
+          ...inputs().abbreviations,
+          row("Example thing", "Microsoft.Example/things", "ex"),
+          row("Curated thing", "Microsoft.Example/curated", "cu"),
+        ],
+        nameRules: [
+          ...inputs().nameRules,
+          rule("Microsoft.Example/things", "1-10"),
+          rule("Microsoft.Example/things", "1-20"),
+        ],
+        curation: { azurerm_thing: { reason: "a reason", abbreviation_row: "Curated thing" } },
+      }),
+    );
+    expect(report.unconsumedRows).toEqual([
+      'abbreviation ex "Example thing" (Microsoft.Example/things)',
+      "name rules (Microsoft.Example/things)",
+    ]);
+    expect(build(inputs()).report.unconsumedRows).toEqual([]);
+  });
+
   it("reports several plain rows instead of guessing", () => {
     const { resources, report } = build(inputs());
     expect(resources.azurerm_lb?.abbreviation).toBeNull();

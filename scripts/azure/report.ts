@@ -64,5 +64,10 @@ export function renderReport(ruleSet: RuleSet, report: Report): string {
       "aztft does not map these Terraform types, so they carry no rules or abbreviation.",
       report.noVendorType,
     ),
+    section(
+      "Rows no Terraform type uses",
+      "Rows read from Microsoft's pages whose Azure type is the vendor type of no azurerm resource and that no curation names. One here that a Terraform type should use points at a gap in the mapping.",
+      report.unconsumedRows,
+    ),
   ].join("\n");
 }
