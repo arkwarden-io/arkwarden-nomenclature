@@ -161,7 +161,7 @@ function patternFromWords(rules: string[]): string | null {
   if (!set) return null;
   const letter = set.cls.includes("A-Z") && !set.lower ? "a-zA-Z" : "a-z";
   const firstLetter =
-    /(?:first character (?:must be )?an? (?:lower ?-?case )?letter(?! or)|must (?:start|begin) with an? (?:lower ?-?case )?letter(?! or)|should not start with a number|first character cannot be a number)/i.test(
+    /(?:first character (?:must be )?an? (?:lower ?-?case )?letter(?! or)|(?:start|begin)s? with an? (?:lower ?-?case )?letter(?! or)|(?:should|must) not start with a number|first character cannot be a number)/i.test(
       text,
     );
   const lastAlnum =
@@ -169,9 +169,15 @@ function patternFromWords(rules: string[]): string | null {
       text,
     );
   const firstAlnum =
-    /(?:start|begin) and end with an? (?:alphanumeric|letter or (?:a )?number)/i.test(text);
+    /(?:(?:start|begin) and end with an? (?:alphanumeric|letter or (?:a )?number)|(?:start|begin)s? with an? alphanumeric|first character (?:has to be|must be|is) (?:an? )?alphanumeric)/i.test(
+      text,
+    );
+  // A first-character rule in a form not read above (a letter "or underscore") would be
+  // dropped, leaving a pattern that accepts names Google rejects: keep Google's words.
+  if (!firstLetter && !firstAlnum && /first character|(?:start|begin)s? with/i.test(text))
+    return null;
   const first = firstLetter
-    ? text.match(/should not start with a number|first character cannot be a number/i)
+    ? text.match(/(?:should|must) not start with a number|first character cannot be a number/i)
       ? `[${set.cls.replace("0-9", "")}]`
       : `[${letter}]`
     : firstAlnum

@@ -4277,7 +4277,7 @@
         "min_length": null,
         "max_length": 100,
         "length_text": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods.",
-        "pattern": "^[a-zA-Z0-9_.-][a-zA-Z0-9_.-]*$",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. Bucket identifiers must start with an alphanumeric character.",
         "scope": "other",
         "scope_text": ""
@@ -4291,7 +4291,7 @@
         "min_length": null,
         "max_length": 100,
         "length_text": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods.",
-        "pattern": "^[a-zA-Z0-9_.-][a-zA-Z0-9_.-]*$",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. First character has to be alphanumeric.",
         "scope": "other",
         "scope_text": ""
@@ -4319,7 +4319,7 @@
         "min_length": null,
         "max_length": 100,
         "length_text": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods.",
-        "pattern": "^[a-zA-Z0-9_.-][a-zA-Z0-9_.-]*$",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. Bucket identifiers must start with an alphanumeric character.",
         "scope": "other",
         "scope_text": ""
@@ -4333,7 +4333,7 @@
         "min_length": null,
         "max_length": 100,
         "length_text": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods.",
-        "pattern": "^[a-zA-Z0-9_.-][a-zA-Z0-9_.-]*$",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. First character has to be alphanumeric.",
         "scope": "other",
         "scope_text": ""
@@ -4375,7 +4375,7 @@
         "min_length": null,
         "max_length": 100,
         "length_text": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods.",
-        "pattern": "^[a-zA-Z0-9_.-][a-zA-Z0-9_.-]*$",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. First character has to be alphanumeric.",
         "scope": "other",
         "scope_text": ""
@@ -4435,7 +4435,7 @@
         "min_length": null,
         "max_length": 100,
         "length_text": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods.",
-        "pattern": "^[a-zA-Z0-9_.-][a-zA-Z0-9_.-]*$",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. Bucket identifiers must start with an alphanumeric character.",
         "scope": "other",
         "scope_text": ""
@@ -4449,7 +4449,7 @@
         "min_length": null,
         "max_length": 100,
         "length_text": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods.",
-        "pattern": "^[a-zA-Z0-9_.-][a-zA-Z0-9_.-]*$",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. First character has to be alphanumeric.",
         "scope": "other",
         "scope_text": ""
@@ -4477,7 +4477,7 @@
         "min_length": null,
         "max_length": 100,
         "length_text": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods.",
-        "pattern": "^[a-zA-Z0-9_.-][a-zA-Z0-9_.-]*$",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. Bucket identifiers must start with an alphanumeric character.",
         "scope": "other",
         "scope_text": ""
@@ -4491,7 +4491,7 @@
         "min_length": null,
         "max_length": 100,
         "length_text": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods.",
-        "pattern": "^[a-zA-Z0-9_.-][a-zA-Z0-9_.-]*$",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. First character has to be alphanumeric.",
         "scope": "other",
         "scope_text": ""
@@ -4805,7 +4805,7 @@
         "min_length": null,
         "max_length": 63,
         "length_text": "Must contain only letters, numbers, and hyphen, with the first character a letter or underscore, the last a letter or underscore or a number, and a 63 character maximum.",
-        "pattern": "^[a-zA-Z0-9-][a-zA-Z0-9-]*$",
+        "pattern": null,
         "allowed_characters": "Format: `projects/{project_number}/locations/{location_id}/hostGroups/{host_group_id}`. Must contain only letters, numbers, and hyphen, with the first character a letter or underscore, the last a letter or underscore or a number, and a 63 character maximum.",
         "scope": "parent",
         "scope_text": "Must be unique within the parent resource."
@@ -4861,7 +4861,7 @@
         "min_length": null,
         "max_length": 63,
         "length_text": "Must contain only letters, numbers, underscore and hyphen, with the first character a letter or underscore, the last a letter or underscore or a number, and a 63 character maximum.",
-        "pattern": "^[a-zA-Z0-9_-][a-zA-Z0-9_-]*$",
+        "pattern": null,
         "allowed_characters": "Format: `projects/{project_number}/locations/{location_id}/volumes/volumes/{volume_id}/quotaRules/{quota_rule_id}`. Must contain only letters, numbers, underscore and hyphen, with the first character a letter or underscore, the last a letter or underscore or a number, and a 63 character maximum.",
         "scope": "parent",
         "scope_text": "Must be unique within the parent resource."
@@ -5107,7 +5107,7 @@
         "min_length": 1,
         "max_length": 63,
         "length_text": "This value must be 1-63 characters long, start with a lowercase letter, contain only lowercase letters, numbers, and hyphens, and cannot end with a hyphen.",
-        "pattern": "^[a-z0-9-]([a-z0-9-]*[a-z0-9])?$",
+        "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "This value must be 1-63 characters long, start with a lowercase letter, contain only lowercase letters, numbers, and hyphens, and cannot end with a hyphen.",
         "scope": "other",
         "scope_text": ""
@@ -5121,7 +5121,7 @@
         "min_length": 1,
         "max_length": 63,
         "length_text": "This value must be 1-63 characters long, start with a lowercase letter, contain only lowercase letters, numbers, and hyphens, and cannot end with a hyphen.",
-        "pattern": "^[a-z0-9-]([a-z0-9-]*[a-z0-9])?$",
+        "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "This value must be 1-63 characters long, start with a lowercase letter, contain only lowercase letters, numbers, and hyphens, and cannot end with a hyphen.",
         "scope": "other",
         "scope_text": ""
@@ -5211,7 +5211,7 @@
         "min_length": 1,
         "max_length": 63,
         "length_text": "This value must be 1 to 63 characters long, contain only lowercase letters, numbers, and hyphens, and must not start with a number.",
-        "pattern": "^[a-z0-9-][a-z0-9-]*$",
+        "pattern": "^[a-z-][a-z0-9-]*$",
         "allowed_characters": "This value must be 1 to 63 characters long, contain only lowercase letters, numbers, and hyphens, and must not start with a number.",
         "scope": "other",
         "scope_text": ""
@@ -5225,7 +5225,7 @@
         "min_length": 1,
         "max_length": 63,
         "length_text": "This value must be 1 to 63 characters long, contain only lowercase letters, numbers, and hyphens, and must not start with a number.",
-        "pattern": "^[a-z0-9-][a-z0-9-]*$",
+        "pattern": "^[a-z-][a-z0-9-]*$",
         "allowed_characters": "This value must be 1 to 63 characters long, contain only lowercase letters, numbers, and hyphens, and must not start with a number.",
         "scope": "other",
         "scope_text": ""
