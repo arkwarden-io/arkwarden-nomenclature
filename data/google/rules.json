@@ -796,7 +796,7 @@
         "min_length": null,
         "max_length": 64,
         "length_text": "Max length is 64 characters.",
-        "pattern": "^[a-z0-9-][a-z0-9-]*$",
+        "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "This field must only contain lower case alphanumeric characters or dashes. The first and last character cannot be a dash. Max length is 64 characters.",
         "scope": "other",
         "scope_text": ""
@@ -6469,7 +6469,7 @@
         "min_length": null,
         "max_length": 60,
         "length_text": "This value may be up to 60 characters, and valid characters are `[a-z0-9_]`.",
-        "pattern": "^(?:[a-z0-9_]+)$",
+        "pattern": "^[a-z_][a-z0-9_]*$",
         "allowed_characters": "This value may be up to 60 characters, and valid characters are `[a-z0-9_]`. The first character cannot be a number.",
         "scope": "region",
         "scope_text": "The value must be unique within the project and location."
@@ -6483,7 +6483,7 @@
         "min_length": null,
         "max_length": 60,
         "length_text": "This value may be up to 60 characters, and valid characters are `[a-z0-9_]`.",
-        "pattern": "^(?:[a-z0-9_]+)$",
+        "pattern": "^[a-z_][a-z0-9_]*$",
         "allowed_characters": "This value may be up to 60 characters, and valid characters are `[a-z0-9_]`. The first character cannot be a number.",
         "scope": "parent",
         "scope_text": "The value must be unique within a FeatureOnlineStore."
@@ -6497,7 +6497,7 @@
         "min_length": null,
         "max_length": 60,
         "length_text": "This value may be up to 60 characters, and valid characters are `[a-z0-9_]`.",
-        "pattern": "^(?:[a-z0-9_]+)$",
+        "pattern": "^[a-z_][a-z0-9_]*$",
         "allowed_characters": "This value may be up to 60 characters, and valid characters are `[a-z0-9_]`. The first character cannot be a number.",
         "scope": "region",
         "scope_text": "The value must be unique within the project and location."
@@ -6511,7 +6511,7 @@
         "min_length": null,
         "max_length": null,
         "length_text": "",
-        "pattern": "^(?:[a-z0-9_]+)$",
+        "pattern": "^[a-z_][a-z0-9_]*$",
         "allowed_characters": "The entity_type can be up to 64 characters long and can consist only of ASCII Latin letters A-Z and a-z and underscore(_), and ASCII digits 0-9 starting with a letter. This value may be up to 60 characters, and valid characters are `[a-z0-9_]`. The first character cannot be a number.",
         "scope": "parent",
         "scope_text": "The value must be unique within a featurestore."
@@ -6559,7 +6559,7 @@
         "min_length": null,
         "max_length": 63,
         "length_text": "This value may be up to 63 characters, and valid characters are `[a-z0-9-]`.",
-        "pattern": "^(?:[a-z0-9-]+)$",
+        "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "This value may be up to 63 characters, and valid characters are `[a-z0-9-]`. The first character cannot be a number or hyphen. The last character must be a letter or a number.",
         "scope": "other",
         "scope_text": ""

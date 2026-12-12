@@ -2,6 +2,7 @@
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   type GetJson,
@@ -110,12 +111,28 @@ describe("quotes and pages of a rule set", () => {
 });
 
 describe("the committed rule sets", () => {
-  const data = new URL("../data/", import.meta.url).pathname;
+  const data = fileURLToPath(new URL("../data/", import.meta.url));
 
   it.each(readdirSync(data))("list every page their curation cites (%s)", (cloud) => {
     const dir = join(data, cloud);
     const sources = JSON.parse(readFileSync(join(dir, "sources.json"), "utf8")) as Sources;
     expect(unlistedPages(dir, sources)).toEqual([]);
+  });
+
+  // The generators run `terraform init -lockfile=readonly` with this file, so a provider
+  // binary is installed only when its hash is listed here.
+  it.each(readdirSync(data))("lock the pinned provider with hashes (%s)", (cloud) => {
+    const dir = join(data, cloud);
+    const { provider } = JSON.parse(readFileSync(join(dir, "sources.json"), "utf8")) as Sources;
+    const lock = readFileSync(join(dir, ".terraform.lock.hcl"), "utf8");
+    const blocks = [...lock.matchAll(/^provider "([^"]+)" \{([\s\S]*?)^\}/gm)];
+    expect(blocks.map((b) => b[1])).toEqual([`registry.terraform.io/${provider.source}`]);
+    const body = blocks[0]![2]!;
+    expect(body).toMatch(new RegExp(`^\\s*version\\s*=\\s*"${provider.version}"$`, "m"));
+    expect(body).toMatch(new RegExp(`^\\s*constraints\\s*=\\s*"${provider.version}"$`, "m"));
+    // h1: one per platform locked (Linux for CI, macOS and Windows for contributors).
+    expect(body.match(/"h1:/g)?.length ?? 0).toBeGreaterThanOrEqual(4);
+    expect(body).toMatch(/"zh:[0-9a-f]{64}"/);
   });
 
   it("has data folders to check", () => {

@@ -10,7 +10,10 @@ name: upstream
 # - Every Monday, look for newer versions of the pinned inputs (Microsoft's
 #   pages, the AVM data, aztft, Google's discovery documents, the providers),
 #   and check that the Google docs pages still say what the data quotes; fail
-#   with the list, so the failing run is the reminder to bump sources.json.
+#   with the list, so the failing run is the reminder to bump sources.json. A
+#   newer provider release is listed as information and does not fail the run:
+#   the generators install only the providers whose hashes are in the committed
+#   data/<cloud>/.terraform.lock.hcl.
 
 on:
   pull_request:

@@ -99,7 +99,7 @@ describe("data/google", () => {
 
   it("rejects a name ending in a hyphen wherever Google says the name must end in a letter or number", () => {
     const ends =
-      /(?:must |should )?end with an? (?:lower ?-?case )?(?:letter|number|digit|alphanumeric)|begin and end with an? alphanumeric|start and end with an? (?:alphanumeric|letter)/i;
+      /(?:must |should )?end with an? (?:lower ?-?case )?(?:letter|number|digit|alphanumeric)|begin and end with an? alphanumeric|start and end with an? (?:alphanumeric|letter)|last character (?:must be|is) an? (?:lower ?-?case )?(?:letter|number|digit|alphanumeric)|first and last characters? (?:cannot|must not|can ?not|may not) be/i;
     const checked: string[] = [];
     for (const [type, entry] of Object.entries(google.resources)) {
       const rules = entry.rules;
@@ -123,13 +123,33 @@ describe("data/google", () => {
         "google_os_config_os_policy_assignment",
         "google_os_config_patch_deployment",
         "google_cloudbuild_trigger",
+        "google_bigquery_capacity_commitment",
+        "google_vertex_ai_semantic_governance_policy",
+      ]),
+    );
+  });
+
+  it("rejects a name starting with a hyphen wherever Google says the first character cannot be one", () => {
+    const starts =
+      /first and last characters? (?:cannot|must not|can ?not|may not) be an? (?:hyphen|dash)|first character cannot be a number or (?:a )?(?:hyphen|dash)|(?:start|begin) and end with an? (?:alphanumeric|letter)/i;
+    const checked: string[] = [];
+    for (const [type, entry] of Object.entries(google.resources)) {
+      const rules = entry.rules;
+      if (!rules?.pattern || !starts.test(rules.allowed_characters)) continue;
+      checked.push(type);
+      expect(new RegExp(rules.pattern).test("-a"), `${type}: ${rules.pattern}`).toBe(false);
+    }
+    expect(checked).toEqual(
+      expect.arrayContaining([
+        "google_bigquery_capacity_commitment",
+        "google_vertex_ai_semantic_governance_policy",
       ]),
     );
   });
 
   it("rejects a name that does not start with a letter wherever Google says it must", () => {
     const starts =
-      /(?:start|begin)s? with an? (?:lower ?-?case )?letter|first character (?:must be )?an? (?:lower ?-?case )?letter(?! or)/i;
+      /(?:start|begin)s? with an? (?:lower ?-?case )?letter|first character (?:must be )?an? (?:lower ?-?case )?letter(?! or)|first character cannot be a number or (?:a )?(?:hyphen|dash)/i;
     const checked: string[] = [];
     for (const [type, entry] of Object.entries(google.resources)) {
       const rules = entry.rules;
@@ -177,6 +197,24 @@ describe("data/google", () => {
     const entry = googleResource(type)!;
     expect(checkName(entry, "cache-")?.map((v) => v.code)).toEqual(["characters"]);
     expect(checkName(entry, "cache-1")).toEqual([]);
+  });
+
+  it("checks hyphens at either end of a capacity commitment and a semantic governance policy", () => {
+    const commitment = googleResource("google_bigquery_capacity_commitment")!;
+    expect(checkName(commitment, "commit-1")).toEqual([]);
+    expect(checkName(commitment, "1-commit")).toEqual([]);
+    for (const name of ["-commit", "commit-"])
+      expect(
+        checkName(commitment, name)?.map((v) => v.code),
+        name,
+      ).toEqual(["characters"]);
+    const policy = googleResource("google_vertex_ai_semantic_governance_policy")!;
+    expect(checkName(policy, "policy-1")).toEqual([]);
+    for (const name of ["-policy", "policy-", "1-policy"])
+      expect(
+        checkName(policy, name)?.map((v) => v.code),
+        name,
+      ).toEqual(["characters"]);
   });
 
   it("leaves a part of another type's resource without its rules or abbreviation", () => {

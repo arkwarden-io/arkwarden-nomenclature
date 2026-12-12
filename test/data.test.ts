@@ -32,6 +32,28 @@ describe("data/azure", () => {
     expect(ok).toBe(true);
   });
 
+  // A floor, raised as coverage grows: a page reformat that the parsers read as fewer
+  // rows (without throwing) shows up here as types losing their rules.
+  it("keeps at least as many types with rules and abbreviations as before", () => {
+    const entries = Object.values(azure.resources);
+    const withRules = entries.filter((e) => e.rules !== null);
+    expect(withRules.length).toBeGreaterThanOrEqual(353);
+    expect(
+      entries.filter((e) => e.abbreviation !== null || e.abbreviation_variants).length,
+    ).toBeGreaterThanOrEqual(188);
+    const floors: Record<string, number> = {
+      "Microsoft.DataFactory": 47,
+      "Microsoft.Network": 40,
+      "Microsoft.StreamAnalytics": 19,
+      "Microsoft.Compute": 17,
+      "Microsoft.Automation": 16,
+    };
+    for (const [namespace, floor] of Object.entries(floors)) {
+      const n = withRules.filter((e) => e.vendor_type?.startsWith(`${namespace}/`)).length;
+      expect(n, namespace).toBeGreaterThanOrEqual(floor);
+    }
+  });
+
   it("keeps every pattern compilable and every length range ordered", () => {
     for (const [type, entry] of Object.entries(azure.resources)) {
       const rules = entry.rules;

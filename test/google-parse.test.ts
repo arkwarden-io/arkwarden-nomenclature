@@ -111,6 +111,14 @@ describe("parseRuleText", () => {
     );
   });
 
+  it("adds the first and last character rules to a lone character class", () => {
+    expect(
+      rulesOf(
+        "This value may be up to 63 characters, and valid characters are `[a-z0-9-]`. The first character cannot be a number or hyphen. The last character must be a letter or a number.",
+      ),
+    ).toMatchObject({ max_length: 63, pattern: "^[a-z]([a-z0-9-]*[a-z0-9])?$" });
+  });
+
   it.each([
     ["a Unicode class", "Captured by the regular expression: `[\\p{L}]+`."],
     ["a lookahead", "Must match the regular expression `(?=a)[a-z]+`."],
@@ -189,6 +197,10 @@ describe("parseRuleText", () => {
     ],
     [
       "It must consist of lower case alphanumeric characters or dashes. It must start and end with an alphanumeric character.",
+      "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+    ],
+    [
+      "This field must only contain lower case alphanumeric characters or dashes. The first and last character cannot be a dash. Max length is 64 characters.",
       "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
     ],
     [

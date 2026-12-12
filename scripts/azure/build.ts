@@ -77,6 +77,11 @@ export interface Report {
   avmPatternConflict: string[];
   /** Types aztft does not map to a vendor type. */
   noVendorType: string[];
+  /**
+   * Rows read from Microsoft's pages that no Terraform type uses: their Azure type is
+   * not the vendor type of any azurerm resource, and no curation names the row.
+   */
+  unconsumedRows: string[];
 }
 
 export interface BuildResult {
@@ -105,6 +110,7 @@ export function build(inputs: Inputs): BuildResult {
     avmLengthDisagreement: [],
     avmPatternConflict: [],
     noVendorType: [],
+    unconsumedRows: [],
   };
 
   const abbreviationsByType = groupBy(inputs.abbreviations, (r) => key(r.armType));
@@ -282,6 +288,26 @@ export function build(inputs: Inputs): BuildResult {
     if (variants.length > 0) entry.abbreviation_variants = variants;
     if (curation) entry.curation = curation.reason;
     resources[tf] = entry;
+  }
+
+  const vendorTypes = new Set(
+    Object.values(resources).flatMap((e) => (e.vendor_type ? [key(e.vendor_type)] : [])),
+  );
+  const curatedLabels = new Set(
+    Object.values(inputs.curation).flatMap((c) => [
+      ...(c.abbreviation_row ? [c.abbreviation_row] : []),
+      ...(c.abbreviation_variants ?? []).map((v) => v.abbreviation_row),
+    ]),
+  );
+  for (const row of inputs.abbreviations) {
+    if (!vendorTypes.has(key(row.armType)) && !curatedLabels.has(row.label))
+      report.unconsumedRows.push(
+        `abbreviation ${row.abbreviation} "${row.label}" (${row.armType})`,
+      );
+  }
+  for (const armType of rulesByType.keys()) {
+    if (!vendorTypes.has(armType))
+      report.unconsumedRows.push(`name rules (${rulesByType.get(armType)!.armType})`);
   }
 
   if (errors.length > 0)
