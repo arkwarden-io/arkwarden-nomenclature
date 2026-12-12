@@ -1,0 +1,57 @@
+# Dependency updates, the same pattern as the other public repositories.
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/London
+    open-pull-requests-limit: 10
+    # @types/node follows the Node major the code runs on (engines: >=24). A newer
+    # major describes APIs the runtime may not have, so it is bumped by hand with Node.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+    # `build(deps): …` / `build(deps-dev): …`, a type pr-title.yml accepts.
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    # Supply-chain quarantine: a fresh release is the window in which a hijacked
+    # version is still undetected. Majors wait longest because they get the least
+    # review per line changed.
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+      semver-minor-days: 14
+      semver-patch-days: 7
+    groups:
+      npm-minor-patch:
+        patterns: ["*"]
+        exclude-patterns:
+          - typescript
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/London
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    # Actions are pinned to commit SHAs, so a bump rewrites the pin: the path a
+    # hijacked action release would ride in on.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+# Terraform providers are deliberately absent. data/*/.terraform.lock.hcl pins the
+# provider versions released before the 5 Dec 2026 HashiCorp CI breach, and the
+# weekly upstream job reports a newer release as information only.
