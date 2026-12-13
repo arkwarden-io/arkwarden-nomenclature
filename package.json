@@ -1,6 +1,6 @@
 {
   "name": "@arkwarden/nomenclature",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Cloud resource naming rules and abbreviations per Terraform resource type, taken from each vendor's own pages, with a checker.",
   "license": "Apache-2.0",
   "author": "Gabriel Ignat",

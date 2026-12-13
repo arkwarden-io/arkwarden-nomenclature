@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.1.7](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/nomenclature-v0.1.6...nomenclature-v0.1.7) (2026-12-13)
+
+
+### Bug Fixes
+
+* reject Google names ending in a hyphen, Azure consecutive hyphens and KMS aliases without alias/ ([#23](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/23)) ([1768a2d](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/1768a2db7d9c371711f22a0b72f9830bf4e4c735c7a7bd5a5c68449606dbc36f))
+* reject Google names that do not start with a letter or alphanumeric where Google says so ([#25](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/25)) ([0f049fa](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/0f049fa2561bed549fe778638c69635155e8f4fdbd4df569f3edbc5e25a91396))
+* reject hyphen-edged Google names, list unused Azure rows and lock the Terraform providers by hash ([#26](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/26)) ([b9060ae](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/b9060aefa2ea5ba8f535c7a9cafa25d53a6e3640247a80f861910194c872fbf3))
+
+
+### Documentation
+
+* **security:** add the emergency-release flow and the severity-keyed fix targets ([#28](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/28)) ([83e8210](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/83e82104729f7b0f9d1470f6884f2cef05e77f34f484c4c93e55a589054dc07f))
+
+
+### Build & Dependencies
+
+* **deps-dev:** bump @biomejs/biome from 2.6.9 to 2.6.10 in the npm-minor-patch group ([#29](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/29)) ([13fdae5](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/13fdae5f27ce5fe41585e6e31517c9430f06b9dd22c551e745f7953d88056313))
+
 ## [0.1.6](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/nomenclature-v0.1.5...nomenclature-v0.1.6) (2026-12-08)
 
 
