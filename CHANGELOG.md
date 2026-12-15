@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.8](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/v0.1.7...v0.1.8) (2026-12-15)
+
+
+### Build & Dependencies
+
+* **release:** tag releases vX.Y.Z, as the other ArkWarden repositories do ([#31](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/31)) ([e256611](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/e2566115bdaa82f5dc4e3e99f949d57b3bc02d2c112b27717f8a3892301319ba))
+
 ## [0.1.7](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/nomenclature-v0.1.6...nomenclature-v0.1.7) (2026-12-13)
 
 
