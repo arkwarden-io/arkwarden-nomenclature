@@ -1,5 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "last-release-sha": "635bf678d3283586102ce34533ba014dfdb28055e658c1cd4e8f327991e35162",
   "pull-request-header": "Automated release PR: merging this tags the release and publishes @arkwarden/nomenclature to npm.",
   "packages": {
     ".": {
@@ -10,6 +11,7 @@
   "release-type": "node",
   "changelog-path": "CHANGELOG.md",
   "include-v-in-tag": true,
+  "include-component-in-tag": false,
   "bump-minor-pre-major": true,
   "bump-patch-for-minor-pre-major": true,
   "draft": false,
