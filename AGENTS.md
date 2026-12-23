@@ -19,6 +19,8 @@ instead (the coverage table in `README.md` comes from `pnpm generate:readme`, ru
 regeneration; a test fails when it differs):
 
 - `data/azure/sources.json` pins every input to a full commit SHA and the provider to an exact version.
+  Microsoft's `cloud-adoption-framework` repository is no longer public, so its page is read from
+  `data/azure/resource-abbreviations.md`, a copy at the pinned commit (`copy`). The weekly drift run cannot check it.
 - `data/azure/curation.json` holds the choices a person made. Each entry needs a `reason`, and every
   abbreviation or length it sets must name a row or a number on Microsoft's page. The generator
   fails otherwise. Keep it that way: a value nobody can trace to the vendor is not a vendor rule.

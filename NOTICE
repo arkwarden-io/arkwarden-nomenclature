@@ -23,6 +23,9 @@ in data/azure/sources.json, keyed by Terraform resource type, reduced to plain
 text, and, where data/azure/curation.json says so, narrowed to one of the
 values the page states.
 
+data/azure/resource-abbreviations.md is an unmodified copy of the first page's
+Markdown source at that commit, as its repository is no longer public.
+
 --------------------------------------------------------------------------------
 Azure Verified Modules naming utility (MIT)
 --------------------------------------------------------------------------------

@@ -8,7 +8,8 @@
 //   pnpm generate:azure --schema schema.json  # reuses `terraform providers schema -json` output
 //
 // Inputs are fetched at their pinned commits and cached in .cache/, so a rerun
-// is offline and reproducible. Bump a commit in sources.json to take a newer
+// is offline and reproducible. An input with a `copy` is read from data/azure
+// instead: its repository is no longer public. Bump a commit in sources.json to take a newer
 // page, then review the diff of rules.json and REPORT.md.
 
 import { execFileSync } from "node:child_process";
@@ -40,6 +41,8 @@ interface Input {
   repository: string;
   commit: string;
   path: string;
+  /** A copy in data/azure of the pinned file, for a repository that is no longer public. */
+  copy?: string;
   page: string;
   licence: string;
 }
@@ -58,6 +61,7 @@ const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) 
 async function fetchPinned(input: Input): Promise<string> {
   if (!/^[0-9a-f]{40}$/.test(input.commit))
     throw new Error(`${input.repository}: commit must be a full SHA`);
+  if (input.copy) return readFileSync(join(dataDir, input.copy), "utf8");
   const cached = join(
     cacheDir,
     `${input.repository.replace("/", "__")}@${input.commit}__${input.path.replace(/\//g, "__")}`,
@@ -160,7 +164,7 @@ async function main(): Promise<void> {
     provider: sources.provider,
     sources: Object.values(inputs).map((i) => ({
       name: i.name,
-      url: `https://github.com/${i.repository}/blob/${i.commit}/${i.path}`,
+      url: i.copy ? i.page : `https://github.com/${i.repository}/blob/${i.commit}/${i.path}`,
       licence: i.licence,
     })),
     resources,

@@ -8,7 +8,7 @@
   "sources": [
     {
       "name": "Microsoft Cloud Adoption Framework: abbreviation recommendations for Azure resources",
-      "url": "https://github.com/MicrosoftDocs/cloud-adoption-framework/blob/398a15e184b3d731ee146a967a385cf831f074a3/docs/ready/azure-best-practices/resource-abbreviations.md",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations",
       "licence": "CC-BY-4.0"
     },
     {

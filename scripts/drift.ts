@@ -14,6 +14,8 @@ export interface Input {
   paths?: string[];
   /** Pinned to the provider release: the provider check covers it. */
   follows_provider?: true;
+  /** Read from a committed copy, as its repository is no longer public: nothing to compare. */
+  copy?: string;
 }
 
 export interface Sources {

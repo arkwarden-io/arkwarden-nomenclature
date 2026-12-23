@@ -6,6 +6,7 @@
       "repository": "MicrosoftDocs/cloud-adoption-framework",
       "commit": "398a15e184b3d731ee146a967a385cf831f074a3",
       "path": "docs/ready/azure-best-practices/resource-abbreviations.md",
+      "copy": "resource-abbreviations.md",
       "page": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations",
       "licence": "CC-BY-4.0"
     },
