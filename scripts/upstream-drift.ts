@@ -76,6 +76,10 @@ for (const cloud of readdirSync(join(root, "data"))) {
   }
   for (const [name, input] of Object.entries(sources.inputs)) {
     if (input.follows_provider) continue;
+    if (input.copy) {
+      console.log(`${cloud}: ${name} is a committed copy; compare it with its page by hand.`);
+      continue;
+    }
     for (const path of input.paths ?? [input.path]) {
       const latest = await latestCommit(input, path);
       if (!(await isCurrent(input, latest, githubJson))) {
