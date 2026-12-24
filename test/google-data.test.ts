@@ -19,6 +19,17 @@ const validateRules = ajv.getSchema(
 const validateCuration = ajv.compile(read("../schema/curation-google.schema.json") as object);
 
 describe("data/google", () => {
+  it("names the pinned file each API rule was read from, and none for a docs page rule", () => {
+    const listed = (
+      read("../data/google/sources.json") as { inputs: { discovery: { paths: string[] } } }
+    ).inputs.discovery.paths;
+    for (const [type, { rules }] of Object.entries(google.resources)) {
+      if (!rules) continue;
+      if (type === "google_storage_bucket") expect(rules.source_path, type).toBeUndefined();
+      else expect(listed, type).toContain(rules.source_path);
+    }
+  });
+
   it("matches the rule set schema", () => {
     const ok = validateRules(read("../data/google/rules.json"));
     expect(validateRules.errors ?? []).toEqual([]);

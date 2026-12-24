@@ -47,6 +47,12 @@ export interface NameRules {
   /** The vendor's own wording of the scope, e.g. "storage account". */
   scope_text: string;
   /**
+   * The file the rule was read from, relative to the root of the repository of the cloud's
+   * pinned API input in `sources` (aws/api-models-aws, googleapis/google-api-go-client).
+   * Absent when the rule comes from a docs page, and on Azure, whose source URL is the file.
+   */
+  source_path?: string;
+  /**
    * Prefixes the vendor reserves: a name that starts with one is rejected on apply.
    * Kept apart from `pattern` because the data's patterns stay portable (no lookahead).
    */

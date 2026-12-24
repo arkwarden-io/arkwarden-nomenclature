@@ -305,6 +305,7 @@ export function build(inputs: Inputs): BuildResult {
       report.noShape.push(`${tf}.${nameAttribute} (${shapeName} in ${mapping!.model})`);
     } else if (found) {
       modelRules = shapeNameRules(tf, found.shape, report);
+      if (modelRules) modelRules.source_path = mapping!.model;
     }
 
     let rules: NameRules | null = null;
@@ -321,8 +322,11 @@ export function build(inputs: Inputs): BuildResult {
       let memberRules: NameRules | null = null;
       // Set when the rule is read from a shape other than the one tflint-ruleset-aws maps.
       let memberOrigin: string | undefined;
+      // The model file the cited member is in; a rule quoting a docs page has none.
+      let memberPath: string | undefined;
       if (c.member !== undefined) {
         const member = findMember(inputs.models, c.member);
+        memberPath = member?.path;
         if (!member) errors.push(`${tf}: curated member ${c.member} is not in the models read`);
         else if (c.quote !== undefined && !docText(member.documentation).includes(docText(words)))
           errors.push(`${tf}: the curated quote is not in ${c.member}'s documentation: "${words}"`);
@@ -399,6 +403,7 @@ export function build(inputs: Inputs): BuildResult {
         scope: c.scope ?? "other",
         scope_text: c.scope ? quote : "",
       };
+      if (memberPath) rules.source_path = memberPath;
       if (c.forbidden_prefixes) rules.forbidden_prefixes = c.forbidden_prefixes;
       if (c.forbidden_suffixes) rules.forbidden_suffixes = c.forbidden_suffixes;
       if (c.affixes_case_insensitive) rules.affixes_case_insensitive = true;

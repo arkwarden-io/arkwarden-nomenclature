@@ -20,6 +20,16 @@ const validateRules = ajv.getSchema(
 const validateCuration = ajv.compile(read("../schema/curation-aws.schema.json") as object);
 
 describe("data/aws", () => {
+  it("names the pinned file each API rule was read from, and none for a docs page rule", () => {
+    const listed = (read("../data/aws/sources.json") as { inputs: { models: { paths: string[] } } })
+      .inputs.models.paths;
+    for (const [type, { rules }] of Object.entries(aws.resources)) {
+      if (!rules) continue;
+      if (type === "aws_s3_bucket") expect(rules.source_path, type).toBeUndefined();
+      else expect(listed, type).toContain(rules.source_path);
+    }
+  });
+
   it("matches the rule set schema", () => {
     const ok = validateRules(read("../data/aws/rules.json"));
     expect(validateRules.errors ?? []).toEqual([]);

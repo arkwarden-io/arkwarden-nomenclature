@@ -132,6 +132,11 @@
           ]
         },
         "scope_text": { "type": "string" },
+        "source_path": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)+$",
+          "description": "The file the rule was read from, relative to the root of the repository of the cloud's pinned API input in sources."
+        },
         "forbidden_prefixes": { "$ref": "#/$defs/affixes" },
         "forbidden_suffixes": { "$ref": "#/$defs/affixes" },
         "affixes_case_insensitive": {

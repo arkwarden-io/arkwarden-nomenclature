@@ -201,6 +201,7 @@ describe("build", () => {
         note: "Must match the regular expression `^[a-z-]+$` (AWS API model).",
         scope: "other",
         scope_text: "",
+        source_path: "models/x.json",
       },
     });
     expect(resources.aws_lambda_function?.name_attribute).toBe("function_name");
@@ -401,6 +402,7 @@ describe("build", () => {
           note: "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9_-]{1,149}$` (AWS API model shape `com.amazonaws.x#ProjectName`).",
           scope: "other",
           scope_text: "",
+          source_path: "models/x.json",
         },
       });
     });

@@ -107,6 +107,13 @@ export interface BuildResult {
 export const docKey = (m: Pick<MetaEntry, "service" | "version">): string =>
   `${m.service}/${m.version}`;
 
+/** Where google-api-go-client keeps the discovery document of an API version. */
+export const discoveryPath = (key: string): string => {
+  const [service, version] = key.split("/") as [string, string];
+  const api = service.replace(/\.googleapis\.com$/, "");
+  return `${api}/${version}/${api}-api.json`;
+};
+
 const snake = (camel: string): string => camel.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
 const camel = (snakeName: string): string =>
   snakeName.replace(/_([a-z0-9])/g, (_, c: string) => c.toUpperCase());
@@ -350,9 +357,12 @@ export function build(inputs: Inputs): BuildResult {
         scope: c.scope ?? parsed?.scope ?? "other",
         scope_text: c.scope ? plain(c.quote) : (parsed?.scope_text ?? ""),
       };
+      // A quote from a docs page is not in any discovery document.
+      if (c.page === undefined) rules.source_path = discoveryPath(docKey(meta!));
     } else if (text) {
       const parsed = parseRuleText(text);
       rules = parsed.rules;
+      if (rules) rules.source_path = discoveryPath(docKey(meta!));
       if (parsed.lengthConflict)
         report.lengthConflict.push(`${tf}: "${rules?.allowed_characters}"`);
       if (!rules) {

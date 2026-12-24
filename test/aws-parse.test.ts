@@ -78,10 +78,12 @@ describe("model lookups", () => {
         "com.amazonaws.lambda#CreateFunctionRequest$FunctionName",
       ),
     ).toEqual({
+      path: "b",
       documentation: "<p>Limited to <code>64</code> characters.</p>",
       service: "Lambda",
     });
     expect(findMember({ b: model }, "com.amazonaws.lambda#CreateFunctionRequest$Role")).toEqual({
+      path: "b",
       documentation: "",
       service: "Lambda",
     });

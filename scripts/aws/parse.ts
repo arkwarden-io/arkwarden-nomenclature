@@ -485,10 +485,10 @@ const endSentence = (text: string): string => (/[.!?:;]$/.test(text) ? text : `$
 export function findMember(
   models: Record<string, Model>,
   id: string,
-): { documentation: string; service: string | null } | null {
+): { path: string; documentation: string; service: string | null } | null {
   const [shapeId, member] = id.split("$");
   if (!shapeId || !member) return null;
-  for (const model of Object.values(models)) {
+  for (const [path, model] of Object.entries(models)) {
     const shape = model.shapes[shapeId] as
       | (Shape & { members?: Record<string, { traits?: Record<string, unknown> }> })
       | undefined;
@@ -496,6 +496,7 @@ export function findMember(
     if (!m) continue;
     const documentation = m.traits?.["smithy.api#documentation"];
     return {
+      path,
       documentation: typeof documentation === "string" ? documentation : "",
       service: sdkId(model),
     };
