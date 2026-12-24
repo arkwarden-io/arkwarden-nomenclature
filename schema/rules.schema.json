@@ -110,7 +110,15 @@
         "max_length": { "type": ["integer", "null"], "minimum": 1 },
         "length_text": { "type": "string" },
         "pattern": { "type": ["string", "null"], "minLength": 1 },
-        "allowed_characters": { "type": "string" },
+        "allowed_characters": {
+          "type": "string",
+          "description": "The vendor's own words; empty when the vendor gives none."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "This package's words about the rule, such as where it was read from. Never a quote."
+        },
         "scope": {
           "enum": [
             "global",
@@ -124,6 +132,11 @@
           ]
         },
         "scope_text": { "type": "string" },
+        "source_path": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)+$",
+          "description": "The file the rule was read from, relative to the root of the repository of the cloud's pinned API input in sources."
+        },
         "forbidden_prefixes": { "$ref": "#/$defs/affixes" },
         "forbidden_suffixes": { "$ref": "#/$defs/affixes" },
         "affixes_case_insensitive": {

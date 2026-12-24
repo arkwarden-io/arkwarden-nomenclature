@@ -39,7 +39,8 @@
         "pattern": null,
         "allowed_characters": "The `access_level` component must begin with a letter, followed by alphanumeric characters or `_`. Its maximum length is 50 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "accesscontextmanager/v1/accesscontextmanager-api.json"
       }
     },
     "google_access_context_manager_access_policy_iam_binding": {
@@ -71,7 +72,8 @@
         "pattern": null,
         "allowed_characters": "The `authorized_orgs_desc` component must begin with a letter, followed by alphanumeric characters or `_`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "accesscontextmanager/v1/accesscontextmanager-api.json"
       }
     },
     "google_access_context_manager_service_perimeter": {
@@ -85,7 +87,8 @@
         "pattern": null,
         "allowed_characters": "The `service_perimeter` component must begin with a letter, followed by alphanumeric characters or `_`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "accesscontextmanager/v1/accesscontextmanager-api.json"
       }
     },
     "google_agent_identity_auth_provider": {
@@ -99,7 +102,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 1-63 characters, and valid characters are /a-z-/. The first character must be a lowercase letter, and the last character must be a lowercase letter or a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "agentidentity/v1/agentidentity-api.json"
       }
     },
     "google_agent_registry_binding": {
@@ -113,7 +117,8 @@
         "pattern": "^(?:[a-z]([a-z0-9-]{0,61}[a-z0-9])?)$",
         "allowed_characters": "This value should be 4-63 characters, and must conform to RFC-1034. Specifically, it must match the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "agentregistry/v1/agentregistry-api.json"
       }
     },
     "google_agent_registry_service": {
@@ -127,7 +132,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 4-63 characters, and valid characters are `/a-z-/`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "agentregistry/v1/agentregistry-api.json"
       }
     },
     "google_alloydb_backup": {
@@ -171,7 +177,8 @@
         "pattern": null,
         "allowed_characters": "Characters you can use in the name are restricted to: `A-Z0-9._\\-$ %`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "apigee/v1/apigee-api.json"
       }
     },
     "google_apigee_app_group": {
@@ -185,7 +192,8 @@
         "pattern": null,
         "allowed_characters": "Characters you can use in the name are restricted to: A-Z0-9._\\-$ %.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "apigee/v1/apigee-api.json"
       }
     },
     "google_apigee_control_plane_access": {
@@ -205,7 +213,8 @@
         "pattern": null,
         "allowed_characters": "Must be a string beginning with `dc_` that contains only letters, numbers, and underscores.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "apigee/v1/apigee-api.json"
       }
     },
     "google_apigee_developer_app": {
@@ -225,7 +234,8 @@
         "pattern": null,
         "allowed_characters": "The name must be 1-63 characters long, must begin with a letter, end with a letter or digit, and only contain lowercase letters, digits or dashes.",
         "scope": "parent",
-        "scope_text": "Must be unique within the organization."
+        "scope_text": "Must be unique within the organization.",
+        "source_path": "apigee/v1/apigee-api.json"
       }
     },
     "google_apigee_endpoint_attachment": {
@@ -239,7 +249,8 @@
         "pattern": "^[a-z]([a-z0-9-]{0,30}[a-z0-9])?$",
         "allowed_characters": "ID must start with a lowercase letter followed by up to 31 lowercase letters, numbers, or hyphens, and cannot end with a hyphen.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "apigee/v1/apigee-api.json"
       }
     },
     "google_apigee_env_keystore": {
@@ -253,7 +264,8 @@
         "pattern": null,
         "allowed_characters": "Values must match the regular expression `[\\w[:space:].-]{1,255}`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "apigee/v1/apigee-api.json"
       }
     },
     "google_apigee_env_references": {
@@ -297,7 +309,8 @@
         "pattern": null,
         "allowed_characters": "Values must match the regular expression `^a-z{0,30}[a-z\\d]$`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "apigee/v1/apigee-api.json"
       }
     },
     "google_apigee_nat_address": {
@@ -317,7 +330,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 0-61 characters, and valid format is (^[a-z]([a-z0-9-]{​0,61}[a-z0-9])?$).",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "apigee/v1/apigee-api.json"
       }
     },
     "google_apigee_sharedflow": {
@@ -355,7 +369,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 4-40 characters, and valid characters are `/a-z[0-9]-_/`.",
         "scope": "parent",
-        "scope_text": "Must be unique within scope of the parent resource."
+        "scope_text": "Must be unique within scope of the parent resource.",
+        "source_path": "apihub/v1/apihub-api.json"
       }
     },
     "google_apihub_host_project_registration": {
@@ -375,7 +390,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 4-63 characters, overall resource name which will be of format `projects/{project}/locations/{location}/plugins/{plugin}`, its length is limited to 1000 characters and valid characters are /a-z[0-9]-_/.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "apihub/v1/apihub-api.json"
       }
     },
     "google_apihub_plugin_instance": {
@@ -389,7 +405,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 4-63 characters, and valid characters are /a-z[0-9]-_/.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "apihub/v1/apihub-api.json"
       }
     },
     "google_apihub_runtime_project_attachment": {
@@ -415,7 +432,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "Must contain only lowercase letters, numbers or hyphens, with the first character a letter, the last a letter or a number, and a 63 character maximum.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "apphub/v1/apphub-api.json"
       }
     },
     "google_apphub_service": {
@@ -429,7 +447,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "Must contain only lowercase letters, numbers or hyphens, with the first character a letter, the last a letter or a number, and a 63 character maximum.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "apphub/v1/apphub-api.json"
       }
     },
     "google_apphub_service_project_attachment": {
@@ -449,7 +468,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "Must contain only lowercase letters, numbers or hyphens, with the first character a letter, the last a letter or a number, and a 63 character maximum.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "apphub/v1/apphub-api.json"
       }
     },
     "google_artifact_registry_repository": {
@@ -475,7 +495,8 @@
         "pattern": "^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$",
         "allowed_characters": "This value must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens, and cannot end with a hyphen.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "backupdr/v1/backupdr-api.json"
       }
     },
     "google_backup_dr_auto_protection_policy_binding": {
@@ -489,7 +510,8 @@
         "pattern": "^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$",
         "allowed_characters": "This value must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens, and cannot end with a hyphen.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "backupdr/v1/backupdr-api.json"
       }
     },
     "google_backup_dr_backup_plan": {
@@ -503,7 +525,8 @@
         "pattern": null,
         "allowed_characters": "The name must be unique for the specified project and location.The name must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "backupdr/v1/backupdr-api.json"
       }
     },
     "google_backup_dr_backup_plan_association": {
@@ -541,7 +564,8 @@
         "pattern": null,
         "allowed_characters": "* Must start with a letter. * Must contain between 4-63 characters from `/a-z-/`. * Must end with a number or letter.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "beyondcorp/v1/beyondcorp-api.json"
       }
     },
     "google_biglake_catalog": {
@@ -555,7 +579,8 @@
         "pattern": null,
         "allowed_characters": "Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id} Required.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "biglake/v1/biglake-api.json"
       }
     },
     "google_biglake_database": {
@@ -569,7 +594,8 @@
         "pattern": null,
         "allowed_characters": "Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id}/databases/{database_id} Required.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "biglake/v1/biglake-api.json"
       }
     },
     "google_biglake_hive_catalog": {
@@ -583,7 +609,8 @@
         "pattern": null,
         "allowed_characters": "Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id} Required.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "biglake/v1/biglake-api.json"
       }
     },
     "google_biglake_hive_catalog_iam_binding": {
@@ -615,7 +642,8 @@
         "pattern": null,
         "allowed_characters": "Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id}/databases/{database_id} Required.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "biglake/v1/biglake-api.json"
       }
     },
     "google_biglake_hive_database_iam_binding": {
@@ -647,7 +675,8 @@
         "pattern": null,
         "allowed_characters": "Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id}/databases/{database_id}/tables/{table_id} Required.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "biglake/v1/biglake-api.json"
       }
     },
     "google_biglake_hive_table_iam_binding": {
@@ -679,7 +708,8 @@
         "pattern": null,
         "allowed_characters": "Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id} Required.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "biglake/v1/biglake-api.json"
       }
     },
     "google_biglake_iceberg_catalog_iam_binding": {
@@ -711,7 +741,8 @@
         "pattern": null,
         "allowed_characters": "Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id}/databases/{database_id}/tables/{table_id} Required.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "biglake/v1/biglake-api.json"
       }
     },
     "google_biglake_iceberg_table_iam_binding": {
@@ -743,7 +774,8 @@
         "pattern": null,
         "allowed_characters": "Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id}/databases/{database_id}/tables/{table_id} Required.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "biglake/v1/biglake-api.json"
       }
     },
     "google_bigquery_analytics_hub_data_exchange": {
@@ -757,7 +789,8 @@
         "pattern": null,
         "allowed_characters": "Must contain only Unicode letters, numbers (0-9), underscores (_).",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "analyticshub/v1/analyticshub-api.json"
       }
     },
     "google_bigquery_analytics_hub_listing": {
@@ -771,7 +804,8 @@
         "pattern": null,
         "allowed_characters": "Must contain only Unicode letters, numbers (0-9), underscores (_).",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "analyticshub/v1/analyticshub-api.json"
       }
     },
     "google_bigquery_analytics_hub_query_template": {
@@ -785,7 +819,8 @@
         "pattern": null,
         "allowed_characters": "Must contain only Unicode letters, numbers (0-9), underscores (_).",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "analyticshub/v1/analyticshub-api.json"
       }
     },
     "google_bigquery_capacity_commitment": {
@@ -799,7 +834,8 @@
         "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "This field must only contain lower case alphanumeric characters or dashes. The first and last character cannot be a dash. Max length is 64 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "bigqueryreservation/v1/bigqueryreservation-api.json"
       }
     },
     "google_bigquery_connection": {
@@ -825,7 +861,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The reservation_id must only contain lower case alphanumeric characters or dashes. It must start with a letter and must not end with a dash. Its maximum length is 64 characters. It must only contain lower case alphanumeric characters or dashes. It must start with a letter and must not end with a dash. Its maximum length is 64 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "bigqueryreservation/v1/bigqueryreservation-api.json"
       }
     },
     "google_bigquery_reservation_group": {
@@ -839,7 +876,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The reservation_group_id must only contain lower case alphanumeric characters or dashes. It must start with a letter and must not end with a dash. Its maximum length is 64 characters. It must only contain lower case alphanumeric characters or dashes. It must start with a letter and must not end with a dash. Its maximum length is 64 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "bigqueryreservation/v1/bigqueryreservation-api.json"
       }
     },
     "google_bigtable_app_profile": {
@@ -889,7 +927,8 @@
         "pattern": null,
         "allowed_characters": "Maximum 50 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "bigtableadmin/v2/bigtableadmin-api.json"
       }
     },
     "google_binary_authorization_attestor": {
@@ -945,7 +984,8 @@
         "pattern": "^(?:[a-z0-9-]{1,63})$",
         "allowed_characters": "Must match the regexp `[a-z0-9-]{1,63}`.",
         "scope": "global",
-        "scope_text": "TrustConfig names must be unique globally and match pattern `projects/*/locations/*/trustConfigs/*`."
+        "scope_text": "TrustConfig names must be unique globally and match pattern `projects/*/locations/*/trustConfigs/*`.",
+        "source_path": "certificatemanager/v1/certificatemanager-api.json"
       }
     },
     "google_ces_agent": {
@@ -1025,7 +1065,8 @@
         "pattern": "^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$",
         "allowed_characters": "This value must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens, and cannot end with a hyphen.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "ids/v1/ids-api.json"
       }
     },
     "google_cloud_quotas_quota_preference": {
@@ -1105,7 +1146,8 @@
         "pattern": null,
         "allowed_characters": "It must begin with letter, and cannot end with hyphen; must contain fewer than 50 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "run/v2/run-api.json"
       }
     },
     "google_cloud_run_v2_service_iam_binding": {
@@ -1137,7 +1179,8 @@
         "pattern": null,
         "allowed_characters": "It must begin with letter, and cannot end with hyphen; must contain fewer than 50 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "run/v2/run-api.json"
       }
     },
     "google_cloud_run_v2_worker_pool_iam_binding": {
@@ -1169,7 +1212,8 @@
         "pattern": null,
         "allowed_characters": "* `PROJECT_ID` can contain letters ([A-Za-z]), numbers ([0-9]), hyphens (-), colons (:), or periods (.). * `JOB_ID` can contain only letters ([A-Za-z]), numbers ([0-9]), hyphens (-), or underscores (_). The maximum length is 500 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "cloudscheduler/v1/cloudscheduler-api.json"
       }
     },
     "google_cloud_tasks_queue": {
@@ -1183,7 +1227,8 @@
         "pattern": null,
         "allowed_characters": "The queue name must have the following format: `projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID` * `PROJECT_ID` can contain letters ([A-Za-z]), numbers ([0-9]), hyphens (-), colons (:), or periods (.). * `QUEUE_ID` can contain letters ([A-Za-z]), numbers ([0-9]), or hyphens (-). The maximum length is 100 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "cloudtasks/v2/cloudtasks-api.json"
       }
     },
     "google_cloud_tasks_queue_iam_binding": {
@@ -1215,7 +1260,8 @@
         "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
         "allowed_characters": "Trigger names must meet the following requirements: + They must contain only alphanumeric characters and dashes. + They can be 1-64 characters long. + They must begin and end with an alphanumeric character.",
         "scope": "project",
-        "scope_text": "Must be unique within the project."
+        "scope_text": "Must be unique within the project.",
+        "source_path": "cloudbuild/v1/cloudbuild-api.json"
       }
     },
     "google_cloudbuild_worker_pool": {
@@ -1229,7 +1275,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 1-63 characters, and valid characters are /a-z-/.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "cloudbuild/v1/cloudbuild-api.json"
       }
     },
     "google_cloudbuildv2_connection": {
@@ -1243,7 +1290,8 @@
         "pattern": null,
         "allowed_characters": "Allows alphanumeric characters and any of -._~%!$&'()*+,;=@.",
         "scope": "region",
-        "scope_text": "Names must be unique per-project per-location."
+        "scope_text": "Names must be unique per-project per-location.",
+        "source_path": "cloudbuild/v2/cloudbuild-api.json"
       }
     },
     "google_cloudbuildv2_connection_iam_binding": {
@@ -1275,7 +1323,8 @@
         "pattern": null,
         "allowed_characters": "Allows alphanumeric characters and any of -._~%!$&'()*+,;=@.",
         "scope": "parent",
-        "scope_text": "This ID should be unique in the connection."
+        "scope_text": "This ID should be unique in the connection.",
+        "source_path": "cloudbuild/v2/cloudbuild-api.json"
       }
     },
     "google_clouddeploy_automation": {
@@ -1373,7 +1422,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 4-63 characters, and valid characters are /a-z-/.",
         "scope": "global",
-        "scope_text": "Function names must be unique globally and match pattern `projects/*/locations/*/functions/*` The ID to use for the function, which will become the final component of the function's resource name."
+        "scope_text": "Function names must be unique globally and match pattern `projects/*/locations/*/functions/*` The ID to use for the function, which will become the final component of the function's resource name.",
+        "source_path": "cloudfunctions/v2/cloudfunctions-api.json"
       }
     },
     "google_cloudfunctions_function": {
@@ -1411,7 +1461,8 @@
         "pattern": "^[a-z]([a-z0-9-]{0,62}[a-z0-9])?$",
         "allowed_characters": "The resource name of the environment, in the form: \"projects/{projectId}/locations/{locationId}/environments/{environmentId}\" EnvironmentId must start with a lowercase letter followed by up to 63 lowercase letters, numbers, or hyphens, and cannot end with a hyphen.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "composer/v1/composer-api.json"
       }
     },
     "google_composer_user_workloads_config_map": {
@@ -1437,7 +1488,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?`. The first character must be a lowercase letter, and all following characters (except for the last character) must be a dash, lowercase letter, or digit. The last character must be a lowercase letter or digit.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_autoscaler": {
@@ -1451,7 +1503,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_backend_bucket": {
@@ -1465,7 +1518,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_backend_bucket_signed_url_key": {
@@ -1485,7 +1539,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_backend_service_signed_url_key": {
@@ -1505,7 +1560,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_disk": {
@@ -1519,7 +1575,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_disk_iam_binding": {
@@ -1557,7 +1614,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_firewall": {
@@ -1571,7 +1629,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?`. The first character must be a lowercase letter, and all following characters (except for the last character) must be a dash, lowercase letter, or digit. The last character must be a lowercase letter or digit.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_firewall_policy": {
@@ -1585,7 +1644,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "parent",
-        "scope_text": "The name should be unique in the organization in which the firewall policy is created."
+        "scope_text": "The name should be unique in the organization in which the firewall policy is created.",
+        "source_path": "compute/v1/compute-api.json"
       },
       "curation": "For a hierarchical firewall policy, name is a numeric ID Google assigns; the name people choose is short_name."
     },
@@ -1624,7 +1684,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. For Private Service Connect forwarding rules that forward traffic to Google APIs, the forwarding rule name must be a 1-20 characters string with lowercase letters and numbers and must start with a letter. For global external Passthrough Network Load Balancer forwarding rules, the forwarding rule name must be 1-43 characters long.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_global_address": {
@@ -1644,7 +1705,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. For Private Service Connect forwarding rules that forward traffic to Google APIs, the forwarding rule name must be a 1-20 characters string with lowercase letters and numbers and must start with a letter. For global external Passthrough Network Load Balancer forwarding rules, the forwarding rule name must be 1-43 characters long.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_global_network_endpoint_group": {
@@ -1664,7 +1726,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_ha_vpn_gateway": {
@@ -1678,7 +1741,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_health_check": {
@@ -1692,7 +1756,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. For example, a name that is 1-63 characters long, matches the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?`, and otherwise complies with RFC1035. This regular expression describes a name where the first character is a lowercase letter, and all following characters are a dash, lowercase letter, or digit, except the last character, which isn't a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_http_health_check": {
@@ -1706,7 +1771,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_https_health_check": {
@@ -1720,7 +1786,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_image": {
@@ -1734,7 +1801,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_instance": {
@@ -1748,7 +1816,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The resource name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_instance_from_template": {
@@ -1762,7 +1831,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The resource name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       },
       "curation": "Creates a Compute Engine instance from a template; its name is the instance's name."
     },
@@ -1777,7 +1847,8 @@
         "pattern": "^[a-z]([-a-z0-9]*[a-z0-9])?$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_instance_group_manager": {
@@ -1791,7 +1862,8 @@
         "pattern": "^[a-z]([-a-z0-9]*[a-z0-9])?$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_instance_group_named_port": {
@@ -1811,7 +1883,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_instance_template_iam_binding": {
@@ -1843,7 +1916,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_instant_snapshot_iam_binding": {
@@ -1875,7 +1949,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_interconnect_attachment": {
@@ -1889,7 +1964,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_interconnect_attachment_group": {
@@ -1903,7 +1979,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_interconnect_group": {
@@ -1917,7 +1994,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_managed_ssl_certificate": {
@@ -1931,7 +2009,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_network": {
@@ -1945,7 +2024,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?`. The first character must be a lowercase letter, and all following characters (except for the last character) must be a dash, lowercase letter, or digit. The last character must be a lowercase letter or digit.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_network_attachment": {
@@ -1959,7 +2039,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_network_edge_security_service": {
@@ -1973,7 +2054,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_network_endpoint_group": {
@@ -1993,7 +2075,8 @@
         "pattern": null,
         "allowed_characters": "For Organization Firewall Policies it's a [Output Only] numeric ID allocated by Google Cloud which uniquely identifies the Organization Firewall Policy.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_network_firewall_policy_association": {
@@ -2031,7 +2114,8 @@
         "pattern": null,
         "allowed_characters": "For Organization Firewall Policies it's a [Output Only] numeric ID allocated by Google Cloud which uniquely identifies the Organization Firewall Policy.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       },
       "curation": "Creates a network firewall policy together with its rules; its name is the policy's name."
     },
@@ -2052,7 +2136,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The resource name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_node_template": {
@@ -2066,7 +2151,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The resource name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_organization_security_policy_association": {
@@ -2087,7 +2173,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_per_instance_config": {
@@ -2114,7 +2201,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_public_delegated_prefix": {
@@ -2128,7 +2216,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_autoscaler": {
@@ -2142,7 +2231,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_backend_service": {
@@ -2156,7 +2246,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_commitment": {
@@ -2170,7 +2261,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_composite_health_check": {
@@ -2184,7 +2276,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_disk": {
@@ -2222,7 +2315,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_health_aggregation_policy": {
@@ -2236,7 +2330,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_health_check": {
@@ -2250,7 +2345,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. For example, a name that is 1-63 characters long, matches the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?`, and otherwise complies with RFC1035. This regular expression describes a name where the first character is a lowercase letter, and all following characters are a dash, lowercase letter, or digit, except the last character, which isn't a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_health_source": {
@@ -2264,7 +2360,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_instance_group_manager": {
@@ -2278,7 +2375,8 @@
         "pattern": "^[a-z]([-a-z0-9]*[a-z0-9])?$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_instance_template": {
@@ -2328,7 +2426,8 @@
         "pattern": null,
         "allowed_characters": "For Organization Firewall Policies it's a [Output Only] numeric ID allocated by Google Cloud which uniquely identifies the Organization Firewall Policy.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_network_firewall_policy_association": {
@@ -2366,7 +2465,8 @@
         "pattern": null,
         "allowed_characters": "For Organization Firewall Policies it's a [Output Only] numeric ID allocated by Google Cloud which uniquely identifies the Organization Firewall Policy.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       },
       "curation": "Creates a regional network firewall policy together with its rules; its name is the policy's name."
     },
@@ -2388,7 +2488,8 @@
         "pattern": "^[a-z]([-a-z0-9]*[a-z0-9])?$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_security_policy": {
@@ -2402,7 +2503,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_ssl_certificate": {
@@ -2416,7 +2518,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_ssl_policy": {
@@ -2430,7 +2533,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_target_http_proxy": {
@@ -2444,7 +2548,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_target_https_proxy": {
@@ -2458,7 +2563,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_target_tcp_proxy": {
@@ -2472,7 +2578,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_region_url_map": {
@@ -2486,7 +2593,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_reservation": {
@@ -2506,7 +2614,8 @@
         "pattern": "^[a-z]([-a-z0-9]*[a-z0-9])?$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_resource_policy": {
@@ -2520,7 +2629,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The resource name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_resource_policy_attachment": {
@@ -2541,7 +2651,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_route": {
@@ -2555,7 +2666,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?`. The first character must be a lowercase letter, and all following characters (except for the last character) must be a dash, lowercase letter, or digit. The last character must be a lowercase letter or digit.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_router": {
@@ -2569,7 +2681,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_router_interface": {
@@ -2613,7 +2726,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_service_attachment": {
@@ -2627,7 +2741,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_snapshot": {
@@ -2641,7 +2756,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_snapshot_iam_binding": {
@@ -2673,7 +2789,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_ssl_policy": {
@@ -2687,7 +2804,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_storage_pool": {
@@ -2701,7 +2819,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_storage_pool_iam_binding": {
@@ -2733,7 +2852,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_target_grpc_proxy": {
@@ -2747,7 +2867,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_target_http_proxy": {
@@ -2761,7 +2882,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_target_https_proxy": {
@@ -2775,7 +2897,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_target_instance": {
@@ -2789,7 +2912,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_target_pool": {
@@ -2803,7 +2927,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_target_ssl_proxy": {
@@ -2817,7 +2942,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_target_tcp_proxy": {
@@ -2831,7 +2957,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_url_map": {
@@ -2845,7 +2972,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_vpn_gateway": {
@@ -2859,7 +2987,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_vpn_tunnel": {
@@ -2873,7 +3002,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_wire_group": {
@@ -2887,7 +3017,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "compute/v1/compute-api.json"
       }
     },
     "google_compute_zone_vm_extension_policy": {
@@ -2913,7 +3044,8 @@
         "pattern": "^(?:[a-z]([a-z0-9-]{0,61}[a-z0-9])?)$",
         "allowed_characters": "This value should be 4-64 characters and must match the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "contactcenterinsights/v1/contactcenterinsights-api.json"
       }
     },
     "google_contact_center_insights_auto_labeling_rule": {
@@ -2933,7 +3065,8 @@
         "pattern": "^(?:[a-z0-9-]{4,64})$",
         "allowed_characters": "This value should be 4-64 characters and must match the regular expression `^[a-z0-9-]{4,64}$`. Valid characters are `a-z-`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "contactcenterinsights/v1/contactcenterinsights-api.json"
       }
     },
     "google_contact_center_insights_qa_scorecard_revision": {
@@ -2947,7 +3080,8 @@
         "pattern": "^(?:[a-z0-9-]{4,64})$",
         "allowed_characters": "This value should be 4-64 characters and must match the regular expression `^[a-z0-9-]{4,64}$`. Valid characters are `a-z-`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "contactcenterinsights/v1/contactcenterinsights-api.json"
       }
     },
     "google_container_analysis_note": {
@@ -3003,7 +3137,8 @@
         "pattern": null,
         "allowed_characters": "The name must be unique within this project and location (e.g. zone or region), and can be up to 40 characters with the following restrictions: * Lowercase letters, numbers, and hyphens only. * Must start with a letter. * Must end with a number or a letter.",
         "scope": "region",
-        "scope_text": "The name must be unique within this project and location (e.g. zone or region), and can be up to 40 characters with the following restrictions: * Lowercase letters, numbers, and hyphens only."
+        "scope_text": "The name must be unique within this project and location (e.g. zone or region), and can be up to 40 characters with the following restrictions: * Lowercase letters, numbers, and hyphens only.",
+        "source_path": "container/v1/container-api.json"
       }
     },
     "google_container_node_pool": {
@@ -3023,7 +3158,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "Instance name can only contain lowercase alphanumeric characters and hyphens. It must start with a letter and must not end with a hyphen. It can have a maximum of 30 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "datafusion/v1/datafusion-api.json"
       }
     },
     "google_data_fusion_instance_iam_binding": {
@@ -3061,7 +3197,8 @@
         "pattern": null,
         "allowed_characters": "* `PROJECT_ID` can contain letters ([A-Za-z]), numbers ([0-9]), hyphens (-), colons (:), and periods (.).",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "datapipelines/v1/datapipelines-api.json"
       }
     },
     "google_database_migration_service_connection_profile": {
@@ -3141,7 +3278,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The ID of the data product to create.The ID must conform to RFC-1034 and contain only lower-case letters (a-z), numbers (0-9), or hyphens, with the first character a letter, the last a letter or a number, and a 63 character maximum. Characters outside of ASCII are not permitted. Valid format regex: ^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$ If not provided, a system generated ID will be used.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "dataplex/v1/dataplex-api.json"
       }
     },
     "google_dataplex_data_product_data_asset": {
@@ -3155,7 +3293,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The ID of the data asset to create.The ID must conform to RFC-1034 and contain only lower-case letters (a-z), numbers (0-9), or hyphens, with the first character a letter, the last a letter or a number, and a 63 character maximum. Characters outside of ASCII are not permitted. Valid format regex: ^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$ If not provided, a system generated ID will be used.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "dataplex/v1/dataplex-api.json"
       }
     },
     "google_dataplex_datascan": {
@@ -3169,7 +3308,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "Must contain only lowercase letters, numbers and hyphens. Must start with a letter. Must end with a number or a letter. Must be between 1-63 characters.",
         "scope": "parent",
-        "scope_text": "Must be unique within the customer project / location."
+        "scope_text": "Must be unique within the customer project / location.",
+        "source_path": "dataplex/v1/dataplex-api.json"
       }
     },
     "google_dataplex_entry": {
@@ -3183,7 +3323,8 @@
         "pattern": null,
         "allowed_characters": "This allows retrieval of entries using their associated resource name.For example, if the full resource name of a resource is //library.googleapis.com/shelves/shelf1/books/book2, then the suggested entry_id is library.googleapis.com/shelves/shelf1/books/book2.It is also suggested to follow the same convention for entries corresponding to resources from providers or systems other than Google Cloud.The maximum size of the field is 4000 characters.",
         "scope": "parent",
-        "scope_text": "It has to be unique within an Entry Group.Entries corresponding to Google Cloud resources use an Entry ID format based on full resource names (https://cloud.google.com/apis/design/resource_names#full_resource_name)."
+        "scope_text": "It has to be unique within an Entry Group.Entries corresponding to Google Cloud resources use an Entry ID format based on full resource names (https://cloud.google.com/apis/design/resource_names#full_resource_name).",
+        "source_path": "dataplex/v1/dataplex-api.json"
       }
     },
     "google_dataplex_entry_group": {
@@ -3203,7 +3344,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "Entry Link identifier * Must contain only lowercase letters, numbers and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter.",
         "scope": "parent",
-        "scope_text": "* Must be unique within the EntryGroup."
+        "scope_text": "* Must be unique within the EntryGroup.",
+        "source_path": "dataplex/v1/dataplex-api.json"
       }
     },
     "google_dataplex_entry_type": {
@@ -3241,7 +3383,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The relative resource name of the lake, of the form: projects/{project_number}/locations/{location_id}/lakes/{lake_id}. * Must contain only lowercase letters, numbers and hyphens. * Must start with a letter. * Must end with a number or a letter. * Must be between 1-63 characters.",
         "scope": "parent",
-        "scope_text": "* Must be unique within the customer project / location."
+        "scope_text": "* Must be unique within the customer project / location.",
+        "source_path": "dataplex/v1/dataplex-api.json"
       }
     },
     "google_dataplex_metadata_feed": {
@@ -3267,7 +3410,8 @@
         "pattern": null,
         "allowed_characters": "The relative resource name of the zone, of the form: projects/{project_number}/locations/{location_id}/lakes/{lake_id}/zones/{zone_id}.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "dataplex/v1/dataplex-api.json"
       }
     },
     "google_dataproc_batch": {
@@ -3281,7 +3425,8 @@
         "pattern": null,
         "allowed_characters": "The ID to use for the batch, which will become the final component of the batch's resource name.This value must be 4-63 characters. Valid characters are /[a-z][0-9]-/.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "dataproc/v1/dataproc-api.json"
       }
     },
     "google_dataproc_cluster": {
@@ -3301,7 +3446,8 @@
         "pattern": null,
         "allowed_characters": "The ID of the metastore federation, which is used as the final component of the metastore federation's name.This value must be between 2 and 63 characters long inclusive, begin with a letter, end with a letter or number, and consist of alpha-numeric ASCII characters or hyphens.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "metastore/v1/metastore-api.json"
       }
     },
     "google_dataproc_metastore_service": {
@@ -3315,7 +3461,8 @@
         "pattern": null,
         "allowed_characters": "The ID of the metastore service, which is used as the final component of the metastore service's name.This value must be between 2 and 63 characters long inclusive, begin with a letter, end with a letter or number, and consist of alpha-numeric ASCII characters or hyphens.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "metastore/v1/metastore-api.json"
       }
     },
     "google_dataproc_session_template": {
@@ -3359,7 +3506,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "deploymentmanager/v2/deploymentmanager-api.json"
       }
     },
     "google_developer_connect_account_connector": {
@@ -3385,7 +3533,8 @@
         "pattern": null,
         "allowed_characters": "Allows alphanumeric characters and any of -._~%!$&'()*+,;=@.",
         "scope": "parent",
-        "scope_text": "This ID should be unique in the connection."
+        "scope_text": "This ID should be unique in the connection.",
+        "source_path": "developerconnect/v1/developerconnect-api.json"
       }
     },
     "google_developer_connect_insights_config": {
@@ -3417,7 +3566,8 @@
         "pattern": null,
         "allowed_characters": "This field must conform to RFC-1034 with a length limit of 63 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "discoveryengine/v1/discoveryengine-api.json"
       }
     },
     "google_discovery_engine_serving_config": {
@@ -3431,7 +3581,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 4-63 characters, and valid characters are /a-zA-Z0-9+/.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "discoveryengine/v1/discoveryengine-api.json"
       }
     },
     "google_dns_managed_zone": {
@@ -3445,7 +3596,8 @@
         "pattern": null,
         "allowed_characters": "The name must be 1-63 characters long, must begin with a letter, end with a letter or digit, and only contain lowercase letters, digits or dashes.",
         "scope": "project",
-        "scope_text": "Must be unique within the project."
+        "scope_text": "Must be unique within the project.",
+        "source_path": "dns/v1/dns-api.json"
       }
     },
     "google_dns_outbound_endpoint": {
@@ -3513,7 +3665,8 @@
         "pattern": null,
         "allowed_characters": "In API responses, the config name always includes the projectID, regardless of whether the projectID or projectNumber was provided.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "eventarc/v1/eventarc-api.json"
       }
     },
     "google_eventarc_message_bus": {
@@ -3545,7 +3698,8 @@
         "pattern": "^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$",
         "allowed_characters": "The resource name of the backup, in the format `projects/{project_number}/locations/{location_id}/backups/{backup_id}`. This value must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens, and cannot end with a hyphen.",
         "scope": "parent",
-        "scope_text": "The ID must be unique within the specified project and location."
+        "scope_text": "The ID must be unique within the specified project and location.",
+        "source_path": "file/v1/file-api.json"
       }
     },
     "google_filestore_instance": {
@@ -3565,7 +3719,8 @@
         "pattern": "^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$",
         "allowed_characters": "This value must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens, and cannot end with a hyphen.",
         "scope": "parent",
-        "scope_text": "The ID must be unique within the specified instance."
+        "scope_text": "The ID must be unique within the specified instance.",
+        "source_path": "file/v1/file-api.json"
       }
     },
     "google_firebase_app_hosting_backend": {
@@ -3609,7 +3764,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 4-63 characters. Valid characters are lowercase letters, numbers, and hyphens. The first character must be a letter, and the last character must be a letter or a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "firestore/v1/firestore-api.json"
       }
     },
     "google_firestore_database": {
@@ -3623,7 +3779,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 4-63 characters. Valid characters are /a-z-/ with first character a letter and the last a letter or a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "firestore/v1/firestore-api.json"
       }
     },
     "google_firestore_document": {
@@ -3643,7 +3800,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 4-63 characters. Valid characters are /a-z-/ with first character a letter and the last a letter or a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "firestore/v1/firestore-api.json"
       }
     },
     "google_folder": {
@@ -3657,7 +3815,8 @@
         "pattern": null,
         "allowed_characters": "The display name must start and end with a letter or digit, may contain letters, digits, spaces, hyphens and underscores and can be no longer than 30 characters.",
         "scope": "parent",
-        "scope_text": "The display name must start and end with a letter or digit, may contain letters, digits, spaces, hyphens and underscores and can be no longer than 30 characters."
+        "scope_text": "The display name must start and end with a letter or digit, may contain letters, digits, spaces, hyphens and underscores and can be no longer than 30 characters.",
+        "source_path": "cloudresourcemanager/v3/cloudresourcemanager-api.json"
       },
       "curation": "A folder's own name is a number Google assigns; the name people choose is display_name. Google's regular expression for it uses Unicode classes (\\p{L}), which the checker does not run, so only its length and words are kept."
     },
@@ -3678,7 +3837,8 @@
         "pattern": null,
         "allowed_characters": "This name must: - be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII letters, numbers, and dashes - start with a lower-case letter - end with a lower-case letter or number - be unique within the set of BackupPlans in this location",
         "scope": "parent",
-        "scope_text": "This name must: - be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII letters, numbers, and dashes - start with a lower-case letter - end with a lower-case letter or number - be unique within the set of BackupPlans in this location"
+        "scope_text": "This name must: - be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII letters, numbers, and dashes - start with a lower-case letter - end with a lower-case letter or number - be unique within the set of BackupPlans in this location",
+        "source_path": "gkebackup/v1/gkebackup-api.json"
       }
     },
     "google_gke_backup_backup_plan_iam_binding": {
@@ -3716,7 +3876,8 @@
         "pattern": null,
         "allowed_characters": "This name must: - be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII letters, numbers, and dashes - start with a lower-case letter - end with a lower-case letter or number - be unique within the set of RestorePlans in this location",
         "scope": "parent",
-        "scope_text": "This name must: - be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII letters, numbers, and dashes - start with a lower-case letter - end with a lower-case letter or number - be unique within the set of RestorePlans in this location"
+        "scope_text": "This name must: - be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII letters, numbers, and dashes - start with a lower-case letter - end with a lower-case letter or number - be unique within the set of RestorePlans in this location",
+        "source_path": "gkebackup/v1/gkebackup-api.json"
       }
     },
     "google_gke_backup_restore_plan_iam_binding": {
@@ -3772,7 +3933,8 @@
         "pattern": "^(?:[a-z0-9]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "At most 63 characters in length 2. It must consist of lower case alphanumeric characters or `-` 3. It must start and end with an alphanumeric character Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]*[a-z0-9])?`, with a maximum length of 63 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "gkehub/v1/gkehub-api.json"
       }
     },
     "google_gke_hub_membership_binding": {
@@ -3792,7 +3954,8 @@
         "pattern": "^(?:[a-z0-9]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "At most 63 characters in length 2. It must consist of lower case alphanumeric characters or `-` 3. It must start and end with an alphanumeric character Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]*[a-z0-9])?`, with a maximum length of 63 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "gkehub/v1/gkehub-api.json"
       }
     },
     "google_gke_hub_rollout_sequence": {
@@ -3806,7 +3969,8 @@
         "pattern": null,
         "allowed_characters": "User provided identifier that is used as part of the resource name; must conform to RFC-1034 and additionally restrict to lower-cased letters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "gkehub/v1/gkehub-api.json"
       }
     },
     "google_gke_hub_scope": {
@@ -3826,7 +3990,8 @@
         "pattern": null,
         "allowed_characters": "User provided identifier that is used as part of the resource name; must conform to RFC-1034 and additionally restrict to lower-cased letters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "gkeonprem/v1/gkeonprem-api.json"
       }
     },
     "google_gkeonprem_bare_metal_cluster": {
@@ -3840,7 +4005,8 @@
         "pattern": null,
         "allowed_characters": "User provided identifier that is used as part of the resource name; must conform to RFC-1034 and additionally restrict to lower-cased letters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "gkeonprem/v1/gkeonprem-api.json"
       }
     },
     "google_gkeonprem_bare_metal_node_pool": {
@@ -3854,7 +4020,8 @@
         "pattern": null,
         "allowed_characters": "This value must be up to 63 characters, and valid characters are /a-z-/.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "gkeonprem/v1/gkeonprem-api.json"
       }
     },
     "google_gkeonprem_vmware_admin_cluster": {
@@ -3868,7 +4035,8 @@
         "pattern": null,
         "allowed_characters": "User provided identifier that is used as part of the resource name; must conform to RFC-1034 and additionally restrict to lower-cased letters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "gkeonprem/v1/gkeonprem-api.json"
       }
     },
     "google_gkeonprem_vmware_cluster": {
@@ -3882,7 +4050,8 @@
         "pattern": null,
         "allowed_characters": "This value must be up to 40 characters and follow RFC-1123 (https://tools.ietf.org/html/rfc1123) format.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "gkeonprem/v1/gkeonprem-api.json"
       }
     },
     "google_gkeonprem_vmware_node_pool": {
@@ -3896,7 +4065,8 @@
         "pattern": null,
         "allowed_characters": "This value must be up to 40 characters and follow RFC-1123 (https://tools.ietf.org/html/rfc1123) format.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "gkeonprem/v1/gkeonprem-api.json"
       }
     },
     "google_healthcare_consent_store": {
@@ -3910,7 +4080,8 @@
         "pattern": null,
         "allowed_characters": "The string must match the following regex: `[\\p{L}\\p{N}_\\-\\.]{1,256}`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "healthcare/v1/healthcare-api.json"
       }
     },
     "google_healthcare_dataset": {
@@ -3924,7 +4095,8 @@
         "pattern": null,
         "allowed_characters": "The string must match the following regex: `[\\p{L}\\p{N}_\\-\\.]{1,256}`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "healthcare/v1/healthcare-api.json"
       }
     },
     "google_healthcare_dicom_store": {
@@ -3938,7 +4110,8 @@
         "pattern": null,
         "allowed_characters": "Any string value up to 256 characters in length.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "healthcare/v1/healthcare-api.json"
       }
     },
     "google_healthcare_fhir_store": {
@@ -3952,7 +4125,8 @@
         "pattern": null,
         "allowed_characters": "The string must match the following regex: `[\\p{L}\\p{N}_\\-\\.]{1,256}`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "healthcare/v1/healthcare-api.json"
       }
     },
     "google_healthcare_hl7_v2_store": {
@@ -3966,7 +4140,8 @@
         "pattern": null,
         "allowed_characters": "The string must match the following regex: `[\\p{L}\\p{N}_\\-\\.]{1,256}`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "healthcare/v1/healthcare-api.json"
       }
     },
     "google_healthcare_pipeline_job": {
@@ -3992,7 +4167,8 @@
         "pattern": null,
         "allowed_characters": "The cluster ID must start with a lowercase letter (`a`-`z`), use only lowercase letters or numbers, and contain up to 10 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "hypercomputecluster/v1/hypercomputecluster-api.json"
       }
     },
     "google_iam_access_boundary_policy": {
@@ -4006,7 +4182,8 @@
         "pattern": null,
         "allowed_characters": "Format: `policies/{attachment_point}/denypolicies/{policy_id}` The attachment point is identified by its URL-encoded full resource name, which means that the forward-slash character, `/`, must be written as `%2F`. For organizations and folders, use the numeric ID in the full resource name. For projects, requests can use the alphanumeric or the numeric ID. Responses always contain the numeric ID. The ID must contain 3 to 63 characters. It can contain lowercase letters and numbers, as well as dashes (`-`) and periods (`.`). The first character must be a lowercase letter.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "iam/v2/iam-api.json"
       }
     },
     "google_iam_deny_policy": {
@@ -4020,7 +4197,8 @@
         "pattern": null,
         "allowed_characters": "Format: `policies/{attachment_point}/denypolicies/{policy_id}` The attachment point is identified by its URL-encoded full resource name, which means that the forward-slash character, `/`, must be written as `%2F`. For organizations and folders, use the numeric ID in the full resource name. For projects, requests can use the alphanumeric or the numeric ID. Responses always contain the numeric ID. The ID must contain 3 to 63 characters. It can contain lowercase letters and numbers, as well as dashes (`-`) and periods (`.`). The first character must be a lowercase letter.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "iam/v2/iam-api.json"
       }
     },
     "google_iam_oauth_client": {
@@ -4034,7 +4212,8 @@
         "pattern": null,
         "allowed_characters": "This value should be a string of 6 to 63 lowercase letters, digits, or hyphens. It must start with a letter, and cannot have a trailing hyphen.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "iam/v1/iam-api.json"
       }
     },
     "google_iam_oauth_client_credential": {
@@ -4048,7 +4227,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 4-32 characters, and may contain the characters [a-z0-9-].",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "iam/v1/iam-api.json"
       }
     },
     "google_iam_workforce_pool": {
@@ -4062,7 +4242,8 @@
         "pattern": null,
         "allowed_characters": "The IDs must be a globally unique string of 6 to 63 lowercase letters, digits, or hyphens. It must start with a letter, and cannot have a trailing hyphen.",
         "scope": "global",
-        "scope_text": "The IDs must be a globally unique string of 6 to 63 lowercase letters, digits, or hyphens."
+        "scope_text": "The IDs must be a globally unique string of 6 to 63 lowercase letters, digits, or hyphens.",
+        "source_path": "iam/v1/iam-api.json"
       }
     },
     "google_iam_workload_identity_pool": {
@@ -4076,7 +4257,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 4-32 characters, and may contain the characters [a-z0-9-].",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "iam/v1/iam-api.json"
       }
     },
     "google_iam_workload_identity_pool_managed_identity": {
@@ -4090,7 +4272,8 @@
         "pattern": null,
         "allowed_characters": "This value must: * contain at most 63 characters * contain only lowercase alphanumeric characters or `-` * start with an alphanumeric character * end with an alphanumeric character The prefix \"gcp-\" will be reserved for future uses.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "iam/v1/iam-api.json"
       }
     },
     "google_iam_workload_identity_pool_namespace": {
@@ -4104,7 +4287,8 @@
         "pattern": null,
         "allowed_characters": "This value must: * contain at most 63 characters * contain only lowercase alphanumeric characters or `-` * start with an alphanumeric character * end with an alphanumeric character The prefix \"gcp-\" will be reserved for future uses.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "iam/v1/iam-api.json"
       }
     },
     "google_iam_workload_identity_pool_provider": {
@@ -4118,7 +4302,8 @@
         "pattern": null,
         "allowed_characters": "This value must be 4-32 characters, and may contain the characters [a-z0-9-].",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "iam/v1/iam-api.json"
       }
     },
     "google_iap_settings": {
@@ -4180,7 +4365,8 @@
         "pattern": null,
         "allowed_characters": "The regex is: `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`.",
         "scope": "parent",
-        "scope_text": "Must be unique within scope of the parent resource."
+        "scope_text": "Must be unique within scope of the parent resource.",
+        "source_path": "connectors/v1/connectors-api.json"
       }
     },
     "google_integration_connectors_managed_zone": {
@@ -4200,7 +4386,8 @@
         "pattern": "^(?:[a-zA-Z0-9_-]{1,63})$",
         "allowed_characters": "It must be unique within a KeyRing and match the regular expression `[a-zA-Z0-9_-]{1,63}`",
         "scope": "parent",
-        "scope_text": "It must be unique within a KeyRing and match the regular expression `[a-zA-Z0-9_-]{1,63}`"
+        "scope_text": "It must be unique within a KeyRing and match the regular expression `[a-zA-Z0-9_-]{1,63}`",
+        "source_path": "cloudkms/v1/cloudkms-api.json"
       }
     },
     "google_kms_ekm_connection": {
@@ -4214,7 +4401,8 @@
         "pattern": "^(?:[a-zA-Z0-9_-]{1,63})$",
         "allowed_characters": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`.",
         "scope": "region",
-        "scope_text": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`."
+        "scope_text": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`.",
+        "source_path": "cloudkms/v1/cloudkms-api.json"
       }
     },
     "google_kms_ekm_connection_iam_binding": {
@@ -4252,7 +4440,8 @@
         "pattern": "^(?:[a-zA-Z0-9_-]{1,63})$",
         "allowed_characters": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`",
         "scope": "region",
-        "scope_text": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`"
+        "scope_text": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`",
+        "source_path": "cloudkms/v1/cloudkms-api.json"
       }
     },
     "google_kms_key_ring_import_job": {
@@ -4266,7 +4455,8 @@
         "pattern": "^(?:[a-zA-Z0-9_-]{1,63})$",
         "allowed_characters": "It must be unique within a KeyRing and match the regular expression `[a-zA-Z0-9_-]{1,63}`",
         "scope": "parent",
-        "scope_text": "It must be unique within a KeyRing and match the regular expression `[a-zA-Z0-9_-]{1,63}`"
+        "scope_text": "It must be unique within a KeyRing and match the regular expression `[a-zA-Z0-9_-]{1,63}`",
+        "source_path": "cloudkms/v1/cloudkms-api.json"
       }
     },
     "google_logging_billing_account_bucket_config": {
@@ -4280,7 +4470,8 @@
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. Bucket identifiers must start with an alphanumeric character.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "logging/v2/logging-api.json"
       }
     },
     "google_logging_billing_account_exclusion": {
@@ -4294,7 +4485,8 @@
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. First character has to be alphanumeric.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "logging/v2/logging-api.json"
       }
     },
     "google_logging_billing_account_sink": {
@@ -4308,7 +4500,8 @@
         "pattern": null,
         "allowed_characters": "The client-assigned sink identifier, unique within the project.For example: \"my-syslog-errors-to-pubsub\".Sink identifiers are limited to 100 characters and can include only the following characters: upper and lower-case alphanumeric characters, underscores, hyphens, periods.First character has to be alphanumeric.",
         "scope": "project",
-        "scope_text": "The client-assigned sink identifier, unique within the project.For example: \"my-syslog-errors-to-pubsub\".Sink identifiers are limited to 100 characters and can include only the following characters: upper and lower-case alphanumeric characters, underscores, hyphens, periods.First character has to be alphanumeric."
+        "scope_text": "The client-assigned sink identifier, unique within the project.For example: \"my-syslog-errors-to-pubsub\".Sink identifiers are limited to 100 characters and can include only the following characters: upper and lower-case alphanumeric characters, underscores, hyphens, periods.First character has to be alphanumeric.",
+        "source_path": "logging/v2/logging-api.json"
       }
     },
     "google_logging_folder_bucket_config": {
@@ -4322,7 +4515,8 @@
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. Bucket identifiers must start with an alphanumeric character.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "logging/v2/logging-api.json"
       }
     },
     "google_logging_folder_exclusion": {
@@ -4336,7 +4530,8 @@
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. First character has to be alphanumeric.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "logging/v2/logging-api.json"
       }
     },
     "google_logging_folder_sink": {
@@ -4350,7 +4545,8 @@
         "pattern": null,
         "allowed_characters": "The client-assigned sink identifier, unique within the project.For example: \"my-syslog-errors-to-pubsub\".Sink identifiers are limited to 100 characters and can include only the following characters: upper and lower-case alphanumeric characters, underscores, hyphens, periods.First character has to be alphanumeric.",
         "scope": "project",
-        "scope_text": "The client-assigned sink identifier, unique within the project.For example: \"my-syslog-errors-to-pubsub\".Sink identifiers are limited to 100 characters and can include only the following characters: upper and lower-case alphanumeric characters, underscores, hyphens, periods.First character has to be alphanumeric."
+        "scope_text": "The client-assigned sink identifier, unique within the project.For example: \"my-syslog-errors-to-pubsub\".Sink identifiers are limited to 100 characters and can include only the following characters: upper and lower-case alphanumeric characters, underscores, hyphens, periods.First character has to be alphanumeric.",
+        "source_path": "logging/v2/logging-api.json"
       }
     },
     "google_logging_linked_dataset": {
@@ -4364,7 +4560,8 @@
         "pattern": null,
         "allowed_characters": "The link_id can have up to 100 characters. A valid link_id must only have alphanumeric characters and underscores within it.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "logging/v2/logging-api.json"
       }
     },
     "google_logging_log_scope": {
@@ -4378,7 +4575,8 @@
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. First character has to be alphanumeric.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "logging/v2/logging-api.json"
       }
     },
     "google_logging_log_view": {
@@ -4392,7 +4590,8 @@
         "pattern": "^[a-zA-Z0-9_-][a-zA-Z0-9_-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, and hyphens.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "logging/v2/logging-api.json"
       }
     },
     "google_logging_log_view_iam_binding": {
@@ -4424,7 +4623,8 @@
         "pattern": null,
         "allowed_characters": "Examples: \"error_count\", \"nginx/requests\".Metric identifiers are limited to 100 characters and can include only the following characters: A-Z, a-z, 0-9, and the special characters _-.,+!*',()%/. The forward-slash character (/) denotes a hierarchy of name pieces, and it cannot be the first character of the name.This field is the [METRIC_ID] part of a metric resource name in the format \"projects/PROJECT_ID/metrics/METRIC_ID\".",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "logging/v2/logging-api.json"
       }
     },
     "google_logging_organization_bucket_config": {
@@ -4438,7 +4638,8 @@
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. Bucket identifiers must start with an alphanumeric character.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "logging/v2/logging-api.json"
       }
     },
     "google_logging_organization_exclusion": {
@@ -4452,7 +4653,8 @@
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. First character has to be alphanumeric.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "logging/v2/logging-api.json"
       }
     },
     "google_logging_organization_sink": {
@@ -4466,7 +4668,8 @@
         "pattern": null,
         "allowed_characters": "The client-assigned sink identifier, unique within the project.For example: \"my-syslog-errors-to-pubsub\".Sink identifiers are limited to 100 characters and can include only the following characters: upper and lower-case alphanumeric characters, underscores, hyphens, periods.First character has to be alphanumeric.",
         "scope": "project",
-        "scope_text": "The client-assigned sink identifier, unique within the project.For example: \"my-syslog-errors-to-pubsub\".Sink identifiers are limited to 100 characters and can include only the following characters: upper and lower-case alphanumeric characters, underscores, hyphens, periods.First character has to be alphanumeric."
+        "scope_text": "The client-assigned sink identifier, unique within the project.For example: \"my-syslog-errors-to-pubsub\".Sink identifiers are limited to 100 characters and can include only the following characters: upper and lower-case alphanumeric characters, underscores, hyphens, periods.First character has to be alphanumeric.",
+        "source_path": "logging/v2/logging-api.json"
       }
     },
     "google_logging_project_bucket_config": {
@@ -4480,7 +4683,8 @@
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. Bucket identifiers must start with an alphanumeric character.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "logging/v2/logging-api.json"
       }
     },
     "google_logging_project_exclusion": {
@@ -4494,7 +4698,8 @@
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
         "allowed_characters": "Identifiers are limited to 100 characters and can include only letters, digits, underscores, hyphens, and periods. First character has to be alphanumeric.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "logging/v2/logging-api.json"
       }
     },
     "google_logging_project_sink": {
@@ -4508,7 +4713,8 @@
         "pattern": null,
         "allowed_characters": "The client-assigned sink identifier, unique within the project.For example: \"my-syslog-errors-to-pubsub\".Sink identifiers are limited to 100 characters and can include only the following characters: upper and lower-case alphanumeric characters, underscores, hyphens, periods.First character has to be alphanumeric.",
         "scope": "project",
-        "scope_text": "The client-assigned sink identifier, unique within the project.For example: \"my-syslog-errors-to-pubsub\".Sink identifiers are limited to 100 characters and can include only the following characters: upper and lower-case alphanumeric characters, underscores, hyphens, periods.First character has to be alphanumeric."
+        "scope_text": "The client-assigned sink identifier, unique within the project.For example: \"my-syslog-errors-to-pubsub\".Sink identifiers are limited to 100 characters and can include only the following characters: upper and lower-case alphanumeric characters, underscores, hyphens, periods.First character has to be alphanumeric.",
+        "source_path": "logging/v2/logging-api.json"
       }
     },
     "google_logging_saved_query": {
@@ -4522,7 +4728,8 @@
         "pattern": null,
         "allowed_characters": "Resource name of the saved query.In the format: \"projects/[PROJECT_ID]/locations/[LOCATION_ID]/savedQueries/[QUERY_ID]\" For a list of supported locations, see Supported Regions (https://docs.cloud.google.com/logging/docs/region-support#bucket-regions)After the saved query is created, the location cannot be changed.If the user doesn't provide a QUERY_ID, the system will generate an alphanumeric ID. The ID to use for the saved query, which will become the final component of the saved query's resource name.If the saved_query_id is not provided, the system will generate an alphanumeric ID.The saved_query_id is limited to 100 characters and can include only the following characters: upper and lower-case alphanumeric characters, underscores, hyphens, periods.First character has to be alphanumeric.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "logging/v2/logging-api.json"
       }
     },
     "google_looker_instance": {
@@ -4536,7 +4743,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "Must contain only lowercase letters, numbers, or hyphens, with the first character a letter and the last a letter or a number. 63 characters maximum.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "looker/v1/looker-api.json"
       }
     },
     "google_managed_kafka_acl": {
@@ -4556,7 +4764,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The ID must be 1-63 characters long, and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` to comply with RFC 1035.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "managedkafka/v1/managedkafka-api.json"
       }
     },
     "google_managed_kafka_connect_cluster": {
@@ -4570,7 +4779,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The ID must be 1-63 characters long, and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` to comply with RFC 1035.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "managedkafka/v1/managedkafka-api.json"
       }
     },
     "google_managed_kafka_connector": {
@@ -4584,7 +4794,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9])?)$",
         "allowed_characters": "The ID must be 1-63 characters long, and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` to comply with RFC 1035.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "managedkafka/v1/managedkafka-api.json"
       }
     },
     "google_managed_kafka_topic": {
@@ -4604,7 +4815,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The logical name of the Memcached instance in the user project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-40 characters. * Must end with a number or a letter.",
         "scope": "parent",
-        "scope_text": "* Must be unique within the user project / location."
+        "scope_text": "* Must be unique within the user project / location.",
+        "source_path": "memcache/v1/memcache-api.json"
       }
     },
     "google_memorystore_instance_desired_user_created_endpoints": {
@@ -4630,7 +4842,8 @@
         "pattern": "^(?:[a-z]([a-z0-9-]{0,61}[a-z0-9])?)$",
         "allowed_characters": "The ID must be unique within the project, is restricted to lower-cased letters and has a maximum length of 63 characters. The ID must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`.",
         "scope": "project",
-        "scope_text": "The ID must be unique within the project, is restricted to lower-cased letters and has a maximum length of 63 characters."
+        "scope_text": "The ID must be unique within the project, is restricted to lower-cased letters and has a maximum length of 63 characters.",
+        "source_path": "migrationcenter/v1/migrationcenter-api.json"
       }
     },
     "google_migration_center_group": {
@@ -4644,7 +4857,8 @@
         "pattern": "^(?:[a-z]([a-z0-9-]{0,61}[a-z0-9])?)$",
         "allowed_characters": "The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. The ID must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`.",
         "scope": "project",
-        "scope_text": "The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters."
+        "scope_text": "The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters.",
+        "source_path": "migrationcenter/v1/migrationcenter-api.json"
       }
     },
     "google_migration_center_import_data_file": {
@@ -4670,7 +4884,8 @@
         "pattern": "^(?:[a-z]([a-z0-9-]{0,61}[a-z0-9])?)$",
         "allowed_characters": "The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. The ID must match the regular expression `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`.",
         "scope": "project",
-        "scope_text": "The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters."
+        "scope_text": "The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters.",
+        "source_path": "migrationcenter/v1/migrationcenter-api.json"
       }
     },
     "google_migration_center_report": {
@@ -4684,7 +4899,8 @@
         "pattern": "^(?:[a-z]([a-z0-9-]{0,61}[a-z0-9])?)$",
         "allowed_characters": "The id must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. The id must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`.",
         "scope": "project",
-        "scope_text": "The id must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters."
+        "scope_text": "The id must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters.",
+        "source_path": "migrationcenter/v1/migrationcenter-api.json"
       }
     },
     "google_migration_center_report_config": {
@@ -4698,7 +4914,8 @@
         "pattern": "^(?:[a-z]([a-z0-9-]{0,61}[a-z0-9])?)$",
         "allowed_characters": "The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. The ID must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`.",
         "scope": "project",
-        "scope_text": "The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters."
+        "scope_text": "The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters.",
+        "source_path": "migrationcenter/v1/migrationcenter-api.json"
       }
     },
     "google_migration_center_source": {
@@ -4712,7 +4929,8 @@
         "pattern": "^(?:[a-z]([a-z0-9-]{0,61}[a-z0-9])?)$",
         "allowed_characters": "The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. The ID must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`.",
         "scope": "project",
-        "scope_text": "The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters."
+        "scope_text": "The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters.",
+        "source_path": "migrationcenter/v1/migrationcenter-api.json"
       }
     },
     "google_monitoring_custom_service": {
@@ -4732,7 +4950,8 @@
         "pattern": null,
         "allowed_characters": "On output, it contains the equivalent project numbers. Example: locations/global/metricsScopes/{SCOPING_PROJECT_ID_OR_NUMBER}/projects/{MONITORED_PROJECT_ID_OR_NUMBER}",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "monitoring/v1/monitoring-api.json"
       }
     },
     "google_monitoring_service": {
@@ -4752,7 +4971,8 @@
         "pattern": "^[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
         "allowed_characters": "Format: `projects/{project_number}/locations/{location_id}/activeDirectories/{active_directory_id}`. Must contain only letters, numbers and hyphen, with the first character a letter , the last a letter or a number, and a 63 character maximum.",
         "scope": "parent",
-        "scope_text": "Must be unique within the parent resource."
+        "scope_text": "Must be unique within the parent resource.",
+        "source_path": "netapp/v1/netapp-api.json"
       }
     },
     "google_netapp_backup": {
@@ -4766,7 +4986,8 @@
         "pattern": "^[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
         "allowed_characters": "Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum.",
         "scope": "parent",
-        "scope_text": "The ID must be unique within the specified backupVault."
+        "scope_text": "The ID must be unique within the specified backupVault.",
+        "source_path": "netapp/v1/netapp-api.json"
       }
     },
     "google_netapp_backup_policy": {
@@ -4780,7 +5001,8 @@
         "pattern": "^[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
         "allowed_characters": "Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum.",
         "scope": "parent",
-        "scope_text": "The ID must be unique within the specified location."
+        "scope_text": "The ID must be unique within the specified location.",
+        "source_path": "netapp/v1/netapp-api.json"
       }
     },
     "google_netapp_backup_vault": {
@@ -4794,7 +5016,8 @@
         "pattern": "^[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
         "allowed_characters": "Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum.",
         "scope": "parent",
-        "scope_text": "The ID must be unique within the specified location."
+        "scope_text": "The ID must be unique within the specified location.",
+        "source_path": "netapp/v1/netapp-api.json"
       }
     },
     "google_netapp_host_group": {
@@ -4808,7 +5031,8 @@
         "pattern": null,
         "allowed_characters": "Format: `projects/{project_number}/locations/{location_id}/hostGroups/{host_group_id}`. Must contain only letters, numbers, and hyphen, with the first character a letter or underscore, the last a letter or underscore or a number, and a 63 character maximum.",
         "scope": "parent",
-        "scope_text": "Must be unique within the parent resource."
+        "scope_text": "Must be unique within the parent resource.",
+        "source_path": "netapp/v1/netapp-api.json"
       }
     },
     "google_netapp_kmsconfig": {
@@ -4822,7 +5046,8 @@
         "pattern": "^[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
         "allowed_characters": "Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum.",
         "scope": "parent",
-        "scope_text": "Must be unique within the parent resource."
+        "scope_text": "Must be unique within the parent resource.",
+        "source_path": "netapp/v1/netapp-api.json"
       }
     },
     "google_netapp_storage_pool": {
@@ -4836,7 +5061,8 @@
         "pattern": "^[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
         "allowed_characters": "Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum.",
         "scope": "parent",
-        "scope_text": "Must be unique within the parent resource."
+        "scope_text": "Must be unique within the parent resource.",
+        "source_path": "netapp/v1/netapp-api.json"
       }
     },
     "google_netapp_volume": {
@@ -4850,7 +5076,8 @@
         "pattern": "^[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
         "allowed_characters": "Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum.",
         "scope": "parent",
-        "scope_text": "Must be unique within the parent resource."
+        "scope_text": "Must be unique within the parent resource.",
+        "source_path": "netapp/v1/netapp-api.json"
       }
     },
     "google_netapp_volume_quota_rule": {
@@ -4864,7 +5091,8 @@
         "pattern": null,
         "allowed_characters": "Format: `projects/{project_number}/locations/{location_id}/volumes/volumes/{volume_id}/quotaRules/{quota_rule_id}`. Must contain only letters, numbers, underscore and hyphen, with the first character a letter or underscore, the last a letter or underscore or a number, and a 63 character maximum.",
         "scope": "parent",
-        "scope_text": "Must be unique within the parent resource."
+        "scope_text": "Must be unique within the parent resource.",
+        "source_path": "netapp/v1/netapp-api.json"
       }
     },
     "google_netapp_volume_replication": {
@@ -4878,7 +5106,8 @@
         "pattern": "^[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
         "allowed_characters": "Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum.",
         "scope": "parent",
-        "scope_text": "Must be unique within the parent resource."
+        "scope_text": "Must be unique within the parent resource.",
+        "source_path": "netapp/v1/netapp-api.json"
       }
     },
     "google_netapp_volume_snapshot": {
@@ -4892,7 +5121,8 @@
         "pattern": "^[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9])?$",
         "allowed_characters": "Must contain only letters, numbers and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum.",
         "scope": "parent",
-        "scope_text": "Must be unique within the parent resource."
+        "scope_text": "Must be unique within the parent resource.",
+        "source_path": "netapp/v1/netapp-api.json"
       }
     },
     "google_network_connectivity_destination": {
@@ -4912,7 +5142,8 @@
         "pattern": null,
         "allowed_characters": "Route names must be unique and use the following form: `projects/{project_number}/locations/{region}/spokes/{spoke}/gatewayAdvertisedRoutes/{gateway_advertised_route_id}` Required.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networkconnectivity/v1/networkconnectivity-api.json"
       }
     },
     "google_network_connectivity_group": {
@@ -4926,7 +5157,8 @@
         "pattern": null,
         "allowed_characters": "They use the following form: `projects/{project_number}/locations/global/hubs/{hub}/groups/{group_id}`",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networkconnectivity/v1/networkconnectivity-api.json"
       }
     },
     "google_network_connectivity_hub": {
@@ -4940,7 +5172,8 @@
         "pattern": null,
         "allowed_characters": "They use the following form: `projects/{project_number}/locations/global/hubs/{hub_id}` Required.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networkconnectivity/v1/networkconnectivity-api.json"
       }
     },
     "google_network_connectivity_internal_range": {
@@ -4966,7 +5199,8 @@
         "pattern": null,
         "allowed_characters": "A unique name of the resource in the form of `projects/{project_number}/locations/global/PolicyBasedRoutes/{policy_based_route_id}` Required. Specifically, the name must be 1-63 characters long and match the regular expression [a-z]([a-z0-9-]*[a-z0-9])?. The first character must be a lowercase letter, and all following characters (except for the last character) must be a dash, lowercase letter, or digit. The last character must be a lowercase letter or digit.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networkconnectivity/v1/networkconnectivity-api.json"
       }
     },
     "google_network_connectivity_regional_endpoint": {
@@ -4992,7 +5226,8 @@
         "pattern": null,
         "allowed_characters": "They use the following form: `projects/{project_number}/locations/{region}/spokes/{spoke_id}` Required.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networkconnectivity/v1/networkconnectivity-api.json"
       }
     },
     "google_network_connectivity_transport": {
@@ -5012,7 +5247,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The logical name of the Connectivity Test in your project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-40 characters. * Must end with a number or a letter.",
         "scope": "parent",
-        "scope_text": "* Must be unique within the customer project"
+        "scope_text": "* Must be unique within the customer project",
+        "source_path": "networkmanagement/v1/networkmanagement-api.json"
       }
     },
     "google_network_management_network_monitoring_provider": {
@@ -5038,7 +5274,8 @@
         "pattern": "^[a-zA-Z_-][a-zA-Z0-9_-]*$",
         "allowed_characters": "This value should be 1-63 characters long, containing only letters, numbers, hyphens, and underscores, and should not start with a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networksecurity/v1/networksecurity-api.json"
       }
     },
     "google_network_security_address_group_iam_binding": {
@@ -5076,7 +5313,8 @@
         "pattern": "^[a-zA-Z_-][a-zA-Z0-9_-]*$",
         "allowed_characters": "This value should be 1-63 characters long, containing only letters, numbers, hyphens, and underscores, and should not start with a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networksecurity/v1/networksecurity-api.json"
       }
     },
     "google_network_security_client_tls_policy": {
@@ -5090,7 +5328,8 @@
         "pattern": "^[a-zA-Z_-][a-zA-Z0-9_-]*$",
         "allowed_characters": "This value should be 1-63 characters long, containing only letters, numbers, hyphens, and underscores, and should not start with a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networksecurity/v1/networksecurity-api.json"
       }
     },
     "google_network_security_dns_threat_detector": {
@@ -5110,7 +5349,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "This value must be 1-63 characters long, start with a lowercase letter, contain only lowercase letters, numbers, and hyphens, and cannot end with a hyphen.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networksecurity/v1/networksecurity-api.json"
       }
     },
     "google_network_security_firewall_endpoint_association": {
@@ -5124,7 +5364,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "This value must be 1-63 characters long, start with a lowercase letter, contain only lowercase letters, numbers, and hyphens, and cannot end with a hyphen.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networksecurity/v1/networksecurity-api.json"
       }
     },
     "google_network_security_gateway_security_policy": {
@@ -5138,7 +5379,8 @@
         "pattern": "^[a-zA-Z_-][a-zA-Z0-9_-]*$",
         "allowed_characters": "This value should be 1-63 characters long, containing only letters, numbers, hyphens, and underscores, and should not start with a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networksecurity/v1/networksecurity-api.json"
       }
     },
     "google_network_security_gateway_security_policy_rule": {
@@ -5152,7 +5394,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 4-63 characters, and valid characters are /a-z-/.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networksecurity/v1/networksecurity-api.json"
       }
     },
     "google_network_security_intercept_deployment": {
@@ -5214,7 +5457,8 @@
         "pattern": "^[a-z-][a-z0-9-]*$",
         "allowed_characters": "This value must be 1 to 63 characters long, contain only lowercase letters, numbers, and hyphens, and must not start with a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networksecurity/v1/networksecurity-api.json"
       }
     },
     "google_network_security_security_profile_group": {
@@ -5228,7 +5472,8 @@
         "pattern": "^[a-z-][a-z0-9-]*$",
         "allowed_characters": "This value must be 1 to 63 characters long, contain only lowercase letters, numbers, and hyphens, and must not start with a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networksecurity/v1/networksecurity-api.json"
       }
     },
     "google_network_security_server_tls_policy": {
@@ -5242,7 +5487,8 @@
         "pattern": "^[a-zA-Z_-][a-zA-Z0-9_-]*$",
         "allowed_characters": "This value should be 1-63 characters long, containing only letters, numbers, hyphens, and underscores, and should not start with a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networksecurity/v1/networksecurity-api.json"
       }
     },
     "google_network_security_tls_inspection_policy": {
@@ -5256,7 +5502,8 @@
         "pattern": "^[a-zA-Z_-][a-zA-Z0-9_-]*$",
         "allowed_characters": "This value should be 1-63 characters long, containing only letters, numbers, hyphens, and underscores, and should not start with a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networksecurity/v1/networksecurity-api.json"
       }
     },
     "google_network_security_url_lists": {
@@ -5270,7 +5517,8 @@
         "pattern": "^[a-zA-Z_-][a-zA-Z0-9_-]*$",
         "allowed_characters": "This value should be 1-63 characters long, containing only letters, numbers, hyphens, and underscores, and should not start with a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networksecurity/v1/networksecurity-api.json"
       }
     },
     "google_network_services_agent_connectivity_template": {
@@ -5368,7 +5616,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The name is restricted to lower-case letters, numbers, and hyphen, with the first character a lower-case letter, and the last a letter or a number. The name must not exceed 48 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networkservices/v1/networkservices-api.json"
       }
     },
     "google_network_services_multicast_group_consumer_activation": {
@@ -5382,7 +5631,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The name is restricted to lower-case letters, numbers, and hyphen, with the first character a lower-case letter, and the last a letter or a number. The name must not exceed 48 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "networkservices/v1/networkservices-api.json"
       }
     },
     "google_network_services_service_binding": {
@@ -5444,7 +5694,8 @@
         "pattern": null,
         "allowed_characters": "This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "oracledatabase/v1/oracledatabase-api.json"
       }
     },
     "google_oracle_database_cloud_exadata_infrastructure": {
@@ -5458,7 +5709,8 @@
         "pattern": null,
         "allowed_characters": "This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "oracledatabase/v1/oracledatabase-api.json"
       }
     },
     "google_oracle_database_cloud_vm_cluster": {
@@ -5472,7 +5724,8 @@
         "pattern": null,
         "allowed_characters": "This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "oracledatabase/v1/oracledatabase-api.json"
       }
     },
     "google_oracle_database_db_system": {
@@ -5486,7 +5739,8 @@
         "pattern": null,
         "allowed_characters": "This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "oracledatabase/v1/oracledatabase-api.json"
       }
     },
     "google_oracle_database_exadb_vm_cluster": {
@@ -5500,7 +5754,8 @@
         "pattern": null,
         "allowed_characters": "This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "oracledatabase/v1/oracledatabase-api.json"
       }
     },
     "google_oracle_database_exascale_db_storage_vault": {
@@ -5514,7 +5769,8 @@
         "pattern": null,
         "allowed_characters": "This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "oracledatabase/v1/oracledatabase-api.json"
       }
     },
     "google_oracle_database_goldengate_connection": {
@@ -5528,7 +5784,8 @@
         "pattern": null,
         "allowed_characters": "This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "oracledatabase/v1/oracledatabase-api.json"
       }
     },
     "google_oracle_database_goldengate_connection_assignment": {
@@ -5548,7 +5805,8 @@
         "pattern": null,
         "allowed_characters": "This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "oracledatabase/v1/oracledatabase-api.json"
       }
     },
     "google_oracle_database_odb_dns_zone": {
@@ -5562,7 +5820,8 @@
         "pattern": null,
         "allowed_characters": "This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "oracledatabase/v1/oracledatabase-api.json"
       }
     },
     "google_oracle_database_odb_network": {
@@ -5576,7 +5835,8 @@
         "pattern": null,
         "allowed_characters": "This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "oracledatabase/v1/oracledatabase-api.json"
       }
     },
     "google_oracle_database_odb_subnet": {
@@ -5590,7 +5850,8 @@
         "pattern": null,
         "allowed_characters": "This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The value must start with a letter and end with a letter or a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "oracledatabase/v1/oracledatabase-api.json"
       }
     },
     "google_org_policy_custom_constraint": {
@@ -5604,7 +5865,8 @@
         "pattern": null,
         "allowed_characters": "The name must be of the form: * `organizations/{organization_id}/customConstraints/{custom_constraint_id}` Example: `organizations/123/customConstraints/custom.createOnlyE2TypeVms` The max length is 71 characters and the minimum length is 1.",
         "scope": "parent",
-        "scope_text": "This is unique within the organization."
+        "scope_text": "This is unique within the organization.",
+        "source_path": "orgpolicy/v2/orgpolicy-api.json"
       }
     },
     "google_org_policy_policy": {
@@ -5618,7 +5880,8 @@
         "pattern": null,
         "allowed_characters": "Must be one of the following forms, where `constraint_name` is the name of the constraint that this policy configures: * `projects/{project_number}/policies/{constraint_name}` * `folders/{folder_number}/policies/{constraint_name}` * `organizations/{organization_number}/policies/{constraint_name}` For example, `projects/123/policies/compute.disableSerialPortAccess`. Note: `projects/{project_id}/policies/{constraint_name}` is also an acceptable name for API requests, but responses will return the name using the equivalent project number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "orgpolicy/v2/orgpolicy-api.json"
       }
     },
     "google_organization_iam_custom_role": {
@@ -5632,7 +5895,8 @@
         "pattern": "^[a-zA-Z0-9_.]+$",
         "allowed_characters": "A role ID may contain alphanumeric characters, underscores (`_`), and periods (`.`). It must contain a minimum of 3 characters and a maximum of 64 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "iam/v1/iam-api.json"
       },
       "curation": "Google states the characters in words; the pattern encodes exactly those words. A hyphen is not among them, so the blueprint's example rl-customcomputeadmin is not a valid role ID: use rl_ or rl. as the separator."
     },
@@ -5647,7 +5911,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "Format: `projects/{project_number}/locations/{location}/osPolicyAssignments/{os_policy_assignment_id}` This field is ignored when you create an OS policy assignment. The logical name of the OS policy assignment in the project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter.",
         "scope": "project",
-        "scope_text": "* Must be unique within the project."
+        "scope_text": "* Must be unique within the project.",
+        "source_path": "osconfig/v1/osconfig-api.json"
       }
     },
     "google_os_config_patch_deployment": {
@@ -5661,7 +5926,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "When creating a name the following rules apply: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter.",
         "scope": "project",
-        "scope_text": "* Must be unique within the project."
+        "scope_text": "* Must be unique within the project.",
+        "source_path": "osconfig/v1/osconfig-api.json"
       }
     },
     "google_parallelstore_instance": {
@@ -5675,7 +5941,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "* Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter.",
         "scope": "parent",
-        "scope_text": "* Must be unique within the customer project / location"
+        "scope_text": "* Must be unique within the customer project / location",
+        "source_path": "parallelstore/v1/parallelstore-api.json"
       }
     },
     "google_parameter_manager_parameter": {
@@ -5713,7 +5980,8 @@
         "pattern": "^(?:[a-zA-Z0-9_-]{1,63})$",
         "allowed_characters": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`",
         "scope": "region",
-        "scope_text": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`"
+        "scope_text": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`",
+        "source_path": "privateca/v1/privateca-api.json"
       }
     },
     "google_privateca_certificate": {
@@ -5727,7 +5995,8 @@
         "pattern": "^(?:[a-zA-Z0-9_-]{1,63})$",
         "allowed_characters": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`.",
         "scope": "region",
-        "scope_text": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`."
+        "scope_text": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`.",
+        "source_path": "privateca/v1/privateca-api.json"
       }
     },
     "google_privateca_certificate_authority": {
@@ -5741,7 +6010,8 @@
         "pattern": "^(?:[a-zA-Z0-9_-]{1,63})$",
         "allowed_characters": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`",
         "scope": "region",
-        "scope_text": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`"
+        "scope_text": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`",
+        "source_path": "privateca/v1/privateca-api.json"
       }
     },
     "google_privateca_certificate_template": {
@@ -5755,7 +6025,8 @@
         "pattern": "^(?:[a-zA-Z0-9_-]{1,63})$",
         "allowed_characters": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`",
         "scope": "region",
-        "scope_text": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`"
+        "scope_text": "It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`",
+        "source_path": "privateca/v1/privateca-api.json"
       }
     },
     "google_project": {
@@ -5769,7 +6040,8 @@
         "pattern": "^[a-z][-a-z0-9]{4,28}[a-z0-9]$",
         "allowed_characters": "It must be 6 to 30 lowercase letters, digits, or hyphens. It must start with a letter. Trailing hyphens are prohibited.",
         "scope": "global",
-        "scope_text": "It must be 6 to 30 lowercase letters, digits, or hyphens. It must start with a letter. Trailing hyphens are prohibited."
+        "scope_text": "It must be 6 to 30 lowercase letters, digits, or hyphens. It must start with a letter. Trailing hyphens are prohibited.",
+        "source_path": "cloudresourcemanager/v1/cloudresourcemanager-api.json"
       },
       "curation": "name is the project's display name; the project ID, which the blueprint convention and Google's rules are about, is project_id. Google states the rule in words; the pattern encodes exactly those words."
     },
@@ -5784,7 +6056,8 @@
         "pattern": "^[a-zA-Z0-9_.]+$",
         "allowed_characters": "A role ID may contain alphanumeric characters, underscores (`_`), and periods (`.`). It must contain a minimum of 3 characters and a maximum of 64 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "iam/v1/iam-api.json"
       },
       "curation": "Google states the characters in words; the pattern encodes exactly those words. A hyphen is not among them, so the blueprint's example rl-customcomputeadmin is not a valid role ID: use rl_ or rl. as the separator."
     },
@@ -5799,7 +6072,8 @@
         "pattern": null,
         "allowed_characters": "Structured like: projects/{project_number}/locations/{location}/reservations/{reservation_id} Required.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "pubsublite/v1/pubsublite-api.json"
       }
     },
     "google_pubsub_lite_subscription": {
@@ -5813,7 +6087,8 @@
         "pattern": null,
         "allowed_characters": "Structured like: projects/{project_number}/locations/{location}/subscriptions/{subscription_id} Required.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "pubsublite/v1/pubsublite-api.json"
       }
     },
     "google_pubsub_lite_topic": {
@@ -5827,7 +6102,8 @@
         "pattern": null,
         "allowed_characters": "Structured like: projects/{project_number}/locations/{location}/topics/{topic_id} Required.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "pubsublite/v1/pubsublite-api.json"
       }
     },
     "google_pubsub_schema": {
@@ -5847,7 +6123,8 @@
         "pattern": null,
         "allowed_characters": "`{subscription}` must start with a letter, and contain only letters (`[A-Za-z]`), numbers (`[0-9]`), dashes (`-`), underscores (`_`), periods (`.`), tildes (`~`), plus (`+`) or percent signs (`%`). It must be between 3 and 255 characters in length, and it must not start with `\"goog\"`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "pubsub/v1/pubsub-api.json"
       }
     },
     "google_pubsub_topic": {
@@ -5861,7 +6138,8 @@
         "pattern": null,
         "allowed_characters": "`{topic}` must start with a letter, and contain only letters (`[A-Za-z]`), numbers (`[0-9]`), dashes (`-`), underscores (`_`), periods (`.`), tildes (`~`), plus (`+`) or percent signs (`%`). It must be between 3 and 255 characters in length, and it must not start with `\"goog\"`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "pubsub/v1/pubsub-api.json"
       }
     },
     "google_redis_cluster": {
@@ -5875,7 +6153,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The logical name of the Redis cluster in the customer project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter.",
         "scope": "parent",
-        "scope_text": "* Must be unique within the customer project / location"
+        "scope_text": "* Must be unique within the customer project / location",
+        "source_path": "redis/v1/redis-api.json"
       }
     },
     "google_redis_cluster_acl_policy": {
@@ -5889,7 +6168,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The logical name of the ACL policy in the customer project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter.",
         "scope": "parent",
-        "scope_text": "* Must be unique within the customer project / location"
+        "scope_text": "* Must be unique within the customer project / location",
+        "source_path": "redis/v1/redis-api.json"
       }
     },
     "google_redis_cluster_user_created_connections": {
@@ -5909,7 +6189,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "The logical name of the Redis instance in the customer project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-40 characters. * Must end with a number or a letter.",
         "scope": "parent",
-        "scope_text": "* Must be unique within the customer project / location"
+        "scope_text": "* Must be unique within the customer project / location",
+        "source_path": "redis/v1/redis-api.json"
       }
     },
     "google_resource_manager_boundary": {
@@ -5923,7 +6204,8 @@
         "pattern": null,
         "allowed_characters": "It must be 6 to 30 lowercase ASCII letters, digits, or hyphens. It must start with a letter. Trailing hyphens are prohibited.",
         "scope": "parent",
-        "scope_text": "Must be unique within the parent resource."
+        "scope_text": "Must be unique within the parent resource.",
+        "source_path": "cloudresourcemanager/v3/cloudresourcemanager-api.json"
       }
     },
     "google_resource_manager_capability_config": {
@@ -5937,7 +6219,8 @@
         "pattern": null,
         "allowed_characters": "It must be 6 to 30 lowercase ASCII letters, digits, or hyphens. It must start with a letter. Trailing hyphens are prohibited.",
         "scope": "parent",
-        "scope_text": "Must be unique within the parent resource."
+        "scope_text": "Must be unique within the parent resource.",
+        "source_path": "cloudresourcemanager/v3/cloudresourcemanager-api.json"
       }
     },
     "google_saas_runtime_release": {
@@ -6023,7 +6306,8 @@
         "pattern": null,
         "allowed_characters": "A secret ID is a string with a maximum length of 255 characters and can contain uppercase and lowercase letters, numerals, and the hyphen (`-`) and underscore (`_`) characters.",
         "scope": "project",
-        "scope_text": "This must be unique within the project."
+        "scope_text": "This must be unique within the project.",
+        "source_path": "secretmanager/v1/secretmanager-api.json"
       }
     },
     "google_secret_manager_regional_secret_managed_rotation": {
@@ -6043,7 +6327,8 @@
         "pattern": null,
         "allowed_characters": "A secret ID is a string with a maximum length of 255 characters and can contain uppercase and lowercase letters, numerals, and the hyphen (`-`) and underscore (`_`) characters.",
         "scope": "project",
-        "scope_text": "This must be unique within the project."
+        "scope_text": "This must be unique within the project.",
+        "source_path": "secretmanager/v1/secretmanager-api.json"
       }
     },
     "google_secure_source_manager_branch_rule": {
@@ -6063,7 +6348,8 @@
         "pattern": null,
         "allowed_characters": "This value restricts to lower-case letters, numbers, and hyphen, with the first character a letter, the last a letter or a number, and a 63 character maximum.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "securesourcemanager/v1/securesourcemanager-api.json"
       }
     },
     "google_secure_source_manager_instance": {
@@ -6083,7 +6369,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 4-63 characters, and valid characters are /a-z-/.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "securesourcemanager/v1/securesourcemanager-api.json"
       }
     },
     "google_securityposture_posture": {
@@ -6109,7 +6396,8 @@
         "pattern": "^(?:[a-z]([-a-z0-9]*[a-z0-9]))$",
         "allowed_characters": "It is unique within a project, must be 6-30 characters long, and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])` to comply with RFC1035.",
         "scope": "project",
-        "scope_text": "It is unique within a project, must be 6-30 characters long, and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])` to comply with RFC1035."
+        "scope_text": "It is unique within a project, must be 6-30 characters long, and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])` to comply with RFC1035.",
+        "source_path": "iam/v1/iam-api.json"
       }
     },
     "google_service_directory_endpoint": {
@@ -6123,7 +6411,8 @@
         "pattern": "^(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?)$",
         "allowed_characters": "The Resource ID must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "servicedirectory/v1/servicedirectory-api.json"
       }
     },
     "google_service_directory_namespace": {
@@ -6137,7 +6426,8 @@
         "pattern": "^(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?)$",
         "allowed_characters": "The Resource ID must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "servicedirectory/v1/servicedirectory-api.json"
       }
     },
     "google_service_directory_namespace_iam_binding": {
@@ -6169,7 +6459,8 @@
         "pattern": "^(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?)$",
         "allowed_characters": "The Resource ID must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "servicedirectory/v1/servicedirectory-api.json"
       }
     },
     "google_service_directory_service_iam_binding": {
@@ -6201,7 +6492,8 @@
         "pattern": null,
         "allowed_characters": "The name must be 1-63 characters long, must begin with a letter, end with a letter or digit, and only contain lowercase letters, digits or dashes.",
         "scope": "parent",
-        "scope_text": "Must be unique within the consumer network."
+        "scope_text": "Must be unique within the consumer network.",
+        "source_path": "servicenetworking/v1/servicenetworking-api.json"
       }
     },
     "google_sourcerepo_repository": {
@@ -6221,7 +6513,8 @@
         "pattern": null,
         "allowed_characters": "Values are of the form `projects//instances//databases//backupSchedules/a-z*[a-z0-9]` The final segment of the name must be between 2 and 60 characters in length.",
         "scope": "global",
-        "scope_text": "A globally unique identifier for the backup schedule which cannot be changed."
+        "scope_text": "A globally unique identifier for the backup schedule which cannot be changed.",
+        "source_path": "spanner/v1/spanner-api.json"
       }
     },
     "google_spanner_database": {
@@ -6241,7 +6534,8 @@
         "pattern": null,
         "allowed_characters": "The final segment of the name must be between 2 and 64 characters in length. Valid identifiers are of the form `a-z*[a-z0-9]` and must be between 2 and 64 characters in length.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "spanner/v1/spanner-api.json"
       }
     },
     "google_spanner_instance_config": {
@@ -6255,7 +6549,8 @@
         "pattern": null,
         "allowed_characters": "Valid identifiers are of the form `custom-[-a-z0-9]*[a-z0-9]` and must be between 2 and 64 characters in length.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "spanner/v1/spanner-api.json"
       }
     },
     "google_spanner_instance_partition": {
@@ -6269,7 +6564,8 @@
         "pattern": null,
         "allowed_characters": "The final segment of the name must be between 2 and 64 characters in length. Valid identifiers are of the form `a-z*[a-z0-9]` and must be between 2 and 64 characters in length.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "spanner/v1/spanner-api.json"
       }
     },
     "google_sql_database": {
@@ -6307,7 +6603,8 @@
         "pattern": null,
         "allowed_characters": "`job_id` must be up to 128 characters and must include only characters available in DNS names, as defined by RFC-1123.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "storagebatchoperations/v1/storagebatchoperations-api.json"
       }
     },
     "google_storage_bucket": {
@@ -6366,7 +6663,8 @@
         "pattern": null,
         "allowed_characters": "Must start with a lowercase letter, and end with a lowercase letter or number. Can contain lowercase letters, numbers, and hyphens. Maximum length is 30 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "ftp/v1/ftp-api.json"
       }
     },
     "google_storage_ftp_user": {
@@ -6380,7 +6678,8 @@
         "pattern": null,
         "allowed_characters": "The user ID must start with a lowercase letter and can include lowercase letters, numbers, or hyphens.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "ftp/v1/ftp-api.json"
       }
     },
     "google_storage_managed_folder": {
@@ -6406,7 +6705,8 @@
         "pattern": null,
         "allowed_characters": "This name must start with `\"transferJobs/\"` prefix and end with a letter or a number, and should be no more than 128 characters.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "storagetransfer/v1/storagetransfer-api.json"
       }
     },
     "google_transcoder_job_template": {
@@ -6420,7 +6720,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 4-63 characters, and valid characters must match the regular expression `a-zA-Z*`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "transcoder/v1/transcoder-api.json"
       }
     },
     "google_vertex_ai_deployment_resource_pool": {
@@ -6446,7 +6747,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 1-63 characters, and valid characters are /a-z-/. The first character must be a lowercase letter, and the last character must be a lowercase letter or number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "aiplatform/v1/aiplatform-api.json"
       }
     },
     "google_vertex_ai_feature_group": {
@@ -6472,7 +6774,8 @@
         "pattern": "^[a-z_][a-z0-9_]*$",
         "allowed_characters": "This value may be up to 60 characters, and valid characters are `[a-z0-9_]`. The first character cannot be a number.",
         "scope": "region",
-        "scope_text": "The value must be unique within the project and location."
+        "scope_text": "The value must be unique within the project and location.",
+        "source_path": "aiplatform/v1/aiplatform-api.json"
       }
     },
     "google_vertex_ai_feature_online_store_featureview": {
@@ -6486,7 +6789,8 @@
         "pattern": "^[a-z_][a-z0-9_]*$",
         "allowed_characters": "This value may be up to 60 characters, and valid characters are `[a-z0-9_]`. The first character cannot be a number.",
         "scope": "parent",
-        "scope_text": "The value must be unique within a FeatureOnlineStore."
+        "scope_text": "The value must be unique within a FeatureOnlineStore.",
+        "source_path": "aiplatform/v1/aiplatform-api.json"
       }
     },
     "google_vertex_ai_featurestore": {
@@ -6500,7 +6804,8 @@
         "pattern": "^[a-z_][a-z0-9_]*$",
         "allowed_characters": "This value may be up to 60 characters, and valid characters are `[a-z0-9_]`. The first character cannot be a number.",
         "scope": "region",
-        "scope_text": "The value must be unique within the project and location."
+        "scope_text": "The value must be unique within the project and location.",
+        "source_path": "aiplatform/v1/aiplatform-api.json"
       }
     },
     "google_vertex_ai_featurestore_entitytype": {
@@ -6514,7 +6819,8 @@
         "pattern": "^[a-z_][a-z0-9_]*$",
         "allowed_characters": "The entity_type can be up to 64 characters long and can consist only of ASCII Latin letters A-Z and a-z and underscore(_), and ASCII digits 0-9 starting with a letter. This value may be up to 60 characters, and valid characters are `[a-z0-9_]`. The first character cannot be a number.",
         "scope": "parent",
-        "scope_text": "The value must be unique within a featurestore."
+        "scope_text": "The value must be unique within a featurestore.",
+        "source_path": "aiplatform/v1/aiplatform-api.json"
       }
     },
     "google_vertex_ai_featurestore_entitytype_feature": {
@@ -6534,7 +6840,8 @@
         "pattern": null,
         "allowed_characters": "The maximum length is 63 characters, and valid characters are `/^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$/`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "aiplatform/v1/aiplatform-api.json"
       }
     },
     "google_vertex_ai_pipeline_job": {
@@ -6548,7 +6855,8 @@
         "pattern": null,
         "allowed_characters": "This value should be less than 128 characters, and valid characters are `/a-z-/`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "aiplatform/v1/aiplatform-api.json"
       }
     },
     "google_vertex_ai_semantic_governance_policy": {
@@ -6562,7 +6870,8 @@
         "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$",
         "allowed_characters": "This value may be up to 63 characters, and valid characters are `[a-z0-9-]`. The first character cannot be a number or hyphen. The last character must be a letter or a number.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "aiplatform/v1/aiplatform-api.json"
       }
     },
     "google_vertex_ai_tensorboard_experiment": {
@@ -6576,7 +6885,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 1-128 characters, and valid characters are `/a-z-/`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "aiplatform/v1/aiplatform-api.json"
       }
     },
     "google_vertex_ai_tensorboard_run": {
@@ -6590,7 +6900,8 @@
         "pattern": null,
         "allowed_characters": "This value should be 1-128 characters, and valid characters are `/a-z-/`.",
         "scope": "other",
-        "scope_text": ""
+        "scope_text": "",
+        "source_path": "aiplatform/v1/aiplatform-api.json"
       }
     },
     "google_vmwareengine_cluster": {
@@ -6688,7 +6999,8 @@
         "pattern": "^[a-zA-Z]([a-zA-Z0-9_-]*[a-zA-Z0-9])?$",
         "allowed_characters": "It has to fulfill the following requirements: * Must contain only letters, numbers, underscores and hyphens. * Must start with a letter. * Must be between 1-64 characters. * Must end with a number or a letter.",
         "scope": "parent",
-        "scope_text": "* Must be unique within the customer project and location."
+        "scope_text": "* Must be unique within the customer project and location.",
+        "source_path": "workflows/v1/workflows-api.json"
       }
     },
     "google_workstations_workstation": {

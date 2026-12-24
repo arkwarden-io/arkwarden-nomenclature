@@ -20,6 +20,16 @@ const validateRules = ajv.getSchema(
 const validateCuration = ajv.compile(read("../schema/curation-aws.schema.json") as object);
 
 describe("data/aws", () => {
+  it("names the pinned file each API rule was read from, and none for a docs page rule", () => {
+    const listed = (read("../data/aws/sources.json") as { inputs: { models: { paths: string[] } } })
+      .inputs.models.paths;
+    for (const [type, { rules }] of Object.entries(aws.resources)) {
+      if (!rules) continue;
+      if (type === "aws_s3_bucket") expect(rules.source_path, type).toBeUndefined();
+      else expect(listed, type).toContain(rules.source_path);
+    }
+  });
+
   it("matches the rule set schema", () => {
     const ok = validateRules(read("../data/aws/rules.json"));
     expect(validateRules.errors ?? []).toEqual([]);
@@ -131,9 +141,42 @@ describe("data/aws", () => {
     expect(awsResource("constructor")).toBeUndefined();
   });
 
+  it("keeps the package's own words out of the vendor's", () => {
+    const ours = /AWS API model|so it is not checked|this matches/;
+    for (const [type, { rules }] of Object.entries(aws.resources))
+      expect(rules?.allowed_characters ?? "", type).not.toMatch(ours);
+  });
+
+  it("accepts exactly the S3 names with no two adjacent periods", () => {
+    const pattern = new RegExp(awsResource("aws_s3_bucket")!.rules!.pattern!);
+    let names = [""];
+    for (let length = 1; length <= 7; length++) {
+      names = names.flatMap((n) => ["a", "0", ".", "-", "A"].map((c) => n + c));
+      const stated = (n: string) => /^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/.test(n) && !n.includes("..");
+      expect(names.filter((n) => pattern.test(n) !== stated(n))).toEqual([]);
+    }
+  });
+
+  it.each(["a", "-", ".a", "-.a"])("fails a long run of %j in linear time", (unit) => {
+    const pattern = new RegExp(awsResource("aws_s3_bucket")!.rules!.pattern!);
+    const name = `a${unit.repeat(100_000)}!`;
+    const start = performance.now();
+    expect(pattern.test(name)).toBe(false);
+    expect(performance.now() - start).toBeLessThan(500);
+  });
+
   it.each([
     ["aws_s3_bucket", "my-logs.example-2026", true],
     ["aws_s3_bucket", "My_Logs", false],
+    ["aws_s3_bucket", "a.b.c", true],
+    ["aws_s3_bucket", "a.-b", true],
+    ["aws_s3_bucket", "a-.b", true],
+    ["aws_s3_bucket", "a.-.b", true],
+    ["aws_s3_bucket", "a--b", true],
+    ["aws_s3_bucket", "my..bucket", false],
+    ["aws_s3_bucket", "a.-..b", false],
+    ["aws_s3_bucket", "-logs", false],
+    ["aws_s3_bucket", "logs.", false],
     ["aws_sqs_queue", "orders-dlq.fifo", true],
     ["aws_sqs_queue", "orders queue", false],
     ["aws_db_instance", "mydbinstance", true],

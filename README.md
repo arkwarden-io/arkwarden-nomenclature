@@ -146,6 +146,15 @@ account of kind `OpenAI`. `abbreviation_variants` are tried in order before `abb
 Their `path` goes through nested blocks (`capabilities.name`), and a variant holds when any value
 on that path matches.
 
+`allowed_characters` holds only the vendor's words, and is empty when the vendor states the rule as
+data rather than in words (most AWS entries). The package's own words about a rule, such as where it
+was read from, are in the optional `note`.
+
+On AWS and Google Cloud, `source_path` is the file a rule was read from, relative to the root of the
+repository that `sources` pins (aws/api-models-aws or googleapis/google-api-go-client). The link to it
+is `https://github.com/<repository>/blob/<commit>/<source_path>`, with the commit of that source's
+URL. It is absent when the rule comes from a docs page.
+
 Some vendors reserve a name prefix or suffix (an S3 bucket cannot start with `xn--`, a security group
 cannot start with `sg-`). Patterns in the data stay portable, with no lookahead, so `rules` lists these
 separately:

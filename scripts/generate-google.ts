@@ -32,6 +32,7 @@ import {
   build,
   type CurationEntry,
   type DiscoveryDocument,
+  discoveryPath,
   docKey,
   type SchemaType,
 } from "./google/build.ts";
@@ -185,13 +186,6 @@ function settableTypes(schema: ProviderSchema, source: string): Record<string, S
   }
   return out;
 }
-
-/** Where google-api-go-client keeps the discovery document of an API version. */
-const discoveryPath = (key: string): string => {
-  const [service, version] = key.split("/") as [string, string];
-  const api = service.replace(/\.googleapis\.com$/, "");
-  return `${api}/${version}/${api}-api.json`;
-};
 
 async function main(): Promise<void> {
   const { values } = parseArgs({ options: { schema: { type: "string" } } });

@@ -197,9 +197,11 @@ describe("build", () => {
         max_length: 80,
         length_text: "1-80",
         pattern: "^[a-z-]+$",
-        allowed_characters: "Must match the regular expression `^[a-z-]+$` (AWS API model).",
+        allowed_characters: "",
+        note: "Must match the regular expression `^[a-z-]+$` (AWS API model).",
         scope: "other",
         scope_text: "",
+        source_path: "models/x.json",
       },
     });
     expect(resources.aws_lambda_function?.name_attribute).toBe("function_name");
@@ -239,10 +241,10 @@ describe("build", () => {
     expect(report.rejectsOrdinary).toEqual(["aws_path_thing: `^/[^\\n]+$`"]);
     expect(resources.aws_path_thing?.rules).toMatchObject({
       pattern: null,
-      allowed_characters: expect.stringContaining("rejects plain names"),
+      note: expect.stringContaining("rejects plain names"),
     });
     expect(report.unportable).toEqual(["aws_wide_thing: `^(?s).+$` (an inline flag)"]);
-    expect(resources.aws_wide_thing?.rules?.allowed_characters).toContain("an inline flag");
+    expect(resources.aws_wide_thing?.rules?.note).toContain("an inline flag");
   });
 
   it("takes curated rules that quote a create call's documentation, keeping what the model still says", () => {
@@ -278,9 +280,8 @@ describe("build", () => {
       max_length: 140,
       length_text: "1-140",
       pattern: "^[a-z-]+$",
-      allowed_characters: expect.stringContaining(
-        "A queue name can have up to 80 characters. Must match",
-      ),
+      allowed_characters: "A queue name can have up to 80 characters.",
+      note: expect.stringContaining("Must match"),
       scope: "other",
       scope_text: "",
     });
@@ -397,10 +398,11 @@ describe("build", () => {
           max_length: 150,
           length_text: "2-150",
           pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{1,149}$",
-          allowed_characters:
-            "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9_-]{1,149}$` (AWS API model shape `com.amazonaws.x#ProjectName`).",
+          allowed_characters: "",
+          note: "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9_-]{1,149}$` (AWS API model shape `com.amazonaws.x#ProjectName`).",
           scope: "other",
           scope_text: "",
+          source_path: "models/x.json",
         },
       });
     });
@@ -420,7 +422,8 @@ describe("build", () => {
         min_length: 1,
         max_length: 20,
         pattern: null,
-        allowed_characters: "Read from the AWS API model shape `com.amazonaws.x#String`.",
+        allowed_characters: "",
+        note: "Read from the AWS API model shape `com.amazonaws.x#String`.",
       });
     });
 
@@ -432,7 +435,7 @@ describe("build", () => {
         }),
       );
       expect(resources.aws_slow?.rules).toMatchObject({ max_length: 30, pattern: null });
-      expect(resources.aws_slow?.rules?.allowed_characters).toContain("so it is not checked");
+      expect(resources.aws_slow?.rules?.note).toContain("so it is not checked");
       expect(resources.aws_arn?.rules).toMatchObject({ max_length: 100, pattern: null });
       expect(report.unportable).toContain(
         "aws_slow: `^[a-z](-?[a-z0-9]+)*$` (a repetition inside a repetition, which can backtrack without limit)",
@@ -466,15 +469,16 @@ describe("build", () => {
         max_length: 150,
         pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{1,149}$",
       });
-      expect(resources.aws_queue?.rules?.allowed_characters).toBe(
-        "Up to 80 characters. Must match the regular expression `^[a-z-]+$` (AWS API model).",
-      );
+      expect(resources.aws_queue?.rules).toMatchObject({
+        allowed_characters: "Up to 80 characters.",
+        note: "Must match the regular expression `^[a-z-]+$` (AWS API model).",
+      });
       expect(resources.aws_slow?.rules).toMatchObject({
         min_length: 2,
         max_length: 150,
         pattern: "^[a-z]+$",
-        allowed_characters:
-          "Up to 150 characters. Length read from the AWS API model shape `com.amazonaws.x#ProjectName`.",
+        allowed_characters: "Up to 150 characters.",
+        note: "Length read from the AWS API model shape `com.amazonaws.x#ProjectName`.",
       });
     });
 
