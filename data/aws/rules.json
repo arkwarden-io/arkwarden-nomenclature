@@ -32,7 +32,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z][A-Za-z0-9_.-]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z][A-Za-z0-9_.-]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -46,7 +47,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z][A-Za-z0-9_.-]*$` (AWS API model shape `com.amazonaws.accessanalyzer#Name`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z][A-Za-z0-9_.-]*$` (AWS API model shape `com.amazonaws.accessanalyzer#Name`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -160,7 +162,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^(?s).+$` uses an inline flag, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^(?s).+$` uses an inline flag, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -174,7 +177,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^(?s).+$` uses an inline flag, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^(?s).+$` uses an inline flag, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -188,7 +192,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^(?s).+$` uses an inline flag, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^(?s).+$` uses an inline flag, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -310,7 +315,8 @@
         "max_length": 256,
         "length_text": "1-256",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^\\p{Print}+$` uses a Unicode class, so it is not checked. Read from the AWS API model shape `com.amazonaws.applicationautoscaling#PolicyName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^\\p{Print}+$` uses a Unicode class, so it is not checked. Read from the AWS API model shape `com.amazonaws.applicationautoscaling#PolicyName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -325,7 +331,8 @@
         "max_length": 256,
         "length_text": "1-256",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^(?!((^[ ]+.*)|(.*([\\u0000-\\u001f]|[\\u007f-\\u009f]|[:/|])+.*)|(.*[ ]+$))).+$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.applicationautoscaling#ScheduledActionName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^(?!((^[ ]+.*)|(.*([\\u0000-\\u001f]|[\\u007f-\\u009f]|[:/|])+.*)|(.*[ ]+$))).+$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.applicationautoscaling#ScheduledActionName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -408,7 +415,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[^\\/#:\\n]{1,64}$",
-        "allowed_characters": "Must match the regular expression `^[^\\/#:\\n]{1,64}$` (AWS API model shape `com.amazonaws.appconfig#ExtensionOrParameterName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[^\\/#:\\n]{1,64}$` (AWS API model shape `com.amazonaws.appconfig#ExtensionOrParameterName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -575,7 +583,8 @@
         "max_length": 32,
         "length_text": "4-32",
         "pattern": "^[A-Za-z0-9][A-Za-z0-9\\-_]{3,31}$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9\\-_]{3,31}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9\\-_]{3,31}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -589,7 +598,8 @@
         "max_length": 32,
         "length_text": "4-32",
         "pattern": "^[A-Za-z0-9][A-Za-z0-9\\-_]{3,31}$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9\\-_]{3,31}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9\\-_]{3,31}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -603,7 +613,8 @@
         "max_length": 32,
         "length_text": "4-32",
         "pattern": "^[A-Za-z0-9][A-Za-z0-9\\-_]{3,31}$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9\\-_]{3,31}$` (AWS API model shape `com.amazonaws.apprunner#ObservabilityConfigurationName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9\\-_]{3,31}$` (AWS API model shape `com.amazonaws.apprunner#ObservabilityConfigurationName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -618,7 +629,8 @@
         "max_length": 40,
         "length_text": "4-40",
         "pattern": "^[A-Za-z0-9][A-Za-z0-9-_]{3,39}$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9-_]{3,39}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9-_]{3,39}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -632,7 +644,8 @@
         "max_length": 40,
         "length_text": "4-40",
         "pattern": "^[A-Za-z0-9][A-Za-z0-9\\-_]{3,39}$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9\\-_]{3,39}$` (AWS API model shape `com.amazonaws.apprunner#VpcConnectorName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9\\-_]{3,39}$` (AWS API model shape `com.amazonaws.apprunner#VpcConnectorName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -647,7 +660,8 @@
         "max_length": 40,
         "length_text": "4-40",
         "pattern": "^[A-Za-z0-9][A-Za-z0-9\\-_]{3,39}$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9\\-_]{3,39}$` (AWS API model shape `com.amazonaws.apprunner#VpcIngressConnectionName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9\\-_]{3,39}$` (AWS API model shape `com.amazonaws.apprunner#VpcIngressConnectionName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -662,7 +676,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -676,7 +691,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -690,7 +706,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}$` (AWS API model shape `com.amazonaws.appstream#Name`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}$` (AWS API model shape `com.amazonaws.appstream#Name`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -705,7 +722,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}]+$` uses a Unicode class, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}]+$` uses a Unicode class, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -719,7 +737,8 @@
         "max_length": 50,
         "length_text": "1-50",
         "pattern": "^[A-Za-z0-9_\\-\\ ]+$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z0-9_\\-\\ ]+$` (AWS API model shape `com.amazonaws.appsync#ApiName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z0-9_\\-\\ ]+$` (AWS API model shape `com.amazonaws.appsync#ApiName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -734,7 +753,8 @@
         "max_length": 50,
         "length_text": "1-50",
         "pattern": "^([A-Za-z0-9](?:[A-Za-z0-9\\-]{0,48}[A-Za-z0-9])?)$",
-        "allowed_characters": "Must match the regular expression `^([A-Za-z0-9](?:[A-Za-z0-9\\-]{0,48}[A-Za-z0-9])?)$` (AWS API model shape `com.amazonaws.appsync#Namespace`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^([A-Za-z0-9](?:[A-Za-z0-9\\-]{0,48}[A-Za-z0-9])?)$` (AWS API model shape `com.amazonaws.appsync#Namespace`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -749,7 +769,8 @@
         "max_length": 65536,
         "length_text": "1-65536",
         "pattern": "^[_A-Za-z][_0-9A-Za-z]*$",
-        "allowed_characters": "Must match the regular expression `^[_A-Za-z][_0-9A-Za-z]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[_A-Za-z][_0-9A-Za-z]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -763,7 +784,8 @@
         "max_length": 65536,
         "length_text": "1-65536",
         "pattern": "^[_A-Za-z][_0-9A-Za-z]*$",
-        "allowed_characters": "Must match the regular expression `^[_A-Za-z][_0-9A-Za-z]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[_A-Za-z][_0-9A-Za-z]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -789,7 +811,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z0-9._-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9._-]+$` (AWS API model shape `com.amazonaws.athena#CapacityReservationName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9._-]+$` (AWS API model shape `com.amazonaws.athena#CapacityReservationName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -804,7 +827,8 @@
         "max_length": 256,
         "length_text": "1-256",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.athena#CatalogNameString`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.athena#CatalogNameString`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -847,7 +871,8 @@
         "max_length": 256,
         "length_text": "1-256",
         "pattern": "^[a-zA-Z_][a-zA-Z0-9_@:]{1,256}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z_][a-zA-Z0-9_@:]{1,256}$` (AWS API model shape `com.amazonaws.athena#StatementName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z_][a-zA-Z0-9_@:]{1,256}$` (AWS API model shape `com.amazonaws.athena#StatementName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -862,7 +887,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[a-zA-Z0-9._-]{1,128}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9._-]{1,128}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9._-]{1,128}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -900,7 +926,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": "^[!-9;-~]+$",
-        "allowed_characters": "This name must be unique per Region per account. The name can contain any ASCII character 33 to 126 including most punctuation characters, digits, and upper and lowercased letters. You cannot use a colon (:) in the name. Length read from the AWS API model shape `com.amazonaws.autoscaling#XmlStringMaxLen255`.",
+        "allowed_characters": "This name must be unique per Region per account. The name can contain any ASCII character 33 to 126 including most punctuation characters, digits, and upper and lowercased letters. You cannot use a colon (:) in the name.",
+        "note": "Length read from the AWS API model shape `com.amazonaws.autoscaling#XmlStringMaxLen255`.",
         "scope": "region",
         "scope_text": "This name must be unique per Region per account. The name can contain any ASCII character 33 to 126 including most punctuation characters, digits, and upper and lowercased letters. You cannot use a colon (:) in the name."
       },
@@ -915,7 +942,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": "^[A-Za-z0-9\\-_\\/]+$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z0-9\\-_\\/]+$` (AWS API model shape `com.amazonaws.autoscaling#AsciiStringMaxLen255`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z0-9\\-_\\/]+$` (AWS API model shape `com.amazonaws.autoscaling#AsciiStringMaxLen255`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -930,7 +958,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.autoscaling#XmlStringMaxLen255`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.autoscaling#XmlStringMaxLen255`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -951,7 +980,8 @@
         "max_length": 256,
         "length_text": "1-256",
         "pattern": "^[a-zA-Z][_a-zA-Z0-9]*$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z][_a-zA-Z0-9]*$` (AWS API model shape `com.amazonaws.backup#FrameworkName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z][_a-zA-Z0-9]*$` (AWS API model shape `com.amazonaws.backup#FrameworkName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -966,7 +996,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[a-zA-Z0-9\\-\\_]{2,50}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9\\-\\_]{2,50}$` (AWS API model shape `com.amazonaws.backup#BackupVaultName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9\\-\\_]{2,50}$` (AWS API model shape `com.amazonaws.backup#BackupVaultName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -987,7 +1018,8 @@
         "max_length": 256,
         "length_text": "1-256",
         "pattern": "^[a-zA-Z][_a-zA-Z0-9]*$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z][_a-zA-Z0-9]*$` (AWS API model shape `com.amazonaws.backup#ReportPlanName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z][_a-zA-Z0-9]*$` (AWS API model shape `com.amazonaws.backup#ReportPlanName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -1014,7 +1046,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[a-zA-Z0-9\\-\\_\\.]{1,50}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9\\-\\_\\.]{1,50}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9\\-\\_\\.]{1,50}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -1028,7 +1061,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[a-zA-Z0-9\\-\\_]{2,50}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9\\-\\_]{2,50}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9\\-\\_]{2,50}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -1437,7 +1471,8 @@
         "max_length": 204,
         "length_text": "10-204",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}(::MODULE){0,1}$` rejects plain names, so it is not checked. Read from the AWS API model shape `com.amazonaws.cloudformation#TypeName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}(::MODULE){0,1}$` rejects plain names, so it is not checked. Read from the AWS API model shape `com.amazonaws.cloudformation#TypeName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -1452,7 +1487,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[a-zA-Z0-9-_]{1,64}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9-_]{1,64}$` (AWS API model shape `com.amazonaws.cloudfront#AnycastIpListName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9-_]{1,64}$` (AWS API model shape `com.amazonaws.cloudfront#AnycastIpListName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -1473,7 +1509,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[a-zA-Z0-9-_]{1,64}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9-_]{1,64}$` (AWS API model shape `com.amazonaws.cloudfront#FunctionName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9-_]{1,64}$` (AWS API model shape `com.amazonaws.cloudfront#FunctionName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -1500,7 +1537,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9-.]{1,126}[a-zA-Z0-9]$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9][a-zA-Z0-9-.]{1,126}[a-zA-Z0-9]$` (AWS API model shape `com.amazonaws.cloudfront#string`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9][a-zA-Z0-9-.]{1,126}[a-zA-Z0-9]$` (AWS API model shape `com.amazonaws.cloudfront#string`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -1521,7 +1559,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[a-zA-Z0-9-_]{1,64}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9-_]{1,64}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9-_]{1,64}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -1541,7 +1580,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[a-zA-Z0-9-_]{1,64}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9-_]{1,64}$` (AWS API model shape `com.amazonaws.cloudfront#KeyValueStoreName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9-_]{1,64}$` (AWS API model shape `com.amazonaws.cloudfront#KeyValueStoreName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -1631,7 +1671,8 @@
         "max_length": 128,
         "length_text": "3-128",
         "pattern": "^[a-zA-Z0-9._\\-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9._\\-]+$` (AWS API model shape `com.amazonaws.cloudtrail#EventDataStoreName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9._\\-]+$` (AWS API model shape `com.amazonaws.cloudtrail#EventDataStoreName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -1646,7 +1687,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.cloudwatch#Name`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.cloudwatch#Name`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -1661,7 +1703,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.cloudwatch#AlarmName`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.cloudwatch#AlarmName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -1676,7 +1719,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\x20-\\x7E]+$",
-        "allowed_characters": "Must match the regular expression `^[\\x20-\\x7E]+$` (AWS API model shape `com.amazonaws.cloudwatch#InsightRuleName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\x20-\\x7E]+$` (AWS API model shape `com.amazonaws.cloudwatch#InsightRuleName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -1712,7 +1756,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[\\.\\-_A-Za-z0-9]+$",
-        "allowed_characters": "Must match the regular expression `^[\\.\\-_A-Za-z0-9]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\.\\-_A-Za-z0-9]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -1726,7 +1771,8 @@
         "max_length": 48,
         "length_text": "1-48",
         "pattern": "^[\\.\\-_A-Za-z0-9]+$",
-        "allowed_characters": "Must match the regular expression `^[\\.\\-_A-Za-z0-9]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\.\\-_A-Za-z0-9]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -1740,7 +1786,8 @@
         "max_length": 256,
         "length_text": "1-256",
         "pattern": "^[/\\.\\-_A-Za-z0-9]+$",
-        "allowed_characters": "Must match the regular expression `^[/\\.\\-_A-Za-z0-9]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[/\\.\\-_A-Za-z0-9]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -1754,7 +1801,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[\\.\\-_A-Za-z0-9]+$",
-        "allowed_characters": "Must match the regular expression `^[\\.\\-_A-Za-z0-9]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\.\\-_A-Za-z0-9]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -1774,7 +1822,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[\\.\\-_A-Za-z0-9]+$",
-        "allowed_characters": "Must match the regular expression `^[\\.\\-_A-Za-z0-9]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\.\\-_A-Za-z0-9]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -1788,7 +1837,8 @@
         "max_length": null,
         "length_text": "at least 1",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.cloudwatchlogs#DetectorName`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.cloudwatchlogs#DetectorName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -1809,7 +1859,8 @@
         "max_length": 60,
         "length_text": "1-60",
         "pattern": "^[\\w-]*$",
-        "allowed_characters": "Must match the regular expression `^[\\w-]*$` (AWS API model shape `com.amazonaws.cloudwatchlogs#DeliveryDestinationName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w-]*$` (AWS API model shape `com.amazonaws.cloudwatchlogs#DeliveryDestinationName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -1824,7 +1875,8 @@
         "max_length": 60,
         "length_text": "1-60",
         "pattern": "^[\\w-]*$",
-        "allowed_characters": "Must match the regular expression `^[\\w-]*$` (AWS API model shape `com.amazonaws.cloudwatchlogs#DeliverySourceName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w-]*$` (AWS API model shape `com.amazonaws.cloudwatchlogs#DeliverySourceName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -1839,7 +1891,8 @@
         "max_length": 512,
         "length_text": "1-512",
         "pattern": "^[^:*]*$",
-        "allowed_characters": "Must match the regular expression `^[^:*]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[^:*]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -1853,7 +1906,8 @@
         "max_length": 512,
         "length_text": "1-512",
         "pattern": "^[\\.\\-_/#A-Za-z0-9]+$",
-        "allowed_characters": "Must match the regular expression `^[\\.\\-_/#A-Za-z0-9]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\.\\-_/#A-Za-z0-9]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -1867,7 +1921,8 @@
         "max_length": 512,
         "length_text": "1-512",
         "pattern": "^[^:*]*$",
-        "allowed_characters": "Must match the regular expression `^[^:*]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[^:*]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -1881,7 +1936,8 @@
         "max_length": 512,
         "length_text": "1-512",
         "pattern": "^[^:*]*$",
-        "allowed_characters": "Must match the regular expression `^[^:*]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[^:*]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -1895,7 +1951,8 @@
         "max_length": 512,
         "length_text": "1-512",
         "pattern": "^[^:*]*$",
-        "allowed_characters": "Must match the regular expression `^[^:*]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[^:*]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -1923,7 +1980,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": "^[a-zA-Z0-9_-]+$",
-        "allowed_characters": "Valid characters are A-Z, a-z, 0-9, \"-\" and \"_\". Length read from the AWS API model shape `com.amazonaws.cloudwatch#MetricStreamName`.",
+        "allowed_characters": "Valid characters are A-Z, a-z, 0-9, \"-\" and \"_\".",
+        "note": "Length read from the AWS API model shape `com.amazonaws.cloudwatch#MetricStreamName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -1938,7 +1996,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.cloudwatchlogs#QueryDefinitionName`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.cloudwatchlogs#QueryDefinitionName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -2019,7 +2078,8 @@
         "max_length": 128,
         "length_text": "2-128",
         "pattern": "^[A-Za-z0-9][A-Za-z0-9\\-_]{1,127}$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9\\-_]{1,127}$` (AWS API model shape `com.amazonaws.codebuild#FleetName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9\\-_]{1,127}$` (AWS API model shape `com.amazonaws.codebuild#FleetName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -2034,7 +2094,8 @@
         "max_length": 150,
         "length_text": "2-150",
         "pattern": "^[A-Za-z0-9][A-Za-z0-9\\-_]{1,149}$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9\\-_]{1,149}$` (AWS API model shape `com.amazonaws.codebuild#ProjectName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9\\-_]{1,149}$` (AWS API model shape `com.amazonaws.codebuild#ProjectName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -2083,7 +2144,8 @@
         "max_length": 100,
         "length_text": "1-100",
         "pattern": "^[\\w\\.-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w\\.-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w\\.-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -2109,7 +2171,8 @@
         "max_length": 100,
         "length_text": "1-100",
         "pattern": "^[A-Za-z0-9+=,.@_-]*$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z0-9+=,.@_-]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z0-9+=,.@_-]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -2123,7 +2186,8 @@
         "max_length": 100,
         "length_text": "1-100",
         "pattern": "^[A-Za-z0-9+=,.@_-]*$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z0-9+=,.@_-]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z0-9+=,.@_-]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -2137,7 +2201,8 @@
         "max_length": 100,
         "length_text": "1-100",
         "pattern": "^[A-Za-z0-9+=,.@_-]*$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z0-9+=,.@_-]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z0-9+=,.@_-]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -2163,7 +2228,8 @@
         "max_length": 100,
         "length_text": "1-100",
         "pattern": "^[A-Za-z0-9.@\\-_]+$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z0-9.@\\-_]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z0-9.@\\-_]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -2183,7 +2249,8 @@
         "max_length": 100,
         "length_text": "1-100",
         "pattern": "^[A-Za-z0-9.@\\-_]+$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z0-9.@\\-_]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z0-9.@\\-_]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -2197,7 +2264,8 @@
         "max_length": 32,
         "length_text": "1-32",
         "pattern": "^[\\s\\S]*$",
-        "allowed_characters": "Must match the regular expression `^[\\s\\S]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\s\\S]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -2211,7 +2279,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `.*` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `.*` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -2231,7 +2300,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w \\t\\n\\r\\f+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w \\t\\n\\r\\f+=,.@-]+$` (AWS API model). The model writes it `^[\\w\\s+=,.@-]+$`; this matches the same names and reads the same in JavaScript and Go.",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w \\t\\n\\r\\f+=,.@-]+$` (AWS API model). The model writes it `^[\\w\\s+=,.@-]+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -2245,7 +2315,8 @@
         "max_length": 32,
         "length_text": "1-32",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\p{Z}]+$` uses a Unicode class, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\p{Z}]+$` uses a Unicode class, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -2259,7 +2330,8 @@
         "max_length": 256,
         "length_text": "1-256",
         "pattern": "^[\\w \\t\\n\\r\\f+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w \\t\\n\\r\\f+=,.@-]+$` (AWS API model). The model writes it `^[\\w\\s+=,.@-]+$`; this matches the same names and reads the same in JavaScript and Go.",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w \\t\\n\\r\\f+=,.@-]+$` (AWS API model). The model writes it `^[\\w\\s+=,.@-]+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -2273,7 +2345,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}]+$` uses a Unicode class, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}]+$` uses a Unicode class, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -2287,7 +2360,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w \\t\\n\\r\\f+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w \\t\\n\\r\\f+=,.@-]+$` (AWS API model). The model writes it `^[\\w\\s+=,.@-]+$`; this matches the same names and reads the same in JavaScript and Go.",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w \\t\\n\\r\\f+=,.@-]+$` (AWS API model). The model writes it `^[\\w\\s+=,.@-]+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -2301,7 +2375,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w \\t\\n\\r\\f+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w \\t\\n\\r\\f+=,.@-]+$` (AWS API model). The model writes it `^[\\w\\s+=,.@-]+$`; this matches the same names and reads the same in JavaScript and Go.",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w \\t\\n\\r\\f+=,.@-]+$` (AWS API model). The model writes it `^[\\w\\s+=,.@-]+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -2333,7 +2408,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -2347,7 +2423,8 @@
         "max_length": 256,
         "length_text": "1-256",
         "pattern": "^[\\w\\-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w\\-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w\\-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -2375,7 +2452,8 @@
         "max_length": 256,
         "length_text": "1-256",
         "pattern": "^[a-zA-Z][-a-zA-Z0-9]*$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z][-a-zA-Z0-9]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z][-a-zA-Z0-9]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -2409,7 +2487,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z][-a-zA-Z0-9]*$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z][-a-zA-Z0-9]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z][-a-zA-Z0-9]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -2423,7 +2502,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[A-Za-z0-9-_]+$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z0-9-_]+$` (AWS API model shape `com.amazonaws.configservice#OrganizationConfigRuleName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z0-9-_]+$` (AWS API model shape `com.amazonaws.configservice#OrganizationConfigRuleName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -2480,7 +2560,8 @@
         "max_length": 127,
         "length_text": "1-127",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked. Read from the AWS API model shape `com.amazonaws.connect#ContactFlowModuleName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked. Read from the AWS API model shape `com.amazonaws.connect#ContactFlowModuleName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -2521,7 +2602,8 @@
         "max_length": 127,
         "length_text": "1-127",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.connect#CommonNameLength127`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.connect#CommonNameLength127`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -2536,7 +2618,8 @@
         "max_length": 127,
         "length_text": "1-127",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.connect#QuickConnectName`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.connect#QuickConnectName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -2551,7 +2634,8 @@
         "max_length": 127,
         "length_text": "1-127",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.connect#RoutingProfileName`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.connect#RoutingProfileName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -2566,7 +2650,8 @@
         "max_length": 127,
         "length_text": "1-127",
         "pattern": "^[ a-zA-Z0-9_@-]+$",
-        "allowed_characters": "Must match the regular expression `^[ a-zA-Z0-9_@-]+$` (AWS API model shape `com.amazonaws.connect#CreateSecurityProfileName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[ a-zA-Z0-9_@-]+$` (AWS API model shape `com.amazonaws.connect#CreateSecurityProfileName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -2581,7 +2666,8 @@
         "max_length": 100,
         "length_text": "1-100",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.connect#AgentUsername`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.connect#AgentUsername`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -2602,7 +2688,8 @@
         "max_length": 140,
         "length_text": "1-140",
         "pattern": "^[0-9a-zA-Z._-]+$",
-        "allowed_characters": "Must match the regular expression `^[0-9a-zA-Z._-]+$` (AWS API model shape `com.amazonaws.connect#VocabularyName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[0-9a-zA-Z._-]+$` (AWS API model shape `com.amazonaws.connect#VocabularyName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -2641,7 +2728,8 @@
         "max_length": 256,
         "length_text": "up to 256",
         "pattern": "^[0-9A-Za-z!\\-_.*\\'()]+$",
-        "allowed_characters": "Must match the regular expression `^[0-9A-Za-z!\\-_.*\\'()]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[0-9A-Za-z!\\-_.*\\'()]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -2685,7 +2773,8 @@
         "max_length": 1024,
         "length_text": "1-1024",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.datapipeline#id`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.datapipeline#id`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -2700,7 +2789,8 @@
         "max_length": 256,
         "length_text": "up to 256",
         "pattern": "^[a-zA-Z0-9 \\t\\n\\r\\f+=._:@/-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9 \\t\\n\\r\\f+=._:@/-]+$` (AWS API model). The model writes it `^[a-zA-Z0-9\\s+=._:@/-]+$`; this matches the same names and reads the same in JavaScript and Go.",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9 \\t\\n\\r\\f+=._:@/-]+$` (AWS API model). The model writes it `^[a-zA-Z0-9\\s+=._:@/-]+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -2780,7 +2870,8 @@
         "max_length": 256,
         "length_text": "up to 256",
         "pattern": "^[a-zA-Z0-9 \\t\\n\\r\\f+=._:@/-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9 \\t\\n\\r\\f+=._:@/-]+$` (AWS API model). The model writes it `^[a-zA-Z0-9\\s+=._:@/-]+$`; this matches the same names and reads the same in JavaScript and Go.",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9 \\t\\n\\r\\f+=._:@/-]+$` (AWS API model). The model writes it `^[a-zA-Z0-9\\s+=._:@/-]+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -2935,7 +3026,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": "^[a-zA-Z]([a-zA-Z0-9]|-[a-zA-Z0-9])*$",
-        "allowed_characters": "This name must be unique for all proxies owned by your Amazon Web Services account in the specified Amazon Web Services Region. An identifier must begin with a letter and must contain only ASCII letters, digits, and hyphens; it can't end with a hyphen or contain two consecutive hyphens. Length read from the AWS API model shape `com.amazonaws.rds#DBProxyName`.",
+        "allowed_characters": "This name must be unique for all proxies owned by your Amazon Web Services account in the specified Amazon Web Services Region. An identifier must begin with a letter and must contain only ASCII letters, digits, and hyphens; it can't end with a hyphen or contain two consecutive hyphens.",
+        "note": "Length read from the AWS API model shape `com.amazonaws.rds#DBProxyName`.",
         "scope": "region",
         "scope_text": "This name must be unique for all proxies owned by your Amazon Web Services account in the specified Amazon Web Services Region. An identifier must begin with a letter and must contain only ASCII letters, digits, and hyphens; it can't end with a hyphen or contain two consecutive hyphens."
       },
@@ -2950,7 +3042,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -3056,7 +3149,8 @@
         "max_length": 256,
         "length_text": "up to 256",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.devicefarm#Name`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.devicefarm#Name`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -3099,7 +3193,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked. Read from the AWS API model shape `com.amazonaws.devicefarm#ResourceName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked. Read from the AWS API model shape `com.amazonaws.devicefarm#ResourceName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -3134,7 +3229,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^([a-zA-Z0-9]+[\\\\.-])+([a-zA-Z0-9])+$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^([a-zA-Z0-9]+[\\\\.-])+([a-zA-Z0-9])+$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -3274,7 +3370,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": "^[A-Za-z][0-9A-Za-z-:._]*$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z][0-9A-Za-z-:._]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z][0-9A-Za-z-:._]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -3405,7 +3502,8 @@
         "max_length": 255,
         "length_text": "3-255",
         "pattern": "^[a-zA-Z0-9_.-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model shape `com.amazonaws.dynamodb#IndexName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model shape `com.amazonaws.dynamodb#IndexName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -3420,7 +3518,8 @@
         "max_length": 255,
         "length_text": "3-255",
         "pattern": "^[a-zA-Z0-9_.-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -3434,7 +3533,8 @@
         "max_length": 255,
         "length_text": "3-255",
         "pattern": "^[a-zA-Z0-9_.-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -3685,7 +3785,8 @@
         "max_length": 256,
         "length_text": "2-256",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -3699,7 +3800,8 @@
         "max_length": 205,
         "length_text": "2-205",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -3836,7 +3938,8 @@
         "max_length": 100,
         "length_text": "1-100",
         "pattern": "^[0-9A-Za-z][A-Za-z0-9\\-_]*$",
-        "allowed_characters": "Must match the regular expression `^[0-9A-Za-z][A-Za-z0-9\\-_]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[0-9A-Za-z][A-Za-z0-9\\-_]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -4019,7 +4122,8 @@
         "max_length": 28,
         "length_text": "3-28",
         "pattern": "^[a-z][a-z0-9\\-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-z][a-z0-9\\-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-z][a-z0-9\\-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -4078,7 +4182,8 @@
         "max_length": 10280,
         "length_text": "up to 10280",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.emr#XmlString`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.emr#XmlString`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -4093,7 +4198,8 @@
         "max_length": 256,
         "length_text": "up to 256",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.emr#XmlStringMaxLen256`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.emr#XmlStringMaxLen256`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -4210,7 +4316,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$` uses a Unicode class, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$` uses a Unicode class, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -4260,7 +4367,8 @@
         "max_length": 47,
         "length_text": "1-47",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,47}$` uses a Unicode escape, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,47}$` uses a Unicode escape, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -4274,7 +4382,8 @@
         "max_length": 203,
         "length_text": "1-203",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,203}$` uses a Unicode escape, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,203}$` uses a Unicode escape, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -4294,7 +4403,8 @@
         "max_length": 203,
         "length_text": "1-203",
         "pattern": "^[a-zA-Z0-9_:.-]{1,203}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_:.-]{1,203}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_:.-]{1,203}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -4308,7 +4418,8 @@
         "max_length": 203,
         "length_text": "1-203",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,203}$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.fsx#VolumeName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,203}$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.fsx#VolumeName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -4335,7 +4446,8 @@
         "max_length": 1024,
         "length_text": "1-1024",
         "pattern": "^[ \\t\\f\\r]*[^ \\t\\n\\r\\f][^\\n]*$",
-        "allowed_characters": "Must match the regular expression `^[ \\t\\f\\r]*[^ \\t\\n\\r\\f][^\\n]*$` (AWS API model). The model writes it `^.*\\S.*$`; this matches the same names and reads the same in JavaScript and Go.",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[ \\t\\f\\r]*[^ \\t\\n\\r\\f][^\\n]*$` (AWS API model). The model writes it `^.*\\S.*$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -4377,7 +4489,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z0-9-\\.]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9-\\.]+$` (AWS API model shape `com.amazonaws.gamelift#GameServerGroupName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9-\\.]+$` (AWS API model shape `com.amazonaws.gamelift#GameServerGroupName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -4392,7 +4505,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z0-9-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -4406,7 +4520,8 @@
         "max_length": 1024,
         "length_text": "1-1024",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.gamelift#NonZeroAndMaxString`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.gamelift#NonZeroAndMaxString`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -4441,7 +4556,8 @@
         "max_length": 64,
         "length_text": "up to 64",
         "pattern": "^[\\S\\s]+$",
-        "allowed_characters": "Must match the regular expression `^[\\S\\s]+$` (AWS API model shape `com.amazonaws.globalaccelerator#AttachmentName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\S\\s]+$` (AWS API model shape `com.amazonaws.globalaccelerator#AttachmentName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -4456,7 +4572,8 @@
         "max_length": 255,
         "length_text": "up to 255",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.globalaccelerator#GenericString`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.globalaccelerator#GenericString`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -4471,7 +4588,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^(?!(.*[.\\/\\\\]|aws:)).*$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#CatalogNameString`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^(?!(.*[.\\/\\\\]|aws:)).*$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#CatalogNameString`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -4492,7 +4610,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#NameString`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#NameString`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -4519,7 +4638,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#NameString`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#NameString`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -4534,7 +4654,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#NameString`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#NameString`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -4555,7 +4676,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#NameString`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#NameString`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -4570,7 +4692,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#NameString`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#NameString`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -4585,7 +4708,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": "^[a-zA-Z0-9-_$#.]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9-_$#.]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9-_$#.]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -4599,7 +4723,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": "^[a-zA-Z0-9-_$#.]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9-_$#.]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9-_$#.]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -4613,7 +4738,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#NameString`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#NameString`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -4628,7 +4754,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#NameString`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#NameString`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -4649,7 +4776,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#NameString`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.glue#NameString`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -4766,7 +4894,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -4786,7 +4915,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -4800,7 +4930,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -4820,7 +4951,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -4840,7 +4972,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[\\w+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -4854,7 +4987,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -4868,7 +5002,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w._-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w._-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w._-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -4882,7 +5017,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -4902,7 +5038,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[\\w+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -4916,7 +5053,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -4930,7 +5068,8 @@
         "max_length": null,
         "length_text": "at least 1",
         "pattern": "^[\\w+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model shape `com.amazonaws.iam#virtualMFADeviceName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model shape `com.amazonaws.iam#virtualMFADeviceName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -4951,7 +5090,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$",
-        "allowed_characters": "Must match the regular expression `^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -4965,7 +5105,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$",
-        "allowed_characters": "Must match the regular expression `^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$` (AWS API model shape `com.amazonaws.imagebuilder#ResourceName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$` (AWS API model shape `com.amazonaws.imagebuilder#ResourceName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -4980,7 +5121,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$",
-        "allowed_characters": "Must match the regular expression `^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -5000,7 +5142,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$",
-        "allowed_characters": "Must match the regular expression `^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -5014,7 +5157,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$",
-        "allowed_characters": "Must match the regular expression `^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -5028,7 +5172,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$",
-        "allowed_characters": "Must match the regular expression `^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -5042,7 +5187,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$",
-        "allowed_characters": "Must match the regular expression `^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$` (AWS API model shape `com.amazonaws.imagebuilder#ResourceName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$` (AWS API model shape `com.amazonaws.imagebuilder#ResourceName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -5057,7 +5203,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$",
-        "allowed_characters": "Must match the regular expression `^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$` (AWS API model shape `com.amazonaws.imagebuilder#ResourceName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$` (AWS API model shape `com.amazonaws.imagebuilder#ResourceName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -5136,7 +5283,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w=,@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w=,@-]+$` (AWS API model shape `com.amazonaws.iot#AuthorizerName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w=,@-]+$` (AWS API model shape `com.amazonaws.iot#AuthorizerName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -5151,7 +5299,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z0-9:_-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9:_-]+$` (AWS API model shape `com.amazonaws.iot#BillingGroupName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9:_-]+$` (AWS API model shape `com.amazonaws.iot#BillingGroupName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -5172,7 +5321,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w.-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w.-]+$` (AWS API model shape `com.amazonaws.iot#DomainConfigurationName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w.-]+$` (AWS API model shape `com.amazonaws.iot#DomainConfigurationName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -5187,7 +5337,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -5201,7 +5352,8 @@
         "max_length": 36,
         "length_text": "1-36",
         "pattern": "^[0-9A-Za-z_-]+$",
-        "allowed_characters": "Must match the regular expression `^[0-9A-Za-z_-]+$` (AWS API model shape `com.amazonaws.iot#TemplateName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[0-9A-Za-z_-]+$` (AWS API model shape `com.amazonaws.iot#TemplateName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -5222,7 +5374,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z0-9:_-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9:_-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9:_-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -5236,7 +5389,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z0-9:_-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9:_-]+$` (AWS API model shape `com.amazonaws.iot#ThingGroupName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9:_-]+$` (AWS API model shape `com.amazonaws.iot#ThingGroupName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -5251,7 +5405,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z0-9:_-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9:_-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9:_-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -5265,7 +5420,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z0-9_]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -5372,7 +5528,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z0-9_.-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -5386,7 +5543,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[a-zA-Z0-9_.-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -5400,7 +5558,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z0-9_.-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -5414,7 +5573,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z0-9_.-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model shape `com.amazonaws.kinesis#ConsumerName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model shape `com.amazonaws.kinesis#ConsumerName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -5435,7 +5595,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z0-9_.-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -5449,7 +5610,8 @@
         "max_length": 256,
         "length_text": "1-256",
         "pattern": "^[a-zA-Z0-9_.-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -5479,7 +5641,8 @@
         "max_length": 256,
         "length_text": "1-256",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.kms#CustomKeyStoreNameType`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.kms#CustomKeyStoreNameType`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -5500,7 +5663,8 @@
         "max_length": 256,
         "length_text": "1-256",
         "pattern": "^[a-zA-Z0-9:/_-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9:/_-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9:/_-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -5532,7 +5696,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.lakeformation#NameString`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$` uses a Unicode escape, so it is not checked. Read from the AWS API model shape `com.amazonaws.lakeformation#NameString`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -5547,7 +5712,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^(?!^[0-9]+$)([a-zA-Z0-9-_]+)$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.lambda#Alias`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^(?!^[0-9]+$)([a-zA-Z0-9-_]+)$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.lambda#Alias`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -5580,7 +5746,8 @@
         "max_length": 64,
         "length_text": "If you specify only the function name, it is limited to 64 characters in length.",
         "pattern": "^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
-        "allowed_characters": "If you specify only the function name, it is limited to 64 characters in length. Must match the regular expression `^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$` (AWS API model).",
+        "allowed_characters": "If you specify only the function name, it is limited to 64 characters in length.",
+        "note": "Must match the regular expression `^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       },
@@ -5595,7 +5762,8 @@
         "max_length": 140,
         "length_text": "1-140",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]+)|[a-zA-Z0-9-_]+$` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]+)|[a-zA-Z0-9-_]+$` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -5639,7 +5807,8 @@
         "max_length": 128,
         "length_text": "3-128",
         "pattern": "^[a-zA-Z0-9\\(\\)\\.\\-/_]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9\\(\\)\\.\\-/_]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9\\(\\)\\.\\-/_]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -5708,7 +5877,8 @@
         "max_length": 32,
         "length_text": "1-32",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^([a-zA-Z0-9]+-)*[a-zA-Z0-9]+$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.elasticloadbalancingv2#TrustStoreName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^([a-zA-Z0-9]+-)*[a-zA-Z0-9]+$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.elasticloadbalancingv2#TrustStoreName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -5789,7 +5959,8 @@
         "max_length": 54,
         "length_text": "3-54",
         "pattern": "^[a-z0-9][a-z0-9-]{1,52}[a-z0-9]$",
-        "allowed_characters": "Must match the regular expression `^[a-z0-9][a-z0-9-]{1,52}[a-z0-9]$` (AWS API model shape `com.amazonaws.lightsail#BucketName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-z0-9][a-z0-9-]{1,52}[a-z0-9]$` (AWS API model shape `com.amazonaws.lightsail#BucketName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -5810,7 +5981,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-z0-9]{1,2}|[a-z0-9][a-z0-9-]+[a-z0-9]$` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked. Read from the AWS API model shape `com.amazonaws.lightsail#ContainerServiceName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-z0-9]{1,2}|[a-z0-9][a-z0-9-]+[a-z0-9]$` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked. Read from the AWS API model shape `com.amazonaws.lightsail#ContainerServiceName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -5831,7 +6003,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^\\w[\\w\\-]*\\w$",
-        "allowed_characters": "Must match the regular expression `^\\w[\\w\\-]*\\w$` (AWS API model shape `com.amazonaws.lightsail#ResourceName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^\\w[\\w\\-]*\\w$` (AWS API model shape `com.amazonaws.lightsail#ResourceName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -5846,7 +6019,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^\\w[\\w\\-]*\\w$",
-        "allowed_characters": "Must match the regular expression `^\\w[\\w\\-]*\\w$` (AWS API model shape `com.amazonaws.lightsail#ResourceName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^\\w[\\w\\-]*\\w$` (AWS API model shape `com.amazonaws.lightsail#ResourceName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -5879,7 +6053,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^\\w[\\w\\-]*\\w$",
-        "allowed_characters": "Must match the regular expression `^\\w[\\w\\-]*\\w$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^\\w[\\w\\-]*\\w$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -5905,7 +6080,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^\\w[\\w\\-]*\\w$",
-        "allowed_characters": "Must match the regular expression `^\\w[\\w\\-]*\\w$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^\\w[\\w\\-]*\\w$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -6033,7 +6209,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": "^[\\w-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -6113,7 +6290,8 @@
         "max_length": null,
         "length_text": "at least 1",
         "pattern": "^[a-zA-Z][a-zA-Z0-9\\-]*$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z][a-zA-Z0-9\\-]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z][a-zA-Z0-9\\-]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -6174,7 +6352,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[0-9A-Za-z][0-9A-Za-z-]{0,}$",
-        "allowed_characters": "Must match the regular expression `^[0-9A-Za-z][0-9A-Za-z-]{0,}$` (AWS API model shape `com.amazonaws.kafka#__stringMin1Max128Pattern09AZaZ09AZaZ0`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[0-9A-Za-z][0-9A-Za-z-]{0,}$` (AWS API model shape `com.amazonaws.kafka#__stringMin1Max128Pattern09AZaZ09AZaZ0`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -6189,7 +6368,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.kafka#__stringMin1Max64`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.kafka#__stringMin1Max64`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -6294,7 +6474,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": "^[A-Za-z][0-9A-Za-z-:._]*$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z][0-9A-Za-z-:._]*$` (AWS API model shape `com.amazonaws.neptune#GlobalClusterIdentifier`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z][0-9A-Za-z-:._]*$` (AWS API model shape `com.amazonaws.neptune#GlobalClusterIdentifier`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -6363,7 +6544,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z0-9-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -6377,7 +6559,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z0-9-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -6391,7 +6574,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z0-9-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -6405,7 +6589,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z0-9-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9-]+$` (AWS API model shape `com.amazonaws.networkfirewall#ResourceName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9-]+$` (AWS API model shape `com.amazonaws.networkfirewall#ResourceName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -6654,7 +6839,8 @@
         "max_length": 30,
         "length_text": "3-30",
         "pattern": "^[a-z][a-z0-9\\-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-z][a-z0-9\\-]+$` (AWS API model shape `com.amazonaws.opensearch#ApplicationName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-z][a-z0-9\\-]+$` (AWS API model shape `com.amazonaws.opensearch#ApplicationName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -6669,7 +6855,8 @@
         "max_length": 28,
         "length_text": "3-28",
         "pattern": "^[a-z][a-z0-9\\-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-z][a-z0-9\\-]+$` (AWS API model shape `com.amazonaws.opensearch#DomainName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-z][a-z0-9\\-]+$` (AWS API model shape `com.amazonaws.opensearch#DomainName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -6684,7 +6871,8 @@
         "max_length": 256,
         "length_text": "3-256",
         "pattern": "^[a-z][a-z0-9\\-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-z][a-z0-9\\-]+$` (AWS API model shape `com.amazonaws.opensearch#PackageName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-z][a-z0-9\\-]+$` (AWS API model shape `com.amazonaws.opensearch#PackageName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -6741,7 +6929,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\s\\S]*$",
-        "allowed_characters": "Must match the regular expression `^[\\s\\S]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\s\\S]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -6755,7 +6944,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\s\\S]*$",
-        "allowed_characters": "Must match the regular expression `^[\\s\\S]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\s\\S]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -6769,7 +6959,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\s\\S]*$",
-        "allowed_characters": "Must match the regular expression `^[\\s\\S]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\s\\S]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -6888,7 +7079,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `[0-9A-Za-z][-.0-9A-Z_a-z]*` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `[0-9A-Za-z][-.0-9A-Z_a-z]*` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -6932,7 +7124,8 @@
         "max_length": 2048,
         "length_text": "1-2048",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.quicksight#AnalysisName`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.quicksight#AnalysisName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -6947,7 +7140,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[a-zA-Z0-9+=,.@_-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9+=,.@_-]+$` (AWS API model shape `com.amazonaws.quicksight#CustomPermissionsName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9+=,.@_-]+$` (AWS API model shape `com.amazonaws.quicksight#CustomPermissionsName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -6962,7 +7156,8 @@
         "max_length": 2048,
         "length_text": "1-2048",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.quicksight#DashboardName`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.quicksight#DashboardName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -6977,7 +7172,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.quicksight#ResourceName`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.quicksight#ResourceName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7006,7 +7202,8 @@
         "max_length": 200,
         "length_text": "1-200",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.quicksight#FolderName`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.quicksight#FolderName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7021,7 +7218,8 @@
         "max_length": null,
         "length_text": "at least 1",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\u0020-\\u00FF]+$` uses a Unicode escape, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\u0020-\\u00FF]+$` uses a Unicode escape, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -7041,7 +7239,8 @@
         "max_length": 2048,
         "length_text": "1-2048",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.quicksight#TemplateName`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.quicksight#TemplateName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7056,7 +7255,8 @@
         "max_length": 2048,
         "length_text": "1-2048",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\w\\-]+|(\\$LATEST)|(\\$PUBLISHED)$` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked. Read from the AWS API model shape `com.amazonaws.quicksight#AliasName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\w\\-]+|(\\$LATEST)|(\\$PUBLISHED)$` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked. Read from the AWS API model shape `com.amazonaws.quicksight#AliasName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7071,7 +7271,8 @@
         "max_length": 2048,
         "length_text": "1-2048",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.quicksight#ThemeName`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.quicksight#ThemeName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7086,7 +7287,8 @@
         "max_length": null,
         "length_text": "at least 1",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[\\u0020-\\u00FF]+$` uses a Unicode escape, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[\\u0020-\\u00FF]+$` uses a Unicode escape, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -7100,7 +7302,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.quicksight#ResourceName`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.quicksight#ResourceName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7115,7 +7318,8 @@
         "max_length": 36,
         "length_text": "1-36",
         "pattern": "^[\\w.-]*$",
-        "allowed_characters": "Must match the regular expression `^[\\w.-]*$` (AWS API model shape `com.amazonaws.ram#PermissionName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w.-]*$` (AWS API model shape `com.amazonaws.ram#PermissionName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -7208,7 +7412,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": "^[A-Za-z][0-9A-Za-z-:._]*$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z][0-9A-Za-z-:._]*$` (AWS API model shape `com.amazonaws.rds#GlobalClusterIdentifier`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z][0-9A-Za-z-:._]*$` (AWS API model shape `com.amazonaws.rds#GlobalClusterIdentifier`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -7223,7 +7428,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.rds#IntegrationName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.rds#IntegrationName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7256,7 +7462,8 @@
         "max_length": 63,
         "length_text": "up to 63",
         "pattern": "^[a-zA-Z0-9\\-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9\\-]+$` (AWS API model shape `com.amazonaws.redshift#AuthenticationProfileNameString`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9\\-]+$` (AWS API model shape `com.amazonaws.redshift#AuthenticationProfileNameString`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -7301,7 +7508,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-z][a-z0-9]*(-[a-z0-9]+)*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.redshift#RedshiftIdcApplicationName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-z][a-z0-9]*(-[a-z0-9]+)*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.redshift#RedshiftIdcApplicationName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7316,7 +7524,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.redshift#IntegrationName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.redshift#IntegrationName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7463,7 +7672,8 @@
         "max_length": 300,
         "length_text": "1-300",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9_\\.-]{1,300}|[a-zA-Z0-9_\\.-]{1,150}/[a-z0-9]{26}$` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9_\\.-]{1,300}|[a-zA-Z0-9_\\.-]{1,150}/[a-z0-9]{26}$` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -7489,7 +7699,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[0-9A-Za-z_\\-]+$",
-        "allowed_characters": "Must match the regular expression `^[0-9A-Za-z_\\-]+$` (AWS API model shape `com.amazonaws.route53#CollectionName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[0-9A-Za-z_\\-]+$` (AWS API model shape `com.amazonaws.route53#CollectionName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -7516,7 +7727,8 @@
         "max_length": 128,
         "length_text": "3-128",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.route53#SigningKeyName`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.route53#SigningKeyName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7545,7 +7757,8 @@
         "max_length": 64,
         "length_text": "up to 64",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.route53resolver#Name`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.route53resolver#Name`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7560,7 +7773,8 @@
         "max_length": 64,
         "length_text": "up to 64",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.route53resolver#Name`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.route53resolver#Name`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7575,7 +7789,8 @@
         "max_length": 64,
         "length_text": "up to 64",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.route53resolver#Name`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.route53resolver#Name`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7590,7 +7805,8 @@
         "max_length": 64,
         "length_text": "up to 64",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.route53resolver#Name`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.route53resolver#Name`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7611,7 +7827,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.route53resolver#ResolverQueryLogConfigName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.route53resolver#ResolverQueryLogConfigName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7626,7 +7843,8 @@
         "max_length": 64,
         "length_text": "up to 64",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.route53resolver#Name`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^(?!^[0-9]+$)([a-zA-Z0-9\\-_' ']+)$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.route53resolver#Name`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7647,7 +7865,8 @@
         "max_length": 512,
         "length_text": "up to 512",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.route53#TrafficPolicyName`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.route53#TrafficPolicyName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7712,7 +7931,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[^ \\t\\n\\r\\f]+$",
-        "allowed_characters": "Must match the regular expression `^[^ \\t\\n\\r\\f]+$` (AWS API model). The model writes it `^\\S+$`; this matches the same names and reads the same in JavaScript and Go.",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[^ \\t\\n\\r\\f]+$` (AWS API model). The model writes it `^\\S+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -7726,7 +7946,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[^ \\t\\n\\r\\f]+$",
-        "allowed_characters": "Must match the regular expression `^[^ \\t\\n\\r\\f]+$` (AWS API model). The model writes it `^\\S+$`; this matches the same names and reads the same in JavaScript and Go.",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[^ \\t\\n\\r\\f]+$` (AWS API model). The model writes it `^\\S+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -7740,7 +7961,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[^ \\t\\n\\r\\f]+$",
-        "allowed_characters": "Must match the regular expression `^[^ \\t\\n\\r\\f]+$` (AWS API model). The model writes it `^\\S+$`; this matches the same names and reads the same in JavaScript and Go.",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[^ \\t\\n\\r\\f]+$` (AWS API model). The model writes it `^\\S+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -7754,7 +7976,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[^ \\t\\n\\r\\f]+$",
-        "allowed_characters": "Must match the regular expression `^[^ \\t\\n\\r\\f]+$` (AWS API model). The model writes it `^\\S+$`; this matches the same names and reads the same in JavaScript and Go.",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[^ \\t\\n\\r\\f]+$` (AWS API model). The model writes it `^\\S+$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -7913,7 +8136,8 @@
         "max_length": 45,
         "length_text": "3-45",
         "pattern": "^[a-z0-9]([a-z0-9\\-]*[a-z0-9])?$",
-        "allowed_characters": "Must match the regular expression `^[a-z0-9]([a-z0-9\\-]*[a-z0-9])?$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-z0-9]([a-z0-9\\-]*[a-z0-9])?$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -7975,7 +8199,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#EntityName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#EntityName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -7990,7 +8215,8 @@
         "max_length": 63,
         "length_text": "up to 63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -8004,7 +8230,8 @@
         "max_length": 63,
         "length_text": "up to 63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#AppImageConfigName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#AppImageConfigName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8019,7 +8246,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -8033,7 +8261,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#MonitoringJobDefinitionName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#MonitoringJobDefinitionName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8048,7 +8277,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -8062,7 +8292,8 @@
         "max_length": 63,
         "length_text": "up to 63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -8076,7 +8307,8 @@
         "max_length": 63,
         "length_text": "up to 63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -8090,7 +8322,8 @@
         "max_length": 63,
         "length_text": "up to 63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -8104,7 +8337,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9]([_-]*[a-zA-Z0-9]){0,63}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9]([_-]*[a-zA-Z0-9]){0,63}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -8118,7 +8352,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-z0-9](-*[a-z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-z0-9](-*[a-z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -8132,7 +8367,8 @@
         "max_length": 63,
         "length_text": "up to 63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#HubName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#HubName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8153,7 +8389,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-z0-9](-*[a-z0-9])*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-z0-9](-*[a-z0-9])*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -8167,7 +8404,8 @@
         "max_length": 32,
         "length_text": "1-32",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,31}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#HyperParameterTuningJobName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,31}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#HyperParameterTuningJobName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8182,7 +8420,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": "^[a-zA-Z0-9]([-.]?[a-zA-Z0-9]){0,62}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9]([-.]?[a-zA-Z0-9]){0,62}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9]([-.]?[a-zA-Z0-9]){0,62}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -8196,7 +8435,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": "^[a-zA-Z0-9]([-.]?[a-zA-Z0-9]){0,62}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9]([-.]?[a-zA-Z0-9]){0,62}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9]([-.]?[a-zA-Z0-9]){0,62}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -8210,7 +8450,8 @@
         "max_length": 63,
         "length_text": "up to 63",
         "pattern": "^[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?$` (AWS API model shape `com.amazonaws.sagemaker#InferenceComponentName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?$` (AWS API model shape `com.amazonaws.sagemaker#InferenceComponentName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -8225,7 +8466,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#LabelingJobName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#LabelingJobName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8240,7 +8482,8 @@
         "max_length": 256,
         "length_text": "1-256",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,255}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#MlflowAppName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,255}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#MlflowAppName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8255,7 +8498,8 @@
         "max_length": 256,
         "length_text": "1-256",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,255}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#TrackingServerName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,255}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#TrackingServerName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8270,7 +8514,8 @@
         "max_length": 63,
         "length_text": "up to 63",
         "pattern": "^[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -8284,7 +8529,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#EntityName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#EntityName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8299,7 +8545,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#EntityName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#EntityName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8314,7 +8561,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -8328,7 +8576,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#MonitoringScheduleName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#MonitoringScheduleName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8343,7 +8592,8 @@
         "max_length": 63,
         "length_text": "up to 63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9])*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9])*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -8357,7 +8607,8 @@
         "max_length": 63,
         "length_text": "up to 63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9])*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9])*$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -8371,7 +8622,8 @@
         "max_length": 256,
         "length_text": "1-256",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,255}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#PipelineName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,255}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#PipelineName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8386,7 +8638,8 @@
         "max_length": 32,
         "length_text": "1-32",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,31}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#ProjectEntityName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,31}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#ProjectEntityName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8401,7 +8654,8 @@
         "max_length": 63,
         "length_text": "up to 63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#SpaceName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#SpaceName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8416,7 +8670,8 @@
         "max_length": 63,
         "length_text": "up to 63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -8430,7 +8685,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#TrainingJobName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.sagemaker#TrainingJobName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8445,7 +8701,8 @@
         "max_length": 63,
         "length_text": "up to 63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -8459,7 +8716,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9\\-]){0,62}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9]([a-zA-Z0-9\\-]){0,62}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9]([a-zA-Z0-9\\-]){0,62}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -8473,7 +8731,8 @@
         "max_length": 63,
         "length_text": "1-63",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -8493,7 +8752,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[0-9a-zA-Z-_.]+$",
-        "allowed_characters": "Must match the regular expression `^[0-9a-zA-Z-_.]+$` (AWS API model shape `com.amazonaws.scheduler#Name`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[0-9a-zA-Z-_.]+$` (AWS API model shape `com.amazonaws.scheduler#Name`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -8508,7 +8768,8 @@
         "max_length": 64,
         "length_text": "1-64",
         "pattern": "^[0-9a-zA-Z-_.]+$",
-        "allowed_characters": "Must match the regular expression `^[0-9a-zA-Z-_.]+$` (AWS API model shape `com.amazonaws.scheduler#ScheduleGroupName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[0-9a-zA-Z-_.]+$` (AWS API model shape `com.amazonaws.scheduler#ScheduleGroupName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -8614,7 +8875,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -8652,7 +8914,8 @@
         "max_length": 1024,
         "length_text": "up to 1024",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^(?!arn:)[!-~]{1,1024}$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.servicediscovery#NamespaceNameHttp`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^(?!arn:)[!-~]{1,1024}$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.servicediscovery#NamespaceNameHttp`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8667,7 +8930,8 @@
         "max_length": 253,
         "length_text": "up to 253",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^(?!arn:)[!-~]{1,253}$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.servicediscovery#NamespaceNamePrivate`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^(?!arn:)[!-~]{1,253}$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.servicediscovery#NamespaceNamePrivate`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8682,7 +8946,8 @@
         "max_length": 253,
         "length_text": "up to 253",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^([a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.servicediscovery#NamespaceNamePublic`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^([a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z0-9]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?$` uses a repetition inside a repetition, which can backtrack without limit, so it is not checked. Read from the AWS API model shape `com.amazonaws.servicediscovery#NamespaceNamePublic`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8731,7 +8996,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9][a-zA-Z0-9._-]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9][a-zA-Z0-9._-]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -8759,7 +9025,8 @@
         "max_length": 256,
         "length_text": "1-256",
         "pattern": "^[a-zA-Z0-9_\\-.]*$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_\\-.]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_\\-.]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -8897,7 +9164,8 @@
         "max_length": 80,
         "length_text": "1-80",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^(?=.*[a-zA-Z_\\-\\.])[a-zA-Z0-9_\\-\\.]+$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.sfn#CharacterRestrictedName`.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^(?=.*[a-zA-Z_\\-\\.])[a-zA-Z0-9_\\-\\.]+$` uses a lookaround, so it is not checked. Read from the AWS API model shape `com.amazonaws.sfn#CharacterRestrictedName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -8926,7 +9194,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[ a-zA-Z0-9_\\\\.\\\\-]*$",
-        "allowed_characters": "Must match the regular expression `^[ a-zA-Z0-9_\\\\.\\\\-]*$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[ a-zA-Z0-9_\\\\.\\\\-]*$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -8946,7 +9215,8 @@
         "max_length": 64,
         "length_text": "2-64",
         "pattern": "^[a-zA-Z0-9_]{2,}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_]{2,}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_]{2,}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -9017,7 +9287,8 @@
         "max_length": 256,
         "length_text": "up to 256",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$` uses a Unicode class, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$` uses a Unicode class, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9031,7 +9302,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[a-zA-Z0-9_\\-.]{3,128}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_\\-.]{3,128}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_\\-.]{3,128}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -9045,7 +9317,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[a-zA-Z0-9_\\-.]{3,128}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_\\-.]{3,128}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_\\-.]{3,128}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -9059,7 +9332,8 @@
         "max_length": 128,
         "length_text": "3-128",
         "pattern": "^[a-zA-Z0-9_\\-.]{3,128}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_\\-.]{3,128}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_\\-.]{3,128}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -9073,7 +9347,8 @@
         "max_length": 128,
         "length_text": "3-128",
         "pattern": "^[a-zA-Z0-9_\\-.]{3,128}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_\\-.]{3,128}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_\\-.]{3,128}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -9087,7 +9362,8 @@
         "max_length": 128,
         "length_text": "3-128",
         "pattern": "^[a-zA-Z0-9_\\-.]{3,128}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_\\-.]{3,128}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_\\-.]{3,128}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -9115,7 +9391,8 @@
         "max_length": 128,
         "length_text": "3-128",
         "pattern": "^[a-zA-Z0-9_\\-.]{3,128}$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_\\-.]{3,128}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_\\-.]{3,128}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -9179,7 +9456,8 @@
         "max_length": 100,
         "length_text": "1-100",
         "pattern": "^[\\S\\s]*$",
-        "allowed_characters": "Must match the regular expression `^[\\S\\s]*$` (AWS API model shape `com.amazonaws.ssoadmin#ApplicationNameType`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\S\\s]*$` (AWS API model shape `com.amazonaws.ssoadmin#ApplicationNameType`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -9194,7 +9472,8 @@
         "max_length": 32,
         "length_text": "1-32",
         "pattern": "^[\\w+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -9208,7 +9487,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": "^[\\w+=,.@-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model shape `com.amazonaws.ssoadmin#TrustedTokenIssuerName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w+=,.@-]+$` (AWS API model shape `com.amazonaws.ssoadmin#TrustedTokenIssuerName`).",
         "scope": "other",
         "scope_text": ""
       },
@@ -9235,7 +9515,8 @@
         "max_length": 255,
         "length_text": "2-255",
         "pattern": "^[ ]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$",
-        "allowed_characters": "Must match the regular expression `^[ ]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$` (AWS API model). The model writes it `^[ -\\.0-\\[\\]-~]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$`; this matches the same names and reads the same in JavaScript and Go.",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[ ]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$` (AWS API model). The model writes it `^[ -\\.0-\\[\\]-~]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9249,7 +9530,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.storagegateway#FileShareName`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.storagegateway#FileShareName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -9264,7 +9546,8 @@
         "max_length": 255,
         "length_text": "1-255",
         "pattern": null,
-        "allowed_characters": "Read from the AWS API model shape `com.amazonaws.storagegateway#FileShareName`.",
+        "allowed_characters": "",
+        "note": "Read from the AWS API model shape `com.amazonaws.storagegateway#FileShareName`.",
         "scope": "other",
         "scope_text": ""
       },
@@ -9285,7 +9568,8 @@
         "max_length": 100,
         "length_text": "1-100",
         "pattern": "^[ ]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$",
-        "allowed_characters": "Must match the regular expression `^[ ]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$` (AWS API model). The model writes it `^[ -\\.0-\\[\\]-~]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$`; this matches the same names and reads the same in JavaScript and Go.",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[ ]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$` (AWS API model). The model writes it `^[ -\\.0-\\[\\]-~]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$`; this matches the same names and reads the same in JavaScript and Go.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9355,7 +9639,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[a-zA-Z0-9_.-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -9369,7 +9654,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[a-zA-Z0-9_.-]+$",
-        "allowed_characters": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[a-zA-Z0-9_.-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -9443,7 +9729,8 @@
         "max_length": 100,
         "length_text": "3-100",
         "pattern": "^[\\w][\\w@.-]{2,99}$",
-        "allowed_characters": "Must match the regular expression `^[\\w][\\w@.-]{2,99}$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w][\\w@.-]{2,99}$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -9703,7 +9990,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9717,7 +10005,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9731,7 +10020,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9745,7 +10035,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9759,7 +10050,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9773,7 +10065,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9787,7 +10080,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9801,7 +10095,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9815,7 +10110,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9829,7 +10125,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9843,7 +10140,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9857,7 +10155,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9871,7 +10170,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9885,7 +10185,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9899,7 +10200,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9913,7 +10215,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9927,7 +10230,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9941,7 +10245,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9955,7 +10260,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9969,7 +10275,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9983,7 +10290,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -9997,7 +10305,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -10011,7 +10320,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -10025,7 +10335,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": null,
-        "allowed_characters": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
+        "allowed_characters": "",
+        "note": "The AWS API model's pattern `\\S` uses no anchor at the start of every alternative, which makes a failing match slow and the rule unclear, so it is not checked.",
         "scope": "other",
         "scope_text": ""
       }
@@ -10039,7 +10350,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w\\-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w\\-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w\\-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -10053,7 +10365,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w\\-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w\\-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w\\-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -10067,7 +10380,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w\\-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w\\-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w\\-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -10081,7 +10395,8 @@
         "max_length": 128,
         "length_text": "1-128",
         "pattern": "^[\\w\\-]+$",
-        "allowed_characters": "Must match the regular expression `^[\\w\\-]+$` (AWS API model).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[\\w\\-]+$` (AWS API model).",
         "scope": "other",
         "scope_text": ""
       }
@@ -10149,7 +10464,8 @@
         "max_length": null,
         "length_text": "",
         "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
-        "allowed_characters": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$` (AWS API model shape `com.amazonaws.workspaces#WorkspacesPoolName`).",
+        "allowed_characters": "",
+        "note": "Must match the regular expression `^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$` (AWS API model shape `com.amazonaws.workspaces#WorkspacesPoolName`).",
         "scope": "other",
         "scope_text": ""
       },

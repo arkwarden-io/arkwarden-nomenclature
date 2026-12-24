@@ -131,6 +131,12 @@ describe("data/aws", () => {
     expect(awsResource("constructor")).toBeUndefined();
   });
 
+  it("keeps the package's own words out of the vendor's", () => {
+    const ours = /AWS API model|so it is not checked|this matches/;
+    for (const [type, { rules }] of Object.entries(aws.resources))
+      expect(rules?.allowed_characters ?? "", type).not.toMatch(ours);
+  });
+
   it("accepts exactly the S3 names with no two adjacent periods", () => {
     const pattern = new RegExp(awsResource("aws_s3_bucket")!.rules!.pattern!);
     let names = [""];

@@ -146,6 +146,10 @@ account of kind `OpenAI`. `abbreviation_variants` are tried in order before `abb
 Their `path` goes through nested blocks (`capabilities.name`), and a variant holds when any value
 on that path matches.
 
+`allowed_characters` holds only the vendor's words, and is empty when the vendor states the rule as
+data rather than in words (most AWS entries). The package's own words about a rule, such as where it
+was read from, are in the optional `note`.
+
 Some vendors reserve a name prefix or suffix (an S3 bucket cannot start with `xn--`, a security group
 cannot start with `sg-`). Patterns in the data stay portable, with no lookahead, so `rules` lists these
 separately:

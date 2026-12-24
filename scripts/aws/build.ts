@@ -214,7 +214,9 @@ function shapeNameRules(
     max_length: parsed.max,
     length_text: lengthText(parsed.min, parsed.max),
     pattern,
-    allowed_characters: words,
+    // AWS states these rules as traits, not sentences: every word here is ours.
+    allowed_characters: "",
+    ...(words === "" ? {} : { note: words }),
     scope: "other",
     scope_text: "",
   };
@@ -378,21 +380,22 @@ export function build(inputs: Inputs): BuildResult {
       const shape = memberRules ?? modelRules;
       const lengthCurated = c.min_length !== undefined || c.max_length !== undefined;
       const quote = docText(words);
+      const note = [
+        c.pattern === undefined ? shape?.note : undefined,
+        // A curated pattern leaves the length to the shape; say where it came from.
+        memberRules && memberOrigin && !lengthCurated && c.pattern !== undefined
+          ? `Length read from the AWS API model shape \`${memberOrigin}\`.`
+          : undefined,
+      ]
+        .filter(Boolean)
+        .join(" ");
       rules = {
         min_length: lengthCurated ? (c.min_length ?? null) : (shape?.min_length ?? null),
         max_length: lengthCurated ? (c.max_length ?? null) : (shape?.max_length ?? null),
         length_text: lengthCurated ? quote : (shape?.length_text ?? quote),
         pattern: c.pattern ?? shape?.pattern ?? null,
-        allowed_characters: [
-          quote,
-          c.pattern === undefined ? shape?.allowed_characters : undefined,
-          // A curated pattern leaves the length to the shape; say where it came from.
-          memberRules && memberOrigin && !lengthCurated && c.pattern !== undefined
-            ? `Length read from the AWS API model shape \`${memberOrigin}\`.`
-            : undefined,
-        ]
-          .filter(Boolean)
-          .join(" "),
+        allowed_characters: quote,
+        ...(note === "" ? {} : { note }),
         scope: c.scope ?? "other",
         scope_text: c.scope ? quote : "",
       };

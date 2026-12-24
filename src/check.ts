@@ -89,7 +89,7 @@ export function checkName(entry: ResourceEntry, name: string): Violation[] | nul
   if (rules.pattern !== null && !tooLong && !unchecked && !new RegExp(rules.pattern).test(name)) {
     out.push({
       code: "characters",
-      message: `"${shown(name)}" breaks the character rule: ${rules.allowed_characters}`,
+      message: `"${shown(name)}" breaks the character rule: ${rules.allowed_characters || rules.note || rules.pattern}`,
     });
   }
   const fold = rules.affixes_case_insensitive
