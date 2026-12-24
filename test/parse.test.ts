@@ -11,6 +11,14 @@ import {
   withoutConsecutiveHyphens,
 } from "../scripts/azure/parse.ts";
 
+describe("plainText line breaks", () => {
+  it("adds no full stop after a line that ends in a comma", () => {
+    expect(plainText("Categories:<br>**Upper**,<br>**Lower**.<br><br>Can't end with period.")).toBe(
+      "Categories: Upper, Lower. Can't end with period.",
+    );
+  });
+});
+
 describe("cells", () => {
   it("keeps escaped pipes and pipes in code spans inside the cell", () => {
     expect(cells("> | vm | resource group | 1-64 | no `\\ | ;` or \\| here |")).toEqual([

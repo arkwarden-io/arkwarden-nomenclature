@@ -140,7 +140,8 @@ export function plainText(markdown: string): string {
     .reduce((text, fragment) => (text === "" ? fragment : `${endSentence(text)} ${fragment}`), "");
 }
 
-const endSentence = (text: string): string => (/[.!?:;]$/.test(text) ? text : `${text}.`);
+// A line that ends in a comma runs on into the next one.
+const endSentence = (text: string): string => (/[.!?:;,]$/.test(text) ? text : `${text}.`);
 
 /** Reads "3-24" and "1-80" style lengths; anything richer is left to curation. */
 export function parseLength(text: string): { min: number; max: number } | null {
