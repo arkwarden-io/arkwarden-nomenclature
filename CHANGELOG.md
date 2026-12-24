@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.1.9](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/v0.1.8...v0.1.9) (2026-12-24)
+
+
+### Bug Fixes
+
+* **azure:** read the abbreviations page from a committed copy, as its source repository is gone ([#36](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/36)) ([2f0afec](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/2f0afec99e0baa5d069beff677de8be2db47f0b25e357327b934f68515fc66c9))
+* **data:** refuse adjacent periods in S3 bucket names, and keep vendor wording apart from ours ([#40](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/40)) ([cc1fa10](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/cc1fa10394e5aac79f53562566e5e38c9f3ed3393f337b30b3804db4fe0c1927))
+
+
+### Documentation
+
+* **security:** add safe harbour for good-faith research ([#39](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/39)) ([05947e2](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/05947e25310a166c4ce58fc59c2e0b77a9070e2fde02c376c3bf7cdf037b6ae1))
+
+
+### Build & Dependencies
+
+* **deps-dev:** bump lefthook from 2.3.1 to 2.3.3 in the npm-minor-patch group across 1 directory ([#38](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/38)) ([601207c](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/601207cd57141b7c1cf66a001348f0c12e24045bca1569ef177199b5d2b04975))
+
 ## [0.1.8](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/v0.1.7...v0.1.8) (2026-12-15)
 
 
