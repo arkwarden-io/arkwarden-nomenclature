@@ -131,9 +131,36 @@ describe("data/aws", () => {
     expect(awsResource("constructor")).toBeUndefined();
   });
 
+  it("accepts exactly the S3 names with no two adjacent periods", () => {
+    const pattern = new RegExp(awsResource("aws_s3_bucket")!.rules!.pattern!);
+    let names = [""];
+    for (let length = 1; length <= 7; length++) {
+      names = names.flatMap((n) => ["a", "0", ".", "-", "A"].map((c) => n + c));
+      const stated = (n: string) => /^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/.test(n) && !n.includes("..");
+      expect(names.filter((n) => pattern.test(n) !== stated(n))).toEqual([]);
+    }
+  });
+
+  it.each(["a", "-", ".a", "-.a"])("fails a long run of %j in linear time", (unit) => {
+    const pattern = new RegExp(awsResource("aws_s3_bucket")!.rules!.pattern!);
+    const name = `a${unit.repeat(100_000)}!`;
+    const start = performance.now();
+    expect(pattern.test(name)).toBe(false);
+    expect(performance.now() - start).toBeLessThan(500);
+  });
+
   it.each([
     ["aws_s3_bucket", "my-logs.example-2026", true],
     ["aws_s3_bucket", "My_Logs", false],
+    ["aws_s3_bucket", "a.b.c", true],
+    ["aws_s3_bucket", "a.-b", true],
+    ["aws_s3_bucket", "a-.b", true],
+    ["aws_s3_bucket", "a.-.b", true],
+    ["aws_s3_bucket", "a--b", true],
+    ["aws_s3_bucket", "my..bucket", false],
+    ["aws_s3_bucket", "a.-..b", false],
+    ["aws_s3_bucket", "-logs", false],
+    ["aws_s3_bucket", "logs.", false],
     ["aws_sqs_queue", "orders-dlq.fifo", true],
     ["aws_sqs_queue", "orders queue", false],
     ["aws_db_instance", "mydbinstance", true],
