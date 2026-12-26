@@ -45,7 +45,7 @@ aztft does not map these Terraform types, so they carry no rules or abbreviation
 - azurerm_key_vault_managed_hardware_security_module_role_definition
 - azurerm_log_analytics_workspace_table
 
-## Rows no Terraform type uses (192)
+## Rows no Terraform type uses (193)
 
 Rows read from Microsoft's pages whose Azure type is the vendor type of no azurerm resource and that no curation names. One here that a Terraform type should use points at a gap in the mapping.
 
@@ -207,6 +207,7 @@ Rows read from Microsoft's pages whose Azure type is the vendor type of no azure
 - name rules (Microsoft.Quantum/workspaces)
 - name rules (Microsoft.Relay/namespaces/WcfRelays)
 - name rules (Microsoft.Relay/namespaces/WcfRelays/authorizationRules)
+- name rules (Microsoft.Resources/deploymentStacks)
 - name rules (Microsoft.Resources/tagNames)
 - name rules (Microsoft.Resources/tagNames/tagValues)
 - name rules (Microsoft.Resources/templateSpecs)

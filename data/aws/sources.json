@@ -7,7 +7,7 @@
     "mappings": {
       "name": "tflint-ruleset-aws: the AWS API model shape behind each Terraform argument (rules/models/mappings)",
       "repository": "terraform-linters/tflint-ruleset-aws",
-      "commit": "f165fb42f83ce6cce4d33f9b45a91927a856b834",
+      "commit": "aa4a1559de55d038989840995abd6885618fffe3",
       "path": "rules/models/mappings",
       "page": "https://github.com/terraform-linters/tflint-ruleset-aws",
       "licence": "MPL-2.0"
@@ -15,7 +15,7 @@
     "models": {
       "name": "AWS API models (Smithy): the length and pattern AWS states for each field",
       "repository": "aws/api-models-aws",
-      "commit": "81e275e7532ce51dbbd1af7b0c15491dc4d39b16",
+      "commit": "2db75858fb106a3570a7f936172e785c7b2f12c1",
       "path": "models",
       "page": "https://github.com/aws/api-models-aws",
       "licence": "Apache-2.0",

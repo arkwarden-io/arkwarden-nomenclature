@@ -16,7 +16,7 @@
     "discovery": {
       "name": "Google API discovery documents: the API reference descriptions of each resource's name",
       "repository": "googleapis/google-api-go-client",
-      "commit": "f1f1623ae591f34adc95b3f6879f26b44baf761f",
+      "commit": "e0f566e061fdf8ff5063e01b4aee31e142d91ab1",
       "path": "",
       "page": "https://developers.google.com/discovery",
       "licence": "BSD-3-Clause",
