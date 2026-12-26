@@ -13,8 +13,9 @@ export interface Input {
   path: string;
   /** Pinned to the provider release: the provider check covers it. */
   follows_provider?: true;
-  /** Read from a committed copy, as its repository is no longer public: nothing to compare. */
+  /** Read from a committed copy, as its repository is no longer public; compared with `page`. */
   copy?: string;
+  page: string;
 }
 
 export interface Sources {
@@ -41,6 +42,22 @@ export function ruleChanges(before: Rules, after: Rules): string[] {
   }
   return out;
 }
+
+/** A page as Microsoft Learn serves it in Markdown, with the angle brackets its source has. */
+export const learnMarkdown = (text: string): string =>
+  text.replaceAll("&lt;", "<").replaceAll("&gt;", ">");
+
+/** The table rows of a Markdown page, which are all a rule set reads from a committed copy. */
+export const tableRows = (markdown: string): string[] =>
+  markdown
+    .split("\n")
+    .map((line) =>
+      line
+        .trim()
+        .replaceAll("\\<", "<")
+        .replace(/\s*\|\s*/g, "|"),
+    )
+    .filter((line) => line.startsWith("|") && !/^[|:-]+$/.test(line));
 
 /** Page text as the drift run compares it: markup, code marks and runs of space gone. */
 export const words = (text: string): string =>
