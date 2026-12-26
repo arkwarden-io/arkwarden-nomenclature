@@ -13,7 +13,7 @@
     "nameRules": {
       "name": "Microsoft Learn: naming rules and restrictions for Azure resources",
       "repository": "MicrosoftDocs/azure-docs",
-      "commit": "ffc3ba27ddb255a4b2c829bf3ab0790bf168dfa7",
+      "commit": "145c541a15c8cee2d4059d437ce466a881c348e3",
       "path": "articles/azure-resource-manager/management/resource-name-rules.md",
       "page": "https://learn.microsoft.com/azure/azure-resource-manager/management/resource-name-rules",
       "licence": "CC-BY-4.0"
