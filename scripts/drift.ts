@@ -5,13 +5,12 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 
 export interface Input {
   repository: string;
   commit: string;
   path: string;
-  /** Files under `path` the rule set reads; each is checked instead of `path`. */
-  paths?: string[];
   /** Pinned to the provider release: the provider check covers it. */
   follows_provider?: true;
   /** Read from a committed copy, as its repository is no longer public: nothing to compare. */
@@ -24,17 +23,23 @@ export interface Sources {
   pages?: Record<string, { url: string }>;
 }
 
-/** Reads JSON from a URL; injected so a test needs no network. */
-export type GetJson = <T>(url: string) => Promise<T>;
+/** The `resources` of a rules.json: what the package publishes, without the source links. */
+export type Rules = Record<string, unknown>;
 
-/** True when the pinned commit is the latest one, or newer than it (not an ancestor). */
-export async function isCurrent(input: Input, latest: string, getJson: GetJson): Promise<boolean> {
-  if (latest === input.commit) return true;
-  const { status } = await getJson<{ status: string }>(
-    `https://api.github.com/repos/${input.repository}/compare/${input.commit}...${latest}`,
-  );
-  // "ahead": latest has commits the pin lacks. "identical"/"behind": the pin is current.
-  return status !== "ahead" && status !== "diverged";
+/**
+ * One line for each resource type whose entry differs, is new or is gone. A newer source
+ * that leaves every entry as it was gives no lines, whatever else moved in its files.
+ */
+export function ruleChanges(before: Rules, after: Rules): string[] {
+  const out: string[] = [];
+  for (const type of [...new Set([...Object.keys(before), ...Object.keys(after)])].sort()) {
+    const [old, now] = [before[type], after[type]];
+    if (isDeepStrictEqual(old, now)) continue;
+    if (old === undefined) out.push(`${type}: new, ${JSON.stringify(now)}`);
+    else if (now === undefined) out.push(`${type}: gone`);
+    else out.push(`${type}: ${JSON.stringify(old)} → ${JSON.stringify(now)}`);
+  }
+  return out;
 }
 
 /** Page text as the drift run compares it: markup, code marks and runs of space gone. */

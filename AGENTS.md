@@ -44,7 +44,8 @@ run `terraform init -lockfile=readonly` with it, so they never install an unlist
 provider means moving `sources.json` and the lock file together, after vetting the release:
 `terraform providers lock -platform=linux_amd64 -platform=darwin_arm64 -platform=darwin_amd64
 -platform=windows_amd64` in a directory that pins the new version. The weekly drift run lists newer
-provider releases as information only.
+provider releases as information only, and fails only when the latest vendor sources would change a
+rule, a generator refuses them or a quoted page moved.
 
 The `upstream` workflow regenerates on every pull request that touches the data or the generator
 and fails when the committed files differ.

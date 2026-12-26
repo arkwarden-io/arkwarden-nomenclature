@@ -37,7 +37,7 @@ interface Input {
   path: string;
   page: string;
   licence: string;
-  /** The files under the repository root the rule set reads, for the drift check. */
+  /** The files under the repository root the rule set reads. */
   paths?: string[];
 }
 
@@ -169,7 +169,7 @@ async function main(): Promise<void> {
     }
   }
 
-  // sources.json lists the model files read, so the drift check watches them: every
+  // sources.json lists the model files read, so a review sees when they change: every
   // model a mapping imports, and any other model a curated member cites.
   const used = [
     ...new Set(Object.values(mappings).flatMap((list) => list.map((m) => m.model))),

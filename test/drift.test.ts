@@ -5,40 +5,29 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
-  type GetJson,
-  type Input,
-  isCurrent,
   missingFrom,
   quotesFor,
+  ruleChanges,
   type Sources,
   unlistedPages,
   words,
 } from "../scripts/drift.ts";
 
-const input: Input = { repository: "o/r", commit: "aaa", path: "p" };
+describe("ruleChanges", () => {
+  const rules = { a: { rules: { max_length: 63 } }, b: { rules: null } };
 
-const compare =
-  (status: string): GetJson =>
-  async <T>(url: string): Promise<T> => {
-    expect(url).toBe("https://api.github.com/repos/o/r/compare/aaa...bbb");
-    return { status } as T;
-  };
-
-describe("isCurrent", () => {
-  it("is current without asking GitHub when the pin is the latest commit", async () => {
-    const never: GetJson = async () => {
-      throw new Error("no request expected");
-    };
-    expect(await isCurrent(input, "aaa", never)).toBe(true);
+  it("is empty when every entry says the same, in any key order", () => {
+    expect(ruleChanges(rules, { b: { rules: null }, a: { rules: { max_length: 63 } } })).toEqual(
+      [],
+    );
   });
 
-  it.each([
-    ["ahead", false],
-    ["diverged", false],
-    ["behind", true],
-    ["identical", true],
-  ])("reads the compare status %s", async (status, current) => {
-    expect(await isCurrent(input, "bbb", compare(status))).toBe(current);
+  it("names the types whose entry changed, appeared or went", () => {
+    expect(ruleChanges(rules, { a: { rules: { max_length: 40 } }, c: { rules: null } })).toEqual([
+      'a: {"rules":{"max_length":63}} → {"rules":{"max_length":40}}',
+      "b: gone",
+      'c: new, {"rules":null}',
+    ]);
   });
 });
 
