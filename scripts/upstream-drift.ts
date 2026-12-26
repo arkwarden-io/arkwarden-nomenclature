@@ -14,13 +14,16 @@
 import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import {
   type Input,
+  learnMarkdown,
   missingFrom,
   quotesFor,
   type Rules,
   ruleChanges,
   type Sources,
+  tableRows,
   unlistedPages,
 } from "./drift.ts";
 
@@ -42,9 +45,9 @@ async function latestCommit(input: Input): Promise<string> {
   return latest.sha;
 }
 
-/** What the cloud's rules would become with `sources`, against the committed ones. */
-function changesWith(cloud: string, sources: Sources): string[] {
-  const files = ["sources.json", "rules.json", "REPORT.md"].map((f) =>
+/** What the rules would become with `sources` and newer `copies` (file name to text). */
+function changesWith(cloud: string, sources: Sources, copies: Record<string, string>): string[] {
+  const files = ["sources.json", "rules.json", "REPORT.md", ...Object.keys(copies)].map((f) =>
     join(root, "data", cloud, f),
   );
   const [sourcesPath, rulesPath] = files as [string, string, string];
@@ -54,6 +57,8 @@ function changesWith(cloud: string, sources: Sources): string[] {
   const before = rules();
   try {
     writeFileSync(sourcesPath, `${JSON.stringify(sources, null, 2)}\n`);
+    for (const [file, text] of Object.entries(copies))
+      writeFileSync(join(root, "data", cloud, file), text);
     const run = spawnSync(process.execPath, [join(root, "scripts", `generate-${cloud}.ts`)], {
       encoding: "utf8",
     });
@@ -66,6 +71,17 @@ function changesWith(cloud: string, sources: Sources): string[] {
   } finally {
     for (const [i, path] of files.entries()) writeFileSync(path, committed[i] as string);
   }
+}
+
+/** The live page behind a committed copy, in Markdown. Fails if it has no table to compare. */
+async function livePage(url: string): Promise<string> {
+  const res = await fetch(url, {
+    headers: { "user-agent": "arkwarden-nomenclature", accept: "text/markdown" },
+  });
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  const text = learnMarkdown(await res.text());
+  if (tableRows(text).length === 0) throw new Error(`${url}: no Markdown table`);
+  return text;
 }
 
 async function missingQuotes(url: string, quotes: string[]): Promise<string[]> {
@@ -101,10 +117,15 @@ for (const cloud of readdirSync(join(root, "data"))) {
     );
   }
   const moved: string[] = [];
+  const copies: Record<string, string> = {};
   for (const [name, input] of Object.entries(sources.inputs)) {
     if (input.follows_provider) continue;
     if (input.copy) {
-      console.log(`${cloud}: ${name} is a committed copy; compare it with its page by hand.`);
+      const live = await livePage(input.page);
+      const copy = readFileSync(join(root, "data", cloud, input.copy), "utf8");
+      if (isDeepStrictEqual(tableRows(live), tableRows(copy))) continue;
+      moved.push(`${cloud}: ${name} (${input.page}) differs from the committed ${input.copy}`);
+      copies[input.copy] = live;
       continue;
     }
     const latest = await latestCommit(input);
@@ -115,7 +136,8 @@ for (const cloud of readdirSync(join(root, "data"))) {
     input.commit = latest;
   }
   newer.push(...moved);
-  if (moved.length > 0) stale.push(...changesWith(cloud, sources).map((c) => `${cloud}: ${c}`));
+  if (moved.length > 0)
+    stale.push(...changesWith(cloud, sources, copies).map((c) => `${cloud}: ${c}`));
   for (const page of unlistedPages(join(root, "data", cloud), sources))
     stale.push(`${cloud}: curation cites page "${page}", which sources.json does not list`);
   for (const [key, page] of Object.entries(sources.pages ?? {})) {
@@ -131,7 +153,7 @@ if (providers.length > 0) {
   );
 }
 if (newer.length > 0) {
-  console.log(`Newer upstream commits (information only):\n  ${newer.join("\n  ")}`);
+  console.log(`Newer upstream sources (information only):\n  ${newer.join("\n  ")}`);
 }
 if (stale.length > 0) {
   console.log(

@@ -5,10 +5,12 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
+  learnMarkdown,
   missingFrom,
   quotesFor,
   ruleChanges,
   type Sources,
+  tableRows,
   unlistedPages,
   words,
 } from "../scripts/drift.ts";
@@ -28,6 +30,15 @@ describe("ruleChanges", () => {
       "b: gone",
       'c: new, {"rules":null}',
     ]);
+  });
+});
+
+describe("tableRows", () => {
+  it("reads the same rows from a source file and from the page Microsoft Learn serves", () => {
+    const source = "# T\n\nText.\n\n| Resource | Abbr |\n|--|:--|\n| DNS | \\<*domain*> |\n";
+    const served = "---\nx: y\n---\n| Resource |Abbr |\n| --- | :--- |\n| DNS | &lt;*domain*&gt; |";
+    expect(tableRows(source)).toEqual(["|Resource|Abbr|", "|DNS|<*domain*>|"]);
+    expect(tableRows(learnMarkdown(served))).toEqual(tableRows(source));
   });
 });
 
