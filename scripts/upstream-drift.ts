@@ -1,22 +1,25 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Lists the pinned inputs of every rule set that have a newer upstream version:
-// a newer commit touching the pinned file, or a newer provider release. It also
-// checks that the docs pages a rule set quotes (sources.json `pages`) still say
-// what it quotes. Exits 1 when an input commit or a quoted page moved, so a
-// scheduled run fails as the reminder to bump data/<cloud>/sources.json. A newer
-// provider release is only reported: the pinned providers and the hashes in each
+// Tells whether the vendors have changed a rule since the pinned inputs were taken. For
+// each cloud with a newer input it regenerates the rule set from the latest commits and
+// compares every resource type with the committed rules.json, then puts the files back.
+// It also checks that the docs pages a rule set quotes (sources.json `pages`) still say
+// what it quotes. Exits 1 when a rule would change, a generator refuses the newer inputs
+// or a quoted page moved, so a scheduled run fails as the reminder to bump
+// data/<cloud>/sources.json. Newer inputs that change no rule, and newer provider
+// releases, are only reported: the pinned providers and the hashes in each
 // data/<cloud>/.terraform.lock.hcl are moved by hand, after the release is vetted.
-// Uses only Node built-ins.
+// Needs git and terraform on PATH, for the generators. Uses only Node built-ins.
 
-import { readdirSync, readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
-  type GetJson,
   type Input,
-  isCurrent,
   missingFrom,
   quotesFor,
+  type Rules,
+  ruleChanges,
   type Sources,
   unlistedPages,
 } from "./drift.ts";
@@ -30,17 +33,39 @@ async function getJson<T>(url: string, headers: Record<string, string> = {}): Pr
   return (await res.json()) as T;
 }
 
-const githubJson: GetJson = <T>(url: string): Promise<T> => {
+async function latestCommit(input: Input): Promise<string> {
   const headers: Record<string, string> = { accept: "application/vnd.github+json" };
   if (token) headers.authorization = `Bearer ${token}`;
-  return getJson<T>(url, headers);
-};
-
-async function latestCommit(input: Input, path: string): Promise<string> {
-  const url = `https://api.github.com/repos/${input.repository}/commits?path=${encodeURIComponent(path)}&per_page=1`;
-  const [latest] = await githubJson<{ sha: string }[]>(url);
-  if (!latest) throw new Error(`${input.repository}: no commit touches ${path}`);
+  const url = `https://api.github.com/repos/${input.repository}/commits?per_page=1`;
+  const [latest] = await getJson<{ sha: string }[]>(url, headers);
+  if (!latest) throw new Error(`${input.repository}: no commits`);
   return latest.sha;
+}
+
+/** What the cloud's rules would become with `sources`, against the committed ones. */
+function changesWith(cloud: string, sources: Sources): string[] {
+  const files = ["sources.json", "rules.json", "REPORT.md"].map((f) =>
+    join(root, "data", cloud, f),
+  );
+  const [sourcesPath, rulesPath] = files as [string, string, string];
+  const committed = files.map((path) => readFileSync(path, "utf8"));
+  const rules = (): Rules =>
+    (JSON.parse(readFileSync(rulesPath, "utf8")) as { resources: Rules }).resources;
+  const before = rules();
+  try {
+    writeFileSync(sourcesPath, `${JSON.stringify(sources, null, 2)}\n`);
+    const run = spawnSync(process.execPath, [join(root, "scripts", `generate-${cloud}.ts`)], {
+      encoding: "utf8",
+    });
+    if (run.status !== 0)
+      // The message comes first; what follows is Node dumping the error object.
+      return [
+        `the generator failed with the newer inputs:\n${(run.stderr || String(run.error)).slice(0, 1500)}`,
+      ];
+    return ruleChanges(before, rules());
+  } finally {
+    for (const [i, path] of files.entries()) writeFileSync(path, committed[i] as string);
+  }
 }
 
 async function missingQuotes(url: string, quotes: string[]): Promise<string[]> {
@@ -63,6 +88,7 @@ async function latestProvider(source: string): Promise<string> {
 }
 
 const stale: string[] = [];
+const newer: string[] = [];
 const providers: string[] = [];
 for (const cloud of readdirSync(join(root, "data"))) {
   const sources = JSON.parse(
@@ -74,21 +100,22 @@ for (const cloud of readdirSync(join(root, "data"))) {
       `${cloud}: ${sources.provider.source} ${sources.provider.version} → ${provider}`,
     );
   }
+  const moved: string[] = [];
   for (const [name, input] of Object.entries(sources.inputs)) {
     if (input.follows_provider) continue;
     if (input.copy) {
       console.log(`${cloud}: ${name} is a committed copy; compare it with its page by hand.`);
       continue;
     }
-    for (const path of input.paths ?? [input.path]) {
-      const latest = await latestCommit(input, path);
-      if (!(await isCurrent(input, latest, githubJson))) {
-        stale.push(
-          `${cloud}: ${name} (${input.repository}/${path}) ${input.commit.slice(0, 12)} → ${latest.slice(0, 12)}`,
-        );
-      }
-    }
+    const latest = await latestCommit(input);
+    if (latest === input.commit) continue;
+    moved.push(
+      `${cloud}: ${name} (${input.repository}) ${input.commit.slice(0, 12)} → ${latest.slice(0, 12)}`,
+    );
+    input.commit = latest;
   }
+  newer.push(...moved);
+  if (moved.length > 0) stale.push(...changesWith(cloud, sources).map((c) => `${cloud}: ${c}`));
   for (const page of unlistedPages(join(root, "data", cloud), sources))
     stale.push(`${cloud}: curation cites page "${page}", which sources.json does not list`);
   for (const [key, page] of Object.entries(sources.pages ?? {})) {
@@ -103,10 +130,13 @@ if (providers.length > 0) {
     `Newer provider releases (information only; bump the pin and the lock file once vetted):\n  ${providers.join("\n  ")}`,
   );
 }
+if (newer.length > 0) {
+  console.log(`Newer upstream commits (information only):\n  ${newer.join("\n  ")}`);
+}
 if (stale.length > 0) {
   console.log(
-    `Newer upstream inputs (bump data/<cloud>/sources.json, regenerate, review):\n  ${stale.join("\n  ")}`,
+    `Rules the vendors changed (bump data/<cloud>/sources.json, regenerate, review):\n  ${stale.join("\n  ")}`,
   );
   process.exit(1);
 }
-console.log("Every pinned input is current.");
+console.log("No rule changes upstream.");

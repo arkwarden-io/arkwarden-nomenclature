@@ -46,7 +46,7 @@ interface Input {
   path: string;
   page: string;
   licence: string;
-  /** The files under `path` the rule set reads, for the drift check. */
+  /** The files under `path` the rule set reads. */
   paths?: string[];
 }
 
@@ -219,7 +219,7 @@ async function main(): Promise<void> {
   };
   await Promise.all(Array.from({ length: 8 }, worker));
 
-  // sources.json lists the discovery documents read, so the drift check watches them.
+  // sources.json lists the discovery documents read, so a review sees when they change.
   const used = keys.filter((k) => discovery[k]).map(discoveryPath);
   const listed = [...(sources.inputs.discovery.paths ?? [])].sort();
   if (JSON.stringify(used) !== JSON.stringify(listed)) {

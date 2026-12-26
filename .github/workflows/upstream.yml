@@ -7,11 +7,12 @@ name: upstream
 #   the pinned inputs and fail if the committed rules.json or REPORT.md differ.
 #   That is what proves the committed data is the generator's output and not a
 #   hand edit.
-# - Every Monday, look for newer versions of the pinned inputs (Microsoft's
-#   pages, the AVM data, aztft, Google's discovery documents, the providers),
-#   and check that the Google docs pages still say what the data quotes; fail
-#   with the list, so the failing run is the reminder to bump sources.json. A
-#   newer provider release is listed as information and does not fail the run:
+# - Every Monday, regenerate from the latest commit of each input (Microsoft's
+#   pages, the AVM data, aztft, Google's discovery documents, AWS's models) and
+#   check that the docs pages still say what the data quotes; fail with the list
+#   when a rule would change, so the failing run is the reminder to bump
+#   sources.json. Newer commits that change no rule, and newer provider
+#   releases, are listed as information and do not fail the run:
 #   the generators install only the providers whose hashes are in the committed
 #   data/<cloud>/.terraform.lock.hcl.
 
@@ -87,7 +88,14 @@ jobs:
         with:
           node-version: 24
 
-      # The script has no dependencies, so nothing is installed.
+      # The generators read `terraform providers schema -json` from stdout; the
+      # wrapper would add its own output around it.
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_wrapper: false
+          terraform_version: "1.17.3" # newest release before the 5 Dec 2026 HashiCorp breach
+
+      # The script and the generators have no dependencies, so nothing is installed.
       - run: node scripts/upstream-drift.ts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
