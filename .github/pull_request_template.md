@@ -12,4 +12,4 @@ Thanks for contributing. Keep the diff scoped to one concern. See CONTRIBUTING.m
 - [ ] Data changes are made in `sources.json`, `curation.json` or the generator, and the regenerated `rules.json` and `REPORT.md` are committed.
 - [ ] Every curated value names the vendor row or number it rests on, with a reason.
 - [ ] `pnpm lint:ci`, `pnpm typecheck`, `pnpm test:coverage` and `pnpm build` pass.
-- [ ] I have read and signed the [CLA](../CLA.md) (the CLA Assistant check prompts on the first PR).
+- [ ] I have read and signed the [CLA](../CLA.md) (the CLA check prompts on the first PR).
