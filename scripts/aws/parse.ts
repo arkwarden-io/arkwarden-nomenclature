@@ -132,7 +132,8 @@ export function topLevelAlternation(pattern: string): boolean {
  * through every way of splitting the text between the two, which takes
  * exponential time on a name built to fail, so such a pattern is not run at all.
  * The check is conservative: it also refuses nested repetition that happens to be
- * unambiguous.
+ * unambiguous. A repeated group that can read one text two ways without an
+ * inner repetition, `(?:a|aa)*`, counts too (see {@link ambiguousChoice}).
  */
 export function nestedRepetition(pattern: string): boolean {
   // For each open group: whether its body so far repeats something.
@@ -180,7 +181,20 @@ export function nestedRepetition(pattern: string): boolean {
     }
     if (repeatAt(i + 1) && c !== "?" && c !== "*" && c !== "+" && c !== "}") repeatsInside = true;
   }
-  return false;
+  return ambiguousRepeat(pattern);
+}
+
+/**
+ * Patterns with nested repetition that a person has read and found linear. Google's bucket name
+ * rule: each repeated part starts with a dot, which the class after it does not take.
+ */
+const REVIEWED_NESTING = new Set([
+  "^(?:[a-z0-9][a-z0-9_-]{1,61}[a-z0-9]|[a-z0-9][a-z0-9_-]{0,62}(?:\\.[a-z0-9_-]{1,63})*\\.[a-z0-9_-]{0,62}[a-z0-9])$",
+]);
+
+/** {@link nestedRepetition}, for the Google and Azure rules, which may use a reviewed pattern. */
+export function unreviewedNesting(pattern: string): boolean {
+  return !REVIEWED_NESTING.has(pattern) && nestedRepetition(pattern);
 }
 
 /** One element of a pattern's sequence: a character, escape, class, `.` or group, with its quantifier. */
@@ -327,6 +341,55 @@ function ambiguousSequence(atoms: Atom[]): boolean {
     }
   }
   return false;
+}
+
+/** The units a sequence can start with, and whether it can match nothing. */
+function firstUnits(atoms: Atom[]): { units: Set<number>; empty: boolean } {
+  const units = new Set<number>();
+  for (const a of atoms) {
+    const inner = a.inner?.map(firstUnits);
+    for (const u of inner ? inner.flatMap((f) => [...f.units]) : a.set) units.add(u);
+    if (a.min > 0 && !inner?.some((f) => f.empty)) return { units, empty: false };
+  }
+  return { units, empty: true };
+}
+
+/**
+ * Whether the body of a repeated group leaves a choice that the next character does
+ * not settle: two alternatives that can start alike, or an optional part that can
+ * start like what follows it (`follow` is what may come after the body).
+ */
+function ambiguousChoice(alts: Atom[][], follow: Set<number>): boolean {
+  const taken = new Set<number>();
+  for (const atoms of alts) {
+    const first = firstUnits(atoms);
+    if (alts.length > 1 && (first.empty || overlap(first.units, taken).size > 0)) return true;
+    for (const u of first.units) taken.add(u);
+    for (const [i, a] of atoms.entries()) {
+      const rest = firstUnits(atoms.slice(i + 1));
+      const next = rest.empty ? new Set([...rest.units, ...follow]) : rest.units;
+      if (a.min === 0 && overlap(firstUnits([{ ...a, min: 1 }]).units, next).size > 0) return true;
+      if (a.inner && ambiguousChoice(a.inner, next)) return true;
+    }
+  }
+  return false;
+}
+
+/** Whether any group that repeats more than once has an ambiguous body. */
+function ambiguousRepeat(pattern: string): boolean {
+  const walk = (atoms: Atom[]): boolean =>
+    atoms.some((a) => {
+      if (!a.inner) return false;
+      const repeats = a.quantified && !/(?<![*+?}])(\?|\{[01](,1)?\})\??$/.test(a.source);
+      const start = firstUnits([{ ...a, min: 1 }]).units;
+      return (repeats && ambiguousChoice(a.inner, start)) || a.inner.some(walk);
+    });
+  try {
+    return alternatives(pattern).some((alt) => walk(atomsOf(alt)));
+  } catch {
+    // A syntax error, which the callers report.
+    return false;
+  }
 }
 
 /** Whether a pattern repeats two overlapping parts next to each other (see {@link ambiguousSequence}). */

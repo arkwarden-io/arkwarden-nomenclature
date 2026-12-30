@@ -8,7 +8,7 @@
 // where a type has several, and is always anchored to them.
 
 import type { AbbreviationVariant, Condition, NameRules, ResourceEntry } from "../../src/types.ts";
-import { dialectProblem } from "../aws/parse.ts";
+import { dialectProblem, unreviewedNesting } from "../aws/parse.ts";
 import {
   type AbbreviationRow,
   lengthNumbers,
@@ -226,6 +226,10 @@ export function build(inputs: Inputs): BuildResult {
           new RegExp(patterns[0]!);
           if (unportable) {
             report.avmPatternConflict.push(`${tf}: the AVM pattern has ${unportable}`);
+          } else if (unreviewedNesting(patterns[0]!)) {
+            report.avmPatternConflict.push(
+              `${tf}: the AVM pattern has a repetition inside a repetition`,
+            );
           } else pattern = patterns[0]!;
         } catch {
           report.avmPatternConflict.push(`${tf}: the AVM pattern does not compile`);

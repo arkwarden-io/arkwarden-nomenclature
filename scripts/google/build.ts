@@ -8,6 +8,7 @@
 // Terraform type to the API resource it creates.
 
 import type { NameRules, ResourceEntry, Scope } from "../../src/types.ts";
+import { unreviewedNesting } from "../aws/parse.ts";
 import { type MetaEntry, parseRuleText, plain } from "./parse.ts";
 
 /** What the generator keeps of `terraform providers schema -json` for one resource type. */
@@ -346,6 +347,8 @@ export function build(inputs: Inputs): BuildResult {
         } catch {
           errors.push(`${tf}: the curated pattern does not compile`);
         }
+        if (unreviewedNesting(c.pattern))
+          errors.push(`${tf}: the curated pattern has a repetition inside a repetition`);
       }
       const parsed = parseRuleText(text).rules;
       rules = {

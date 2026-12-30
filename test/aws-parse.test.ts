@@ -243,6 +243,18 @@ describe("nestedRepetition", () => {
   ])("%s → %s", (pattern, nested) => {
     expect(nestedRepetition(pattern)).toBe(nested);
   });
+  it.each([
+    ["^(?:z|[a-z]z|z[a-z])+$", true],
+    ["^(?:a|aa)*$", true],
+    ["^(?:a|aa)+?$", true],
+    ["^([a-z][a-z]?){0,62}$", true],
+    ["^(?:(?:ab|a)c?)+$", true],
+    ["^(?:[a-z0-9]|-[a-z0-9])*$", false],
+    ["^[a-z]([-.]?[a-z0-9]){0,62}$", false],
+    ["^(?:a|aa)$", false],
+  ])("refuses a repeated group that can read one text two ways: %s", (pattern, ambiguous) => {
+    expect(nestedRepetition(pattern)).toBe(ambiguous);
+  });
 });
 
 describe("adjacentRepetition", () => {

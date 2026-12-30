@@ -353,6 +353,16 @@ describe("build", () => {
       /not a number the quote states/,
     ],
     [
+      "a pattern with a repetition inside a repetition",
+      {
+        google_compute_network: {
+          reason: "slow pattern",
+          rules: { quote: "The name must be 1-63 characters long", pattern: "^z([z]+)+$" },
+        },
+      },
+      /repetition inside a repetition/,
+    ],
+    [
       "a pattern that does not compile",
       {
         google_compute_network: {

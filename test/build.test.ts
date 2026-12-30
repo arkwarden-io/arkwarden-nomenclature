@@ -326,6 +326,20 @@ describe("build", () => {
     });
   });
 
+  it("keeps no AVM pattern with a repetition inside a repetition", () => {
+    const { resources, report } = build(
+      inputs({
+        avm: {
+          storage_account: { ...inputs().avm.storage_account!, regex: "^(?:[a-z]|z([z]+)+)$" },
+        },
+      }),
+    );
+    expect(resources.azurerm_storage_account?.rules?.pattern).toBeNull();
+    expect(report.avmPatternConflict).toContainEqual(
+      expect.stringContaining("repetition inside a repetition"),
+    );
+  });
+
   it("keeps no AVM pattern that JavaScript and RE2 read differently", () => {
     const { resources, report } = build(
       inputs({

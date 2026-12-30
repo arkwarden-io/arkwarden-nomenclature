@@ -254,6 +254,14 @@ describe("parseRuleText", () => {
   });
 });
 
+describe("vendor expressions that can backtrack without limit", () => {
+  it("keeps no expression with a repetition inside a repetition", () => {
+    expect(
+      rulesOf("Must match the regular expression `[a-z]|z([z]+)+`.")?.pattern ?? null,
+    ).toBeNull();
+  });
+});
+
 describe("parseMeta", () => {
   it("reads the API a resource calls, quoted or not", () => {
     expect(
