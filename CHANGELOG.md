@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.10](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/v0.1.9...v0.1.10) (2026-12-30)
+
+
+### Bug Fixes
+
+* refuse Google and Azure name patterns that can take unlimited time ([#47](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/47)) ([e1553ea](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/e1553eab5b276e1fee32b9b7bc0b24012404d591f4ff0440f14479167987469d))
+
+
+### Documentation
+
+* show the black and white logo in the README ([#45](https://github.com/arkwarden-io/arkwarden-nomenclature/issues/45)) ([8394e64](https://github.com/arkwarden-io/arkwarden-nomenclature/commit/8394e64a405998e29e5a6fcf13f9996cdb8b8a6fc661fc43807e7ce60f52179a))
+
 ## [0.1.9](https://github.com/arkwarden-io/arkwarden-nomenclature/compare/v0.1.8...v0.1.9) (2026-12-24)
 
 
