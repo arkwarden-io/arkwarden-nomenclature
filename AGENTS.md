@@ -69,10 +69,13 @@ and fails when the committed files differ.
   `_association`, `_status`...) and tflint-ruleset-aws sends `name` as a shape about something else
   (`aws_ssm_association.name` is a `DocumentARN`; the type's own is `association_name`).
 - **Patterns must not backtrack without limit.** Refactor runs them on pull-request text. The AWS
-  generator refuses unanchored patterns, nested repetition and two overlapping repetitions side by
-  side (`^.*\S.*$`), after writing `\s`, `\S` and `.` as explicit classes and splitting the one
-  common ambiguous shape; `test/patterns.test.ts` checks every pattern of every cloud for the
-  side-by-side shape and times it against hostile names ending in each kind of invalid character.
+  generator refuses unanchored patterns, nested repetition (a repeated group that can read one text
+  two ways counts) and two overlapping repetitions side by side (`^.*\S.*$`), after writing `\s`,
+  `\S` and `.` as explicit classes and splitting the one common ambiguous shape. The Google and
+  Azure generators refuse nested repetition too, except the reviewed patterns listed in
+  `scripts/aws/parse.ts`; `test/patterns.test.ts` checks every pattern of every cloud for both
+  shapes and times it against hostile names ending in each kind of invalid character, some built
+  from the pattern's own characters.
   `checkName` runs the length rules first and skips the pattern for a name over the maximum or
   over 4096 characters.
 - **A reserved prefix or suffix is data, not a pattern.** When the vendor forbids a name start or end

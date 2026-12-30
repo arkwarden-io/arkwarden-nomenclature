@@ -5,7 +5,12 @@
 // package is RE2.
 
 import { describe, expect, it } from "vitest";
-import { adjacentRepetition, dialectProblem, nestedRepetition } from "../scripts/aws/parse.ts";
+import {
+  adjacentRepetition,
+  dialectProblem,
+  nestedRepetition,
+  unreviewedNesting,
+} from "../scripts/aws/parse.ts";
 import { aws } from "../src/aws.ts";
 import { azure } from "../src/azure.ts";
 import { checkName, UNBOUNDED_LENGTH } from "../src/check.ts";
@@ -36,6 +41,43 @@ const hostile = (n: number): string[] =>
   ["a", "a-", "a.", "a_", "A1", "a ", "a/", "-", "ab", "0"].flatMap((unit) =>
     SUFFIXES.map((suffix) => `a${unit.repeat(n / unit.length)}${suffix}`),
   );
+
+/** One character of each class and each literal of a pattern. */
+const unitsIn = (pattern: string): string[] => {
+  const printable = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i));
+  const units = new Set<string>();
+  const literals = pattern.replace(/\[(?:\\.|[^\]\\])*\]/g, (cls) => {
+    const re = new RegExp(cls);
+    const hit = ["a", "0", "-", ...printable].find((c) => re.test(c));
+    if (hit) units.add(hit);
+    return " ";
+  });
+  for (const c of literals.replace(/\{[\d,]*\}|\\[a-zA-Z]|\(\?:|[\\^$()|?*+ ]/g, "")) units.add(c);
+  return [...units];
+};
+
+/** Runs built from the pattern's own characters, so that every branch is reached. */
+const pumps = (pattern: string, n: number): string[] => {
+  const units = unitsIn(pattern);
+  return ["", ...units].flatMap((head) =>
+    units.flatMap((unit) => SUFFIXES.map((suffix) => `${head}${unit.repeat(n)}${suffix}`)),
+  );
+};
+
+/** Short first, in small steps: exponential backtracking then fails the test instead of hanging it. */
+const PUMP_LENGTHS = [12, 16, 20, 24, 28, 32];
+
+/** The first name the pattern takes too long to refuse or accept, or null. */
+const slowName = (pattern: string): string | null => {
+  const re = new RegExp(pattern);
+  const names = [...PUMP_LENGTHS.flatMap((n) => pumps(pattern, n)), ...hostile(20000)];
+  for (const name of names) {
+    const start = performance.now();
+    re.test(name);
+    if (performance.now() - start >= 250) return name;
+  }
+  return null;
+};
 
 describe("every rule set's rules", () => {
   it.each(ruleSets)("state a maximum below the 32-bit limit or none (%s)", (_, ruleSet) => {
@@ -82,8 +124,7 @@ describe("every rule set's patterns", () => {
     }
   });
 
-  // The AWS generator refuses nested repetition; Google's and Azure's vendor patterns may have it
-  // where the bounds keep it linear, and the timing test below is what holds them to account.
+  // Every generator refuses nested repetition, apart from the patterns a person has reviewed.
   it("never repeat inside a repetition (aws)", () => {
     for (const [type, entry] of Object.entries(aws.resources)) {
       const pattern = entry.rules?.pattern;
@@ -91,17 +132,29 @@ describe("every rule set's patterns", () => {
     }
   });
 
-  it.each(ruleSets)("reject a hostile name quickly (%s)", (_, ruleSet) => {
-    const patterns = new Set(
-      Object.values(ruleSet.resources).flatMap((e) => (e.rules?.pattern ? [e.rules.pattern] : [])),
-    );
-    for (const pattern of patterns) {
-      const re = new RegExp(pattern);
-      for (const name of hostile(20000)) {
-        const start = performance.now();
-        re.test(name);
-        expect(performance.now() - start, pattern).toBeLessThan(250);
-      }
+  it.each(ruleSets)("never repeat inside a repetition unless reviewed (%s)", (_, ruleSet) => {
+    for (const [type, entry] of Object.entries(ruleSet.resources)) {
+      const pattern = entry.rules?.pattern;
+      if (pattern) expect(unreviewedNesting(pattern), `${type}: ${pattern}`).toBe(false);
     }
+  });
+
+  it.each(ruleSets)(
+    "reject a hostile name quickly (%s)",
+    (_, ruleSet) => {
+      const patterns = new Set(
+        Object.values(ruleSet.resources).flatMap((e) =>
+          e.rules?.pattern ? [e.rules.pattern] : [],
+        ),
+      );
+      for (const pattern of patterns) expect(slowName(pattern), pattern).toBeNull();
+    },
+    60_000,
+  );
+
+  it("times names that reach a branch not starting with `a`", () => {
+    const bad = "^(?:[a-z]|z([z]+)+)$";
+    expect(unreviewedNesting(bad)).toBe(true);
+    expect(slowName(bad)).toMatch(/^z+/);
   });
 });

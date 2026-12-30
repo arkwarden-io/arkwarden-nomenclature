@@ -9,7 +9,7 @@
 // name Google accepts.
 
 import type { NameRules, Scope } from "../../src/types.ts";
-import { dialectProblem } from "../aws/parse.ts";
+import { dialectProblem, unreviewedNesting } from "../aws/parse.ts";
 
 /** Collapses whitespace, unwraps Markdown links and splits words Google's generator runs together. */
 export function plain(text: string): string {
@@ -231,6 +231,8 @@ function explicitPattern(text: string): string | null {
     // "valid characters are `[a-z0-9_]`" names a class, not a whole name.
     if (/^\[[^\]]+\]$/.test(p)) p = `${p}+`;
     const anchored = `^(?:${p})$`;
+    // It runs on names from pull requests: one that can backtrack without limit is left out.
+    if (unreviewedNesting(anchored)) continue;
     let re: RegExp;
     try {
       re = new RegExp(anchored);
